@@ -1,33 +1,52 @@
 ---
-import siteConfig from "../site.config";
-import SiteIdentity from "./SiteIdentity.astro";
-const currentYear = new Date().getFullYear();
+import { ContactNote } from '@terrazzo/portfolio'
+import { FluidText } from '@terrazzo/ui'
+import { LINKS, SITE, SOCIALS } from '../config.ts'
+
+const link =
+  'text-muted-foreground hover:text-foreground text-xs tracking-wide underline-offset-4 transition-colors hover:underline'
 ---
 
-<footer class="kanit-light text-xs sm:text-sm">
-  <div
-    class="footer-secondary flex flex-col items-center justify-center gap-3 min-w-full border-t border-gray-500/50 pt-6 text-center"
-  >
-    <div class="flex flex-row gap-4 items-center justify-center flex-wrap">
-      {
-        siteConfig.socialLinks?.map((link) => (
-          <a href={link.href} title={link.text} target="_blank">
-            {link.text}
-          </a>
-        ))
-      }
-    </div>
-    <div class="flex flex-row gap-2 items-center justify-center text-balance">
-      <span>&copy; {currentYear}</span>
-      {siteConfig.title}. All rights reserved.
-    </div>
-  </div>
-  <div
-    class="footer-identity h-40 sm:h-18 w-full px-2 text-center overflow-hidden sticky bottom-0 items-end"
-  >
-    <span
-      class="sigmar-ff block w-full text-center whitespace-nowrap text-[clamp(1rem,5vw,5rem)] leading-none text-whitesmoke/50 dark:text-gray-300/30"
-      >{siteConfig.title}</span
+<footer class="border-border/60 w-full border-t">
+  <div class="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-6 px-3 py-8 sm:px-4 md:flex-row md:items-start md:px-6">
+    <p class="text-muted-foreground text-center font-mono text-xs tracking-wide md:pt-1 md:text-left">
+      © {new Date().getFullYear()}
+      {SITE.title} · Built with Astro
+    </p>
+
+    <nav
+      aria-label="Footer links"
+      class="flex flex-col items-center gap-2 md:items-start"
     >
+      <ContactNote
+        email={LINKS.email}
+        label="Send a note"
+        subject={`A note from ${Astro.site?.host ?? 'your site'}`}
+      />
+      {SOCIALS.map(({ href, label }) => (
+        <a href={href} target="_blank" rel="noopener noreferrer" class={link}>
+          {label}
+        </a>
+      ))}
+      <a href={LINKS.email} class={link}>
+        Email
+      </a>
+    </nav>
+
+    <p class="text-muted-foreground text-center text-xs md:pt-1 md:text-right">
+      {SITE.sourceUrl && (
+        <a
+          href={SITE.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-foreground underline-offset-4 transition-colors hover:underline"
+        >
+          Source
+        </a>
+      )}
+    </p>
+  </div>
+  <div class="text-foreground h-28 w-full sm:h-36 md:h-44 lg:h-52">
+    <FluidText text={SITE.title} width={2600} />
   </div>
 </footer>

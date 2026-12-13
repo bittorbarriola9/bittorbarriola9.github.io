@@ -1,24 +1,24 @@
-import rss from "@astrojs/rss";
-import { withBase } from "../utils/helpers";
-import { getCollection } from "astro:content";
-import siteConfig from "../site.config";
+import type { APIRoute } from 'astro'
+import { getCollection } from 'astro:content'
+import { rssResponse } from '@terrazzo/blog'
+import { withBase } from '@terrazzo/ui'
+import { SITE } from '../config.ts'
 
-export async function GET(context) {
-  const blog = await getCollection("blogs");
-  return rss({
-    title: siteConfig.title,
-    description: siteConfig.description,
-    site: context.site + withBase("/"),
-    trailingSlash: false,
-    items: blog.map((post) => ({
+export const GET: APIRoute = async ({ site }) => {
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+  )
+
+  return rssResponse({
+    title: SITE.title,
+    description: SITE.description,
+    site: new URL(withBase('/'), site),
+    items: posts.map((post) => ({
       title: post.data.title,
-      pubDate: post.data.pubDate,
       description: post.data.description,
-      // Compute RSS link from post `id`
-      // This example assumes all posts are rendered as `/blog/[id]` routes
       link: withBase(`/blog/${post.id}/`),
+      pubDate: post.data.pubDate,
+      author: post.data.author,
     })),
-    customData: `<language>en-US</language>`,
-    stylesheet: withBase("/pretty-feed-v3.xsl"),
-  });
+  })
 }

@@ -1,33 +1,35 @@
 ---
-import { Image } from "astro:assets";
-import MainLayout from "../layouts/MainLayout.astro";
-import { withBase } from "../utils/helpers";
-import heroImage from "../assets/images/pixeltrue-space-discovery.svg";
-import SpaceKeyboard from "../components/SpaceKeyboard.astro";
-import siteConfig from "../site.config";
+import { withBase } from '@terrazzo/ui'
+import { Button } from '@terrazzo/ui'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { INTRO } from '../data/about.ts'
 ---
 
-<MainLayout
-  activePage="404"
-  pageTitle={siteConfig.title + " | 404"}
-  showSubscribeForm={false}
+<BaseLayout
+  title="404 - Not Found"
+  description="This page was not found."
+  noindex
 >
-  <div class="flex flex-col items-center justify-center page-content">
-    <h1 class="sigmar-ff">404</h1>
-    <Image
-      class="cover-img"
-      src={heroImage}
-      alt={"Astronaut in space"}
-      width={400}
-      height={300}
-    />
-    <p>🧑‍🚀: Houston, we have a problem.</p>
-    <p>
-      We couldn't find that link. Verify the address or <a
-        class="font-medium underline"
-        href={withBase("/")}>Go Back Home</a
-      >
-    </p>
-    <SpaceKeyboard />
-  </div>
-</MainLayout>
+  <main class="flex min-h-[calc(100dvh-8rem)] w-full flex-auto items-center justify-center">
+    <div class="flex flex-col items-center justify-center px-8">
+      <figure class="portrait-frame mb-8 size-64 p-4">
+        <img
+          src={withBase(INTRO.portrait)}
+          alt=""
+          width="256"
+          height="256"
+          decoding="async"
+          class="portrait-ink size-full object-contain"
+        />
+      </figure>
+      <p class="text-muted-foreground font-mono text-sm tabular-nums">404</p>
+      <h1 class="mt-2 text-4xl font-semibold tracking-tight lg:text-5xl">
+        Page not found
+      </h1>
+      <p class="text-muted-foreground mt-4 mb-6 max-w-[40ch] text-center leading-relaxed">
+        The link may be old, or the page moved. Head back home.
+      </p>
+      <Button href={withBase('/')}>Go back home</Button>
+    </div>
+  </main>
+</BaseLayout>
