@@ -6,29 +6,29 @@
 
 export const SITE = {
   /** Your name; used as the site title. */
-  title: 'Alex Morgan',
+  title: 'Bittor Barriola',
   description:
-    'Product engineer in Lisbon. Design systems, web apps, and small tools that ship.',
+    'Mechanical engineer by diploma, IT Product Owner by job title, and full-time tech addict. Personal site built with Astro & Tailwind CSS.',
   /** Default author on posts and in feeds. */
-  author: 'Alex Morgan',
-  jobTitle: 'Product Engineer',
+  author: 'Bittor Barriola Artieda',
+  jobTitle: 'IT Product Owner',
   /** Letter in the header badge. */
-  monogram: 'A',
+  monogram: 'B',
   /** Letters on generated share images. */
-  ogMonogram: 'AM',
+  ogMonogram: 'BB',
   lang: 'en',
   /** "Source" link in the footer; empty string hides it. */
-  sourceUrl: 'https://github.com/trivedi-vatsal/astro-terrazzo',
+  sourceUrl: 'https://github.com/bittorbarriola9/bittorbarriola9.github.io',
 }
 
 export const LINKS = {
-  email: 'mailto:hello@example.com',
-  github: 'https://github.com',
-  linkedin: 'https://linkedin.com',
-  instagram: 'https://instagram.com',
-  dribbble: 'https://dribbble.com',
-  behance: 'https://behance.net',
-  devto: 'https://dev.to',
+  email: 'mailto:bittorbarriola9@gmail.com',
+  github: 'https://github.com/bittorbarriola9',
+  linkedin: 'https://www.linkedin.com/in/bittorbarriolaartieda',
+  instagram: 'https://instagram.com/bittorbarriola9',
+  tiktok: 'https://tiktok.com/@bittorbarriola9',
+  facebook: 'https://facebook.com/bittorbarriola9',
+  x: 'https://x.com/bittorbarriola9',
 }
 
 /** Shown in the footer and as `sameAs` in structured data. */
@@ -36,6 +36,9 @@ export const SOCIALS = [
   { label: 'GitHub', href: LINKS.github },
   { label: 'LinkedIn', href: LINKS.linkedin },
   { label: 'Instagram', href: LINKS.instagram },
+  { label: 'TikTok', href: LINKS.tiktok },
+  { label: 'Facebook', href: LINKS.facebook },
+  { label: 'X', href: LINKS.x },
 ]
 
 export const NAV = [
@@ -49,19 +52,20 @@ export const PAGES = {
   about: {
     title: 'About',
     description:
-      'Product engineer in Lisbon. Bio, stack, and life outside code.',
+      'Mechanical engineer, IT Product Owner, tech enthusiast & sports junkie.',
   },
   work: {
     title: 'Work',
     description:
-      'I build design systems and the web apps that use them, and lead projects from the first sketch to the production release.',
+      'IT Product Owner and software engineer bridging physical manufacturing with digital enterprise systems.',
   },
   experiments: {
     title: 'Experiments',
-    description: 'Side projects, tools, and design studies.',
+    description: 'Side projects, automations, and tech experiments.',
   },
   blog: {
     title: 'Journal',
-    description: 'Notes on design systems, the web, and building things.',
+    description:
+      'Notes on tech, AI, product, side projects, and sports stories.',
   },
 }

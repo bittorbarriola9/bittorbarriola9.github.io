@@ -13,8 +13,14 @@ const pathname = Astro.url.pathname
       class="group flex shrink-0 items-center gap-2 font-semibold tracking-tight"
       aria-label={`${SITE.title} home`}
     >
-      <span class="border-foreground/20 group-hover:border-primary group-hover:text-primary flex h-9 w-9 items-center justify-center border font-mono text-sm transition-colors sm:h-8 sm:w-8">
-        {SITE.monogram}
+      <span class="border-foreground/20 group-hover:border-primary flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border transition-colors sm:h-8 sm:w-8">
+        <img
+          src={withBase('/images/profile/memoji_G_face_happy.png')}
+          alt=""
+          class="h-full w-full object-cover"
+          loading="eager"
+          decoding="async"
+        />
       </span>
       <span class="sr-only sm:not-sr-only sm:inline-block sm:text-sm">
         {SITE.title}

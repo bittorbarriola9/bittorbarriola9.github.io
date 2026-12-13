@@ -84,7 +84,7 @@ export const LIFE = {
       icon: 'camera',
     },
     { label: 'Travel', href: LINKS.instagram, external: true, icon: 'compass' },
-    { label: 'Design', href: LINKS.dribbble, external: true, icon: 'triangle' },
+    { label: 'Design', href: LINKS.x, external: true, icon: 'triangle' },
     { label: 'Open Source', href: LINKS.github, external: true, icon: 'spark' },
   ] satisfies IconLink[],
   caption: 'Photography and long walks when I am away from the keyboard.',

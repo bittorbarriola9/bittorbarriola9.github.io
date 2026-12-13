@@ -10,8 +10,8 @@ import { ROLES } from './work.ts'
 export const INTRO = {
   greeting: "Hey, I'm Alex!",
   /** Portrait shown next to the bio; replace public/me.svg with your photo or drawing. */
-  portrait: '/me.svg',
-  portraitAlt: 'Illustrated portrait of Alex Morgan',
+  portrait: '/images/profile/memoji_G_hello.png',
+  portraitAlt: 'Bittor Barriola memoji waving hello',
   paragraphs: [
     `I'm a product engineer with ${yearsOfExperience(ROLES)} years of building web apps, design systems, and internal tools. I like owning a problem the whole way: figure out what is worth building, design it, ship it, then check that it actually helped.`,
     'Right now I lead the design system at Northwind Labs, where four product teams build on the same components, tokens, and docs. Before that I built client apps at Acme Studio and wrote my first production code at Initech.',
@@ -62,21 +62,21 @@ export const SHELF: ShelfItem[] = [
     title: 'UI Experiments',
     author: 'Dribbble',
     category: 'craft',
-    href: LINKS.dribbble,
+    href: LINKS.linkedin,
     external: true,
   },
   {
     title: 'Design Work',
     author: 'Behance',
     category: 'craft',
-    href: LINKS.behance,
+    href: LINKS.x,
     external: true,
   },
   {
     title: 'Writing',
     author: 'DEV',
     category: 'build',
-    href: LINKS.devto,
+    href: LINKS.tiktok,
     external: true,
   },
   {
@@ -103,7 +103,7 @@ export const PHOTOS = {
     { label: 'All', href: LINKS.instagram },
     { label: 'Streets', href: LINKS.instagram },
     { label: 'Travel', href: LINKS.instagram },
-    { label: 'Design', href: LINKS.dribbble },
+    { label: 'Design', href: LINKS.x },
   ],
   text: 'Travel photos and visual notes live on Instagram: coastlines, streets, and whatever else was worth stopping for.',
 }
