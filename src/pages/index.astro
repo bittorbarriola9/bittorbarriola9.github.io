@@ -10,9 +10,7 @@ import {
 } from '@terrazzo/blog'
 import {
   BuildLogTile,
-  BuildingTile,
   ContactTile,
-  FeaturedTile,
   IdentityTile,
   LifeTile,
   NotesTile,
@@ -25,9 +23,7 @@ import {
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { PAGES, SITE } from '../config.ts'
 import {
-  BUILDING,
   CONTACT,
-  FEATURED,
   IDENTITY,
   LIFE,
   NOW,
@@ -48,8 +44,6 @@ const latest = getFeaturedJournal(posts)
     <div class="bento-grid home-bento">
       <IdentityTile {...IDENTITY} />
       <NowTile {...NOW} />
-      <FeaturedTile {...FEATURED} />
-      <BuildingTile {...BUILDING} />
       <StackTile items={STACK} />
       <ToolsTile {...TOOLS} />
       {latest ? (
@@ -96,45 +90,32 @@ const latest = getFeaturedJournal(posts)
     background: hsl(var(--secondary) / 0.55);
   }
   @media (min-width: 1024px) {
-    .home-bento :global([data-tile='featured']) {
-      order: 3;
-      grid-column: span 7;
-    }
-    .home-bento :global([data-tile='building']) {
-      order: 4;
-      grid-column: span 5;
-      padding-bottom: 110px;
-    }
-    .home-bento :global([data-tile='experiments']) {
-      order: 5;
-      grid-column: span 3;
-    }
     .home-bento :global([data-tile='stack']) {
-      order: 6;
-      grid-column: span 3;
+      order: 3;
+      grid-column: span 4;
     }
     .home-bento :global([data-tile='work']) {
-      order: 7;
-      grid-column: span 3;
+      order: 4;
+      grid-column: span 4;
     }
     .home-bento :global([data-tile='tools']) {
-      order: 8;
-      grid-column: span 3;
+      order: 5;
+      grid-column: span 4;
     }
     .home-bento :global([data-tile='notes']) {
-      order: 9;
+      order: 6;
       grid-column: span 7;
     }
     .home-bento :global([data-tile='life']) {
-      order: 10;
+      order: 7;
       grid-column: span 5;
     }
     .home-bento :global([data-tile='log']) {
-      order: 11;
+      order: 8;
       grid-column: span 6;
     }
     .home-bento :global([data-tile='contact']) {
-      order: 12;
+      order: 9;
       grid-column: span 6;
     }
   }

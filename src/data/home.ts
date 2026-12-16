@@ -34,25 +34,6 @@ export const NOW = {
   updated: 'December 2026',
 }
 
-export const FEATURED = {
-  name: 'This site',
-  description:
-    'Four lives in one repo: Jekyll, then SpaceAhead, now Terrazzo on Astro. Migrated with an AI pair programmer, deployed from GitHub Actions to GitHub Pages.',
-  tags: ['Astro 7', 'Tailwind 4', 'GitHub Actions', 'Open source'],
-  caption: 'Personal project, open source · read the code',
-  href: SITE.sourceUrl,
-  external: true,
-}
-
-export const BUILDING = {
-  status: 'Exploring',
-  title: 'AI workflows & automations',
-  summary:
-    'Finding where AI agents, scripts and integrations remove the boring parts of product and engineering work.',
-  tags: ['AI', 'Automation', 'DevOps', 'Product'],
-  href: '/journey/',
-}
-
 export const SELECTED_WORK = {
   title: 'Selected work',
   themes: [
