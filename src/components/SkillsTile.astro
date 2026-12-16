@@ -1,0 +1,102 @@
+---
+import { withBase } from '@terrazzo/ui'
+import { BentoTile } from '@terrazzo/portfolio'
+import type { Skill } from '../data/skills.ts'
+
+interface Props {
+  title: string
+  rows: Skill[][]
+}
+
+const { title, rows } = Astro.props
+---
+
+<BentoTile
+  tile="skills"
+  class="order-8 col-span-1 flex flex-col gap-5 p-5 sm:col-span-2 sm:p-6 lg:col-span-12"
+  delay={120}
+  label={title}
+>
+  <h2 class="text-xl font-semibold tracking-tight">{title}</h2>
+  <div class="skills-rows">
+    {rows.map((row, r) => (
+      <div
+        class="skills-marquee"
+        style={`--duration:${row.length * 3.2}s;--direction:${r % 2 ? 'reverse' : 'normal'}`}
+      >
+        <ul class="skills-track">
+          {[...row, ...row].map((skill, i) => (
+            <li class="skill-chip" aria-hidden={i >= row.length}>
+              <img
+                src={withBase(skill.icon)}
+                alt=""
+                width="24"
+                height="24"
+                loading="lazy"
+              />
+              <span>{skill.name}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</BentoTile>
+
+<style>
+  .skills-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .skills-marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 6%,
+      black 94%,
+      transparent
+    );
+  }
+  .skills-track {
+    display: flex;
+    width: max-content;
+    gap: 12px;
+    animation: skills-scroll var(--duration) linear infinite;
+    animation-direction: var(--direction);
+  }
+  .skills-marquee:hover .skills-track {
+    animation-play-state: paused;
+  }
+  .skill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 10px;
+    border: 1px solid hsl(var(--border));
+    border-radius: 9999px;
+    background: hsl(var(--secondary) / 0.45);
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+  .skill-chip img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+  @keyframes skills-scroll {
+    to {
+      transform: translateX(calc(-50% - 6px));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skills-track {
+      animation: none;
+    }
+    .skills-marquee {
+      overflow-x: auto;
+    }
+  }
+</style>
