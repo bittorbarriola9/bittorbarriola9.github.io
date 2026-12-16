@@ -14,14 +14,13 @@ export const IDENTITY = {
     'Tech is my job and my hobby.\nBSH has been my playground from day one.\nAlways building, always learning, never bored.',
   primary: { label: 'See my journey', href: '/journey/' },
   secondary: { label: 'About me', href: '/about/' },
-  location: { label: 'Based in Navarra, Spain', href: '/about/#place' },
   meta: [
     {
       label: 'Experience',
       // The warehouse job (2018) predates my IT career, so it is left out.
       value: `${yearsOfExperience(ROLES.filter((role) => role.company !== 'CBL Logistica'))} years`,
     },
-    { label: 'Focus', value: 'Product / Software / DevOps' },
+    { label: 'Focus', value: 'Industrial IT&OT / Software & DevOps' },
     { label: 'Based', value: 'Navarra, ES' },
   ],
 }

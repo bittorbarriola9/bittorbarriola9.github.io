@@ -11,7 +11,6 @@ const {
   statement,
   primary,
   secondary,
-  location,
   meta,
   image,
   rotating = [],
@@ -60,13 +59,6 @@ const nameHtml = `${name.split(' ').map(escape).join('<br />')}<span>.</span>`
         {secondary.label} <span aria-hidden="true">→</span>
       </a>
     </div>
-    <a
-      class="identity-location bento-wake bento-wake-fade"
-      style="--wake-delay: 120ms"
-      href={withBase(location.href)}
-    >
-      {location.label}
-    </a>
   </div>
   {image && (
     <img
@@ -203,20 +195,6 @@ const nameHtml = `${name.split(' ').map(escape).join('<br />')}<span>.</span>`
   }
   .about-link span {
     margin-left: 8px;
-  }
-  .identity-location {
-    display: inline-block;
-    margin-top: 18px;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.04em;
-    color: hsl(var(--muted-foreground));
-    text-underline-offset: 3px;
-    transition: color 0.2s ease;
-  }
-  .identity-location:hover {
-    color: hsl(var(--primary));
-    text-decoration: underline;
   }
   .identity-meta {
     display: flex;
