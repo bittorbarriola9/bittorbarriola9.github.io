@@ -4,19 +4,14 @@ import { ROLES } from './journey.ts'
 
 export const IDENTITY = {
   eyebrow: 'IT Product Owner',
-  rotating: [
-    'Mechanical engineer by degree, geek by nature',
-    'Sport junkie',
-    'Proud geek',
-    'Powered by caffeine',
-  ],
+  rotating: ['Mechanical engineer turned IT', 'Sport junkie', 'Proud geek'],
   image: {
     src: '/images/profile/memoji_G_laptop.png',
     alt: 'Memoji of Bittor with a laptop',
   },
   name: SITE.title,
   statement:
-    'Tech is my job and my hobby, and BSH has been my playground from day one. Always building, always learning, never bored.',
+    'Tech is my job and my hobby.\nBSH has been my playground from day one.\nAlways building, always learning, never bored.',
   primary: { label: 'See my journey', href: '/journey/' },
   secondary: { label: 'About me', href: '/about/' },
   location: { label: 'Based in Navarra, Spain', href: '/about/#place' },
@@ -26,7 +21,7 @@ export const IDENTITY = {
       // The warehouse job (2018) predates my IT career, so it is left out.
       value: `${yearsOfExperience(ROLES.filter((role) => role.company !== 'CBL Logistica'))} years`,
     },
-    { label: 'Focus', value: 'Product / Industrial IT' },
+    { label: 'Focus', value: 'Product / Software / DevOps' },
     { label: 'Based', value: 'Navarra, ES' },
   ],
 }
@@ -62,9 +57,9 @@ export const BUILDING = {
 export const SELECTED_WORK = {
   title: 'Selected work',
   themes: [
-    { label: 'Industrial IoT', icon: 'network' },
+    { label: 'Edge platforms', icon: 'network' },
     { label: 'Cloud & DevOps', icon: 'layers' },
-    { label: 'Data & Reporting', icon: 'chart' },
+    { label: 'Software architecture', icon: 'chart' },
     { label: 'Automation', icon: 'terminal' },
   ] as const,
   href: '/journey/',
