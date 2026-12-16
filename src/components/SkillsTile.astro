@@ -13,7 +13,7 @@ const { title, rows } = Astro.props
 
 <BentoTile
   tile="skills"
-  class="order-8 col-span-1 flex flex-col gap-5 p-5 sm:col-span-2 sm:p-6 lg:col-span-12"
+  class="order-3 col-span-1 flex flex-col gap-5 p-5 sm:col-span-2 sm:p-6 lg:col-span-12"
   delay={120}
   label={title}
 >
@@ -22,7 +22,7 @@ const { title, rows } = Astro.props
     {rows.map((row, r) => (
       <div
         class="skills-marquee"
-        style={`--duration:${row.length * 3.2}s;--direction:${r % 2 ? 'reverse' : 'normal'}`}
+        style={`--duration:${row.length * 6}s;--direction:${r % 2 ? 'reverse' : 'normal'}`}
       >
         <ul class="skills-track">
           {[...row, ...row].map((skill, i) => (

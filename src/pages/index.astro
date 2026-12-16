@@ -94,19 +94,19 @@ const latest = getFeaturedJournal(posts)
   }
   @media (min-width: 1024px) {
     .home-bento :global([data-tile='stack']) {
-      order: 3;
-      grid-column: span 4;
-    }
-    .home-bento :global([data-tile='work']) {
       order: 4;
       grid-column: span 4;
     }
-    .home-bento :global([data-tile='tools']) {
+    .home-bento :global([data-tile='work']) {
       order: 5;
       grid-column: span 4;
     }
-    .home-bento :global([data-tile='skills']) {
+    .home-bento :global([data-tile='tools']) {
       order: 6;
+      grid-column: span 4;
+    }
+    .home-bento :global([data-tile='skills']) {
+      order: 3;
       grid-column: span 12;
     }
     .home-bento :global([data-tile='notes']) {
