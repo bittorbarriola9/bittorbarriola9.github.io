@@ -16,7 +16,7 @@ export const IDENTITY = {
   },
   name: SITE.title,
   statement:
-    'Industrial IT is my job and my hobby, and BSH has been my playground from day one. Tell me the plan and I will probably commit.',
+    'Tech is my job and my hobby, and BSH has been my playground from day one. Always building, always learning, never bored.',
   primary: { label: 'See my journey', href: '/journey/' },
   secondary: { label: 'About me', href: '/about/' },
   location: { label: 'Based in Navarra, Spain', href: '/about/#place' },
