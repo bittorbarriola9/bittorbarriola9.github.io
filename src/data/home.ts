@@ -28,8 +28,8 @@ export const IDENTITY = {
 export const NOW = {
   role: 'IT Product Owner · BSH',
   building:
-    'The Field Platform Edge Service: a microservices platform that connects the shop floor with the digital enterprise.',
-  exploring: ['AI workflows', 'Kubernetes & DevOps', 'Automations'],
+    'Field Platform Edge Service: a microservices platform that connects the shop floor with the digital enterprise.',
+  exploring: ['AI', 'DevOps', 'Cloud', 'Automation'],
   sponsor: { label: 'Sponsor', value: 'Powered by caffeine' },
   updated: 'December 2026',
 }
