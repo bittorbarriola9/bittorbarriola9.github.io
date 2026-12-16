@@ -5,7 +5,7 @@ import { ROLES } from './journey.ts'
 export const IDENTITY = {
   eyebrow: 'IT Product Owner',
   rotating: [
-    'Mechanical engineer turned IT',
+    'Mechanical engineer by degree, geek by nature',
     'Sport junkie',
     'Proud geek',
     'Powered by caffeine',
@@ -16,7 +16,7 @@ export const IDENTITY = {
   },
   name: SITE.title,
   statement:
-    'I started with machines, ended up with platforms. Tell me the plan and I will probably commit.',
+    'Industrial IT is my job and my hobby, and BSH has been my playground from day one. Tell me the plan and I will probably commit.',
   primary: { label: 'See my journey', href: '/journey/' },
   secondary: { label: 'About me', href: '/about/' },
   location: { label: 'Based in Navarra, Spain', href: '/about/#place' },
@@ -36,6 +36,7 @@ export const NOW = {
   building:
     'The Field Platform Edge Service: a microservices platform that connects the shop floor with the digital enterprise.',
   exploring: ['AI workflows', 'Kubernetes & DevOps', 'Automations'],
+  sponsor: { label: 'Sponsor', value: 'Powered by caffeine' },
   updated: 'December 2026',
 }
 

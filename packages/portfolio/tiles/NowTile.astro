@@ -4,7 +4,7 @@ import type { Now } from '../types.ts'
 
 type Props = Now
 
-const { role, building, exploring, updated } = Astro.props
+const { role, building, exploring, sponsor, updated } = Astro.props
 ---
 
 <BentoTile
@@ -43,6 +43,14 @@ const { role, building, exploring, updated } = Astro.props
         ))}
       </ul>
     </div>
+    {sponsor && (
+      <div class="bento-wake bento-wake-up">
+        <p class="text-muted-foreground text-sm">{sponsor.label}</p>
+        <p class="mt-1.5 text-sm leading-relaxed sm:text-base">
+          {sponsor.value}
+        </p>
+      </div>
+    )}
   </div>
 
   <p class="text-muted-foreground mt-6 font-mono text-[0.65rem] tracking-wide">

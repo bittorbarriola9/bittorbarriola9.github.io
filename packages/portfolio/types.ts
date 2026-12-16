@@ -17,6 +17,8 @@ export type Identity = {
 }
 
 export type Now = {
+  /** Optional extra line, e.g. a sponsor-style joke. */
+  sponsor?: { label: string; value: string }
   role: string
   building: string
   exploring: string[]

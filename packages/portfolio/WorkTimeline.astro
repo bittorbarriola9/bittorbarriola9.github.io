@@ -12,11 +12,7 @@ interface Props {
   currentLabel?: string
 }
 
-const {
-  roles,
-  icon = 'briefcase',
-  currentLabel = 'Current',
-} = Astro.props
+const { roles, icon = 'briefcase', currentLabel = 'Current' } = Astro.props
 
 const companies = new Map<
   string,
@@ -108,7 +104,9 @@ for (const role of roles) {
                       <>
                         <span>{role.start.slice(0, 4)}</span>
                         <span class="font-mono">-</span>
-                        <span>{role.end ? role.end.slice(0, 4) : 'Present'}</span>
+                        <span>
+                          {role.end ? role.end.slice(0, 4) : 'Present'}
+                        </span>
                       </>
                     )}
                   </dd>
