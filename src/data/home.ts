@@ -3,10 +3,20 @@ import { LINKS, SITE } from '../config.ts'
 import { ROLES } from './journey.ts'
 
 export const IDENTITY = {
-  eyebrow: 'IT Product Owner in Navarra',
+  eyebrow: 'IT Product Owner',
+  rotating: [
+    'Mechanical engineer turned IT',
+    'Sport junkie',
+    'Proud geek',
+    'Powered by caffeine',
+  ],
+  image: {
+    src: '/images/profile/memoji_G_laptop.png',
+    alt: 'Memoji of Bittor with a laptop',
+  },
   name: SITE.title,
   statement:
-    'Sport junkie, proud geek and certified workaholic. Tell me the plan and I will probably commit. Powered by caffeine.',
+    'I started with machines, ended up with platforms. Tell me the plan and I will probably commit.',
   primary: { label: 'See my journey', href: '/journey/' },
   secondary: { label: 'About me', href: '/about/' },
   location: { label: 'Based in Navarra, Spain', href: '/about/#place' },
@@ -32,9 +42,9 @@ export const NOW = {
 export const FEATURED = {
   name: 'This site',
   description:
-    'My personal corner of the internet: portfolio, journal and side projects. Started on Jekyll, moved to Astro, now running on Terrazzo.',
-  tags: ['Astro', 'Tailwind CSS', 'GitHub Pages', 'Open source'],
-  caption: 'Personal project, open source',
+    'Four lives in one repo: Jekyll, then SpaceAhead, now Terrazzo on Astro. Migrated with an AI pair programmer, deployed from GitHub Actions to GitHub Pages.',
+  tags: ['Astro 7', 'Tailwind 4', 'GitHub Actions', 'Open source'],
+  caption: 'Personal project, open source · read the code',
   href: SITE.sourceUrl,
   external: true,
 }
@@ -81,20 +91,10 @@ export const TOOLS = {
 export const LIFE = {
   title: 'Life outside code',
   interests: [
-    { label: 'Futsal', href: LINKS.instagram, external: true, icon: 'spark' },
-    {
-      label: 'Football',
-      href: LINKS.instagram,
-      external: true,
-      icon: 'compass',
-    },
-    { label: 'Padel', href: LINKS.instagram, external: true, icon: 'triangle' },
-    {
-      label: 'Open Source',
-      href: LINKS.github,
-      external: true,
-      icon: 'camera',
-    },
+    { label: 'Futsal', href: '/blog/', icon: 'trophy' },
+    { label: 'Football', href: '/blog/', icon: 'trophy' },
+    { label: 'Padel', href: LINKS.instagram, external: true, icon: 'camera' },
+    { label: 'Journal', href: '/blog/', icon: 'compass' },
   ] satisfies IconLink[],
   caption: 'Four football teams, three padel teams and a lot of coffee.',
 }

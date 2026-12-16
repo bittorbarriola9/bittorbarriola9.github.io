@@ -9,6 +9,10 @@ export type Identity = {
   primary: Link
   secondary: Link
   location: Link
+  /** Memoji or portrait shown beside the name on wide screens. */
+  image?: { src: string; alt: string }
+  /** Words that rotate after the eyebrow text. */
+  rotating?: string[]
   meta: { label: string; value: string }[]
 }
 

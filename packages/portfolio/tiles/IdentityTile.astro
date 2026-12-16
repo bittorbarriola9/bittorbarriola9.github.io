@@ -5,8 +5,17 @@ import type { Identity } from '../types.ts'
 
 type Props = Identity
 
-const { eyebrow, name, statement, primary, secondary, location, meta } =
-  Astro.props
+const {
+  eyebrow,
+  name,
+  statement,
+  primary,
+  secondary,
+  location,
+  meta,
+  image,
+  rotating = [],
+} = Astro.props
 const escape = (value: string) =>
   value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 // One word per line, then an accent dot. Built as a string so no whitespace
@@ -22,7 +31,17 @@ const nameHtml = `${name.split(' ').map(escape).join('<br />')}<span>.</span>`
   label="Introduction"
 >
   <div class="identity-copy">
-    <p class="bento-label bento-wake bento-wake-label">{eyebrow}</p>
+    <p class="bento-label bento-wake bento-wake-label">
+      {eyebrow}
+      {rotating.length > 0 && (
+        <>
+          {' · '}
+          <span class="identity-rotating" data-words={JSON.stringify(rotating)}>
+            {rotating[0]}
+          </span>
+        </>
+      )}
+    </p>
     <h1 class="bento-wake bento-wake-title" set:html={nameHtml} />
     <p class="identity-description">{statement}</p>
     <div class="identity-actions">
@@ -49,6 +68,17 @@ const nameHtml = `${name.split(' ').map(escape).join('<br />')}<span>.</span>`
       {location.label}
     </a>
   </div>
+  {image && (
+    <img
+      class="identity-image anim-float"
+      src={withBase(image.src)}
+      alt={image.alt}
+      width="260"
+      height="260"
+      loading="eager"
+      decoding="async"
+    />
+  )}
   <dl class="identity-meta">
     {meta.map((item, i) => (
       <div class="bento-wake bento-wake-up" style={`--wake-delay: ${i * 50}ms`}>
@@ -59,11 +89,49 @@ const nameHtml = `${name.split(' ').map(escape).join('<br />')}<span>.</span>`
   </dl>
 </BentoTile>
 
+<script>
+  const el = document.querySelector<HTMLElement>('.identity-rotating')
+  const words: string[] = JSON.parse(el?.dataset.words ?? '[]')
+  if (
+    el &&
+    words.length > 1 &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    let i = 0
+    setInterval(() => {
+      el.style.opacity = '0'
+      setTimeout(() => {
+        i = (i + 1) % words.length
+        el.textContent = words[i]
+        el.style.opacity = '1'
+      }, 300)
+    }, 2800)
+  }
+</script>
+
 <style>
   :global(.identity-tile) {
     display: grid;
     grid-template-columns: 1fr;
     background: hsl(var(--card));
+  }
+  .identity-rotating {
+    color: hsl(var(--primary));
+    transition: opacity 0.3s ease;
+  }
+  .identity-image {
+    display: none;
+  }
+  @media (min-width: 900px) {
+    .identity-image {
+      display: block;
+      position: absolute;
+      top: 28px;
+      right: 34px;
+      width: 240px;
+      height: auto;
+      pointer-events: none;
+    }
   }
   .identity-copy {
     padding: 34px 34px 28px;
