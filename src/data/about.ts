@@ -5,7 +5,7 @@ import {
   type ShelfItem,
 } from '@terrazzo/portfolio'
 import { LINKS } from '../config.ts'
-import { ROLES } from './work.ts'
+import { ROLES } from './journey.ts'
 
 export const INTRO = {
   greeting: "Hey, I'm Alex!",

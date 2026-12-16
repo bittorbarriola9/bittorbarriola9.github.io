@@ -1,13 +1,13 @@
 import { yearsOfExperience, type IconLink } from '@terrazzo/portfolio'
 import { LINKS, SITE } from '../config.ts'
-import { ROLES } from './work.ts'
+import { ROLES } from './journey.ts'
 
 export const IDENTITY = {
   eyebrow: 'Engineer in Lisbon',
   name: SITE.title,
   statement:
     'I build calm, fast web products: design systems, data-heavy dashboards, and the small tools that keep teams shipping.',
-  primary: { label: 'See the work', href: '/work/' },
+  primary: { label: 'See my journey', href: '/journey/' },
   secondary: { label: 'About me', href: '/about/' },
   location: { label: 'Based in Lisbon, Portugal', href: '/about/#place' },
   meta: [
@@ -52,8 +52,8 @@ export const SELECTED_WORK = {
     { label: 'Dashboards', icon: 'chart' },
     { label: 'Developer Tools', icon: 'terminal' },
   ] as const,
-  href: '/work/',
-  action: 'View work',
+  href: '/journey/',
+  action: 'View journey',
 }
 
 /** Names match brand icons in packages/ui/brands.ts; others get a monogram. */

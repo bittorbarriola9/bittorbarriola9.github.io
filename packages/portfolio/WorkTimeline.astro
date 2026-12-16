@@ -3,14 +3,20 @@
  * Roles grouped by company. Roles with a summary or sections expand and
  * collapse with <details>.
  */
-import { Icon } from '@terrazzo/ui'
+import { Icon, type IconName } from '@terrazzo/ui'
 import type { Role } from './types.ts'
 
 interface Props {
   roles: Role[]
+  icon?: IconName
+  currentLabel?: string
 }
 
-const { roles } = Astro.props
+const {
+  roles,
+  icon = 'briefcase',
+  currentLabel = 'Current',
+} = Astro.props
 
 const companies = new Map<
   string,
@@ -48,7 +54,7 @@ for (const role of roles) {
         </h3>
         {current && (
           <span class="relative flex items-center justify-center">
-            <span class="sr-only">Current employer</span>
+            <span class="sr-only">{currentLabel}</span>
             <span class="bg-primary absolute inline-flex size-3 animate-ping rounded-full opacity-50 motion-reduce:animate-none" />
             <span class="bg-primary relative inline-flex size-2 rounded-full" />
           </span>
@@ -62,7 +68,7 @@ for (const role of roles) {
             <>
               <div class="relative z-1 mb-1 flex items-start gap-3 text-base">
                 <div class="bg-muted text-muted-foreground border-muted-foreground/15 ring-line ring-offset-background flex size-6 shrink-0 items-center justify-center rounded-lg border ring-1 ring-offset-1">
-                  <Icon name="briefcase" class="size-4" />
+                  <Icon name={icon} class="size-4" />
                 </div>
                 <h4 class="text-foreground flex-1 font-medium text-balance">
                   {role.title}
@@ -96,9 +102,15 @@ for (const role of roles) {
                 <div>
                   <dt class="sr-only">Employment period</dt>
                   <dd class="flex items-center gap-0.5 tabular-nums">
-                    <span>{role.start.slice(0, 4)}</span>
-                    <span class="font-mono">-</span>
-                    <span>{role.end ? role.end.slice(0, 4) : 'Present'}</span>
+                    {role.period ? (
+                      <span>{role.period}</span>
+                    ) : (
+                      <>
+                        <span>{role.start.slice(0, 4)}</span>
+                        <span class="font-mono">-</span>
+                        <span>{role.end ? role.end.slice(0, 4) : 'Present'}</span>
+                      </>
+                    )}
                   </dd>
                 </div>
               </dl>

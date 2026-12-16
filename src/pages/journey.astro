@@ -1,0 +1,36 @@
+---
+import JourneyTabs from '../components/JourneyTabs.astro'
+import PageLayout from '../layouts/PageLayout.astro'
+import { PAGES } from '../config.ts'
+import {
+  EDUCATION,
+  FOCUS_AREAS,
+  HIGHLIGHTS,
+  ROLES,
+  SPORTS_CAREER,
+  SPORTS_ROLES,
+} from '../data/journey.ts'
+---
+
+<PageLayout title={PAGES.journey.title} description={PAGES.journey.description}>
+  <Fragment slot="header">
+    <h1 class="scroll-m-20 text-3xl font-semibold tracking-tight sm:text-4xl">
+      {PAGES.journey.title}
+    </h1>
+    <p class="text-muted-foreground mt-3 max-w-2xl text-base">
+      {PAGES.journey.description}
+    </p>
+    <p class="text-muted-foreground mt-5 max-w-3xl text-sm leading-relaxed">
+      <strong class="text-foreground font-semibold">Focus areas</strong>
+      {FOCUS_AREAS}
+    </p>
+  </Fragment>
+
+  <JourneyTabs
+    roles={ROLES}
+    highlights={HIGHLIGHTS}
+    education={EDUCATION}
+    sportsCareer={SPORTS_CAREER}
+    sportsRoles={SPORTS_ROLES}
+  />
+</PageLayout>

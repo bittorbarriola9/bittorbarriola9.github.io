@@ -43,7 +43,7 @@ export const SOCIALS = [
 
 export const NAV = [
   { label: 'About', href: '/about/' },
-  { label: 'Work', href: '/work/' },
+  { label: 'Journey', href: '/journey/' },
   { label: 'Experiments', href: '/experiments/' },
   { label: 'Journal', href: '/blog/' },
 ]
@@ -54,10 +54,10 @@ export const PAGES = {
     description:
       'Mechanical engineer, IT Product Owner, tech enthusiast & sports junkie.',
   },
-  work: {
-    title: 'Work',
+  journey: {
+    title: 'Journey',
     description:
-      'IT Product Owner and software engineer bridging physical manufacturing with digital enterprise systems.',
+      'My path across IT product & software engineering, mechanical engineering studies, and competitive football, futsal, and pelota.',
   },
   experiments: {
     title: 'Experiments',

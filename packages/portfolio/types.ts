@@ -63,10 +63,12 @@ export type Role = {
   company: string
   companyUrl?: string
   title: string
-  /** `YYYY-MM`; the timeline shows the year. */
+  /** `YYYY-MM`; the timeline shows the year unless `period` is set. */
   start: string
   /** Leave out for a current role. */
   end?: string
+  /** Custom period label (e.g., for academic stages). */
+  period?: string
   type?: string
   summary?: string
   sections?: RoleSection[]

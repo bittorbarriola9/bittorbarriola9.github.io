@@ -37,7 +37,7 @@ import {
   STACK,
   TOOLS,
 } from '../data/home.ts'
-import { ROLES } from '../data/work.ts'
+import { ROLES } from '../data/journey.ts'
 
 const posts = (await getCollection('blog', isListedPost))
   .map(toBlogPostSummary)
@@ -77,7 +77,7 @@ const latest = getFeaturedJournal(posts)
       )}
       <LifeTile {...LIFE} />
       <WorkTile {...SELECTED_WORK} themes={[...SELECTED_WORK.themes]} />
-      <BuildLogTile entries={buildLog(posts, ROLES)} />
+      <BuildLogTile entries={buildLog(posts, ROLES, '/journey/')} />
       <ContactTile {...CONTACT} />
     </div>
   </main>
