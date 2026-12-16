@@ -44,7 +44,6 @@ export const SOCIALS = [
 export const NAV = [
   { label: 'About', href: '/about/' },
   { label: 'Journey', href: '/journey/' },
-  { label: 'Experiments', href: '/experiments/' },
   { label: 'Journal', href: '/blog/' },
 ]
 
@@ -58,10 +57,6 @@ export const PAGES = {
     title: 'Journey',
     description:
       'My path across IT product & software engineering, mechanical engineering studies, and competitive football, futsal, and pelota.',
-  },
-  experiments: {
-    title: 'Experiments',
-    description: 'Side projects, automations, and tech experiments.',
   },
   blog: {
     title: 'Journal',

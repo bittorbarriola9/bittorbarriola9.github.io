@@ -4,7 +4,6 @@ import { getCollection } from 'astro:content'
 import { getAllTags, isListedPost, toBlogPostSummary } from '@terrazzo/blog'
 import { renderOgPng, type OgImage } from '@terrazzo/seo'
 import { PAGES, SITE } from '../../config.ts'
-import { EXPERIMENTS } from '../../data/experiments.ts'
 
 export const getStaticPaths = (async () => {
   const page = (path: string, title: string, description: string): OgImage => ({
@@ -37,14 +36,6 @@ export const getStaticPaths = (async () => {
       title: tag,
       description: `Posts about ${tag}`,
       eyebrow: 'Topic',
-    })
-  }
-  for (const experiment of EXPERIMENTS) {
-    images.push({
-      path: `experiments/${experiment.slug}`,
-      title: experiment.title,
-      description: experiment.blurb,
-      eyebrow: 'Experiment',
     })
   }
 

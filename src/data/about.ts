@@ -1,109 +1,99 @@
-import {
-  yearsOfExperience,
-  type Folder,
-  type Place,
-  type ShelfItem,
-} from '@terrazzo/portfolio'
+import type { Folder, Place, ShelfItem } from '@terrazzo/portfolio'
 import { LINKS } from '../config.ts'
-import { ROLES } from './journey.ts'
 
 export const INTRO = {
-  greeting: "Hey, I'm Alex!",
-  /** Portrait shown next to the bio; replace public/me.svg with your photo or drawing. */
+  greeting: "Hi, I'm Bittor!",
+  /** Portrait shown next to the bio. */
   portrait: '/images/profile/memoji_G_hello.png',
   portraitAlt: 'Bittor Barriola memoji waving hello',
   paragraphs: [
-    `I'm a product engineer with ${yearsOfExperience(ROLES)} years of building web apps, design systems, and internal tools. I like owning a problem the whole way: figure out what is worth building, design it, ship it, then check that it actually helped.`,
-    'Right now I lead the design system at Northwind Labs, where four product teams build on the same components, tokens, and docs. Before that I built client apps at Acme Studio and wrote my first production code at Initech.',
-    "Outside work I'm usually out with a camera, or tinkering with small open source tools.",
+    'Mechanical engineer by diploma, Product Owner by job title, and full-time tech addict by natural instinct. Most people online know me as bittorbarriola9, mostly because apparently using the same username everywhere counts as having a personal brand nowadays.',
+    'My work life is split into two parallel universes. One is the "serious corporate" world: endless Teams meetings, Jira tickets, roadmaps, planning sessions, and trying to make complicated things sound simple without starting another meeting about the meeting. The other is my technical playground: VS Code always open, GitHub repos, Kubernetes clusters, DevOps, dashboards, automations and integrations. It sadly gets smaller over time, but it is where I lose track of time and enjoy myself the most.',
+    "Outside work I'm still kind of working. I'm constantly testing new tools, AI platforms, gadgets, workflows, podcasts and anything remotely capable of making life smarter or easier. Some people relax watching Netflix; I relax reorganizing dashboards and discovering AI tools at 1AM.",
+    "And then there's sport, my second operating system: futsal, football and padel, mostly. I currently play in four football teams and three padel teams, which sounds impressive until you realize it's probably poor time management with extra cardio. All of it runs on a lot of coffee.",
+    'This site is my little digital space to share projects, ideas, experiments and probably a few overly ambitious concepts that sounded easier in my head. If you made it this far, feel free to say hi or send a virtual coffee.',
   ],
 }
 
 export const FOLDERS: Folder[] = [
-  { id: '01', category: 'build', tools: ['typescript', 'react', 'node'] },
-  { id: '02', category: 'data', tools: ['postgres', 'sqlite', 'duckdb'] },
-  { id: '03', category: 'design', tools: ['figma', 'tokens', 'motion'] },
-  { id: '04', category: 'ship', tools: ['astro', 'docker', 'ci'] },
+  {
+    id: '01',
+    category: 'product',
+    tools: ['jira', 'confluence', 'miro', 'mural'],
+  },
+  {
+    id: '02',
+    category: 'build',
+    tools: ['c#', 'python', 'javascript', 'astro'],
+  },
+  {
+    id: '03',
+    category: 'cloud',
+    tools: ['gcp', 'rancher', 'jenkins', 'artifactory'],
+  },
+  {
+    id: '04',
+    category: 'data',
+    tools: ['sql server', 'power bi', 'matlab', 'minitab'],
+  },
 ]
 
 /** Map embeds come from openstreetmap.org → Share → HTML. */
 export const PLACES: Place[] = [
   {
     id: 'current',
-    code: 'PT',
+    code: 'NA',
     label: 'Current',
-    note: 'Based in Lisbon, Portugal.',
-    coords: '38.7223° N, 9.1393° W',
+    note: 'Based in Navarra, Spain. Studied Mechanical Engineering in Pamplona.',
+    coords: '42.8125° N, 1.6458° W',
     embed:
-      'https://www.openstreetmap.org/export/embed.html?bbox=-9.1993%2C38.6923%2C-9.0793%2C38.7523&layer=mapnik&marker=38.7223%2C-9.1393',
-    link: 'https://www.openstreetmap.org/?mlat=38.7223&mlon=-9.1393#map=13/38.7223/-9.1393',
-  },
-  {
-    id: 'studied',
-    code: 'OP',
-    label: 'Studied',
-    note: 'Studied in Porto, Portugal.',
-    coords: '41.1579° N, 8.6291° W',
-    embed:
-      'https://www.openstreetmap.org/export/embed.html?bbox=-8.6691%2C41.1279%2C-8.5891%2C41.1879&layer=mapnik&marker=41.1579%2C-8.6291',
-    link: 'https://www.openstreetmap.org/?mlat=41.1579&mlon=-8.6291#map=13/41.1579/-8.6291',
+      'https://www.openstreetmap.org/export/embed.html?bbox=-1.7058%2C42.7825%2C-1.5858%2C42.8425&layer=mapnik&marker=42.8125%2C-1.6458',
+    link: 'https://www.openstreetmap.org/?mlat=42.8125&mlon=-1.6458#map=13/42.8125/-1.6458',
   },
 ]
 
 export const SHELF: ShelfItem[] = [
   {
-    title: 'Open Source',
-    author: 'GitHub',
+    title: 'GitHub',
+    author: 'Code',
     category: 'build',
     href: LINKS.github,
     external: true,
   },
   {
-    title: 'UI Experiments',
-    author: 'Dribbble',
-    category: 'craft',
+    title: 'LinkedIn',
+    author: 'Career',
+    category: 'build',
     href: LINKS.linkedin,
     external: true,
   },
   {
-    title: 'Design Work',
-    author: 'Behance',
-    category: 'craft',
-    href: LINKS.x,
+    title: 'Instagram',
+    author: 'Sport and life',
+    category: 'life',
+    href: LINKS.instagram,
     external: true,
   },
   {
-    title: 'Writing',
-    author: 'DEV',
-    category: 'build',
+    title: 'TikTok',
+    author: 'Random',
+    category: 'life',
     href: LINKS.tiktok,
     external: true,
   },
   {
-    title: 'Photography',
-    author: 'Instagram',
-    category: 'life',
-    href: LINKS.instagram,
-    external: true,
-  },
-  {
-    title: 'Travel',
-    author: 'Instagram',
-    category: 'life',
-    href: LINKS.instagram,
+    title: 'X',
+    author: 'Tech and AI',
+    category: 'craft',
+    href: LINKS.x,
     external: true,
   },
   { title: 'Journal', author: 'This site', category: 'build', href: '/blog/' },
 ]
 
 export const PHOTOS = {
-  title: 'Recent photos',
+  title: 'Sport and life',
   link: { label: 'Instagram', href: LINKS.instagram },
-  categories: [
-    { label: 'All', href: LINKS.instagram },
-    { label: 'Streets', href: LINKS.instagram },
-    { label: 'Travel', href: LINKS.instagram },
-    { label: 'Design', href: LINKS.x },
-  ],
-  text: 'Travel photos and visual notes live on Instagram: coastlines, streets, and whatever else was worth stopping for.',
+  categories: [{ label: 'All', href: LINKS.instagram }],
+  text: 'Matches, trips and the occasional coffee live on Instagram.',
 }

@@ -12,7 +12,6 @@ import {
   BuildLogTile,
   BuildingTile,
   ContactTile,
-  ExperimentsTile,
   FeaturedTile,
   IdentityTile,
   LifeTile,
@@ -25,7 +24,6 @@ import {
 } from '@terrazzo/portfolio'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { PAGES, SITE } from '../config.ts'
-import { EXPERIMENTS } from '../data/experiments.ts'
 import {
   BUILDING,
   CONTACT,
@@ -52,7 +50,6 @@ const latest = getFeaturedJournal(posts)
       <NowTile {...NOW} />
       <FeaturedTile {...FEATURED} />
       <BuildingTile {...BUILDING} />
-      <ExperimentsTile items={EXPERIMENTS} href={withBase('/experiments/')} />
       <StackTile items={STACK} />
       <ToolsTile {...TOOLS} />
       {latest ? (
