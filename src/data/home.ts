@@ -46,26 +46,21 @@ export const SELECTED_WORK = {
   action: 'View journey',
 }
 
-/** Names match brand icons in packages/ui/brands.ts; others get a monogram. */
-export const STACK = [
-  { name: 'Python', useCases: ['Scripts', 'Web apps', 'Automation'] },
-  { name: 'C#', useCases: ['.NET middleware', 'Web apps'] },
-  { name: 'TypeScript', useCases: ['Web projects', 'Tooling'] },
-  { name: 'Google Cloud', useCases: ['Platform hosting', 'GCP adoption'] },
-  { name: 'Power BI', useCases: ['Reports', 'Dashboards'] },
-  { name: 'Jira', useCases: ['Backlogs', 'Roadmaps'] },
-  { name: 'Figma', useCases: ['Design', 'Prototypes'] },
-  { name: 'Astro', useCases: ['Content sites', 'This site'] },
-]
-
-export const TOOLS = {
-  title: 'Current rotation',
-  description: 'Apps I keep open for building, planning, and AI experiments.',
-  tools: ['VS Code', 'Jira', 'Claude', 'ChatGPT'],
+export const WORK_LIFE = {
+  tile: 'daywork',
+  title: 'On the clock',
+  interests: [
+    { label: 'Product ownership', href: '/journey/', icon: 'briefcase' },
+    { label: 'Edge platforms', href: '/journey/', icon: 'network' },
+    { label: 'Cloud & DevOps', href: '/journey/', icon: 'layers' },
+    { label: 'Software architecture', href: '/journey/', icon: 'terminal' },
+    { label: 'AI workflows', href: '/journey/', icon: 'spark' },
+  ] satisfies IconLink[],
+  caption: 'Industrial IT by day, microservices and Kubernetes by choice.',
 }
 
 export const LIFE = {
-  title: 'Life outside code',
+  title: 'Off the clock',
   interests: [
     { label: 'Futsal', href: '/blog/', icon: 'trophy' },
     { label: 'Football', href: '/blog/', icon: 'trophy' },

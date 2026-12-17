@@ -15,23 +15,12 @@ import {
   LifeTile,
   NotesTile,
   NowTile,
-  StackTile,
-  ToolsTile,
-  WorkTile,
   buildLog,
 } from '@terrazzo/portfolio'
 import SkillsTile from '../components/SkillsTile.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { PAGES, SITE } from '../config.ts'
-import {
-  CONTACT,
-  IDENTITY,
-  LIFE,
-  NOW,
-  SELECTED_WORK,
-  STACK,
-  TOOLS,
-} from '../data/home.ts'
+import { CONTACT, IDENTITY, LIFE, WORK_LIFE, NOW } from '../data/home.ts'
 import { SKILL_ROWS } from '../data/skills.ts'
 import { ROLES } from '../data/journey.ts'
 
@@ -46,8 +35,6 @@ const latest = getFeaturedJournal(posts)
     <div class="bento-grid home-bento">
       <IdentityTile {...IDENTITY} />
       <NowTile {...NOW} />
-      <StackTile items={STACK} />
-      <ToolsTile {...TOOLS} />
       {latest ? (
         <NotesTile
           eyebrow={PAGES.blog.title}
@@ -68,8 +55,8 @@ const latest = getFeaturedJournal(posts)
           meta=""
         />
       )}
+      <LifeTile {...WORK_LIFE} />
       <LifeTile {...LIFE} />
-      <WorkTile {...SELECTED_WORK} themes={[...SELECTED_WORK.themes]} />
       <SkillsTile title="My Skills" rows={SKILL_ROWS} />
       <BuildLogTile entries={buildLog(posts, ROLES, '/journey/')} />
       <ContactTile {...CONTACT} />
@@ -93,45 +80,34 @@ const latest = getFeaturedJournal(posts)
     background: hsl(var(--secondary) / 0.55);
   }
   @media (min-width: 1024px) {
-    .home-bento :global([data-tile='stack']) {
+    .home-bento :global([data-tile='daywork']) {
       order: 4;
-      grid-column: span 4;
-    }
-    .home-bento :global([data-tile='work']) {
-      order: 5;
-      grid-column: span 4;
-    }
-    .home-bento :global([data-tile='tools']) {
-      order: 6;
-      grid-column: span 4;
+      grid-column: span 6;
     }
     .home-bento :global([data-tile='skills']) {
       order: 3;
       grid-column: span 12;
     }
     .home-bento :global([data-tile='notes']) {
-      order: 7;
+      order: 6;
       grid-column: span 7;
     }
     .home-bento :global([data-tile='life']) {
-      order: 8;
-      grid-column: span 5;
+      order: 5;
+      grid-column: span 6;
     }
     .home-bento :global([data-tile='log']) {
-      order: 9;
-      grid-column: span 6;
+      order: 7;
+      grid-column: span 5;
     }
     .home-bento :global([data-tile='contact']) {
-      order: 10;
-      grid-column: span 6;
+      order: 8;
+      grid-column: span 12;
     }
   }
   @media (max-width: 639px) {
     .home-bento {
       gap: 12px;
-    }
-    .home-bento :global([data-tile='building']) {
-      padding-bottom: 110px;
     }
   }
 </style>

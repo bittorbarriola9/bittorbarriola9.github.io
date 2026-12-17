@@ -8,13 +8,15 @@ interface Props {
   title: string
   interests: IconLink[]
   caption: string
+  /** Layout hook; use a distinct value when rendering more than one. */
+  tile?: string
 }
 
-const { title, interests, caption } = Astro.props
+const { title, interests, caption, tile = 'life' } = Astro.props
 ---
 
 <BentoTile
-  tile="life"
+  tile={tile}
   class="order-8 col-span-1 flex min-h-[240px] flex-col justify-between overflow-hidden p-5 sm:p-6 lg:order-9 lg:col-span-4"
   delay={220}
   label={title}
