@@ -32,13 +32,23 @@ const { title, interests, caption, tile = 'life' } = Astro.props
             href={withBase(interest.href)}
             target={interest.external ? '_blank' : undefined}
             rel={interest.external ? 'noopener noreferrer' : undefined}
-            class="hover:text-primary bento-wake bento-wake-up flex items-start gap-2.5 text-lg font-medium tracking-tight transition-colors sm:text-xl"
+            class:list={[
+              'hover:text-primary bento-wake bento-wake-up flex gap-2.5 text-lg font-medium tracking-tight transition-colors sm:text-xl',
+              interest.wide
+                ? 'items-center justify-center text-center'
+                : 'items-start',
+            ]}
             style={`--wake-delay: ${i * 40}ms`}
           >
             <span class="text-primary/80 mt-1 inline-flex size-7 shrink-0 items-center justify-center">
               <Icon name={interest.icon} class="size-5" strokeWidth={1.5} />
             </span>
             <span>{interest.label}</span>
+            {interest.wide && (
+              <span class="text-primary/80 mt-1 inline-flex size-7 shrink-0 items-center justify-center">
+                <Icon name={interest.icon} class="size-5" strokeWidth={1.5} />
+              </span>
+            )}
           </a>
         </li>
       ))}
