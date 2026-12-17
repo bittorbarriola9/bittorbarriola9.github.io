@@ -29,15 +29,15 @@ const placed = interests.map((interest) => {
 
 <BentoTile
   tile={tile}
-  class="order-8 col-span-1 flex min-h-[240px] flex-col justify-between overflow-hidden p-5 sm:p-6 lg:order-9 lg:col-span-4"
+  class="order-8 col-span-1 flex min-h-[320px] flex-col justify-between overflow-hidden p-5 sm:p-6 lg:order-9 lg:col-span-4"
   delay={220}
   label={title}
 >
-  <div class="relative z-10">
+  <div class="relative z-10 flex flex-1 flex-col">
     <h2 class="bento-wake bento-wake-title text-xl font-semibold tracking-tight">
       {title}
     </h2>
-    <ul class="mt-5 grid grid-cols-2 gap-3">
+    <ul class="mt-5 grid flex-1 auto-rows-fr grid-cols-2 items-center gap-3">
       {placed.map(({ interest, right }, i) => (
         <li class:list={[interest.wide && 'col-span-2']}>
           <a
