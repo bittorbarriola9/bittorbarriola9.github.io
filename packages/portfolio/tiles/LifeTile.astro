@@ -7,7 +7,7 @@ import type { IconLink } from '../types.ts'
 interface Props {
   title: string
   interests: IconLink[]
-  caption: string
+  caption?: string
   /** Layout hook; use a distinct value when rendering more than one. */
   tile?: string
 }
@@ -27,7 +27,7 @@ const { title, interests, caption, tile = 'life' } = Astro.props
     </h2>
     <ul class="mt-5 grid grid-cols-2 gap-3">
       {interests.map((interest, i) => (
-        <li>
+        <li class:list={[interest.wide && 'col-span-2']}>
           <a
             href={withBase(interest.href)}
             target={interest.external ? '_blank' : undefined}
@@ -49,5 +49,7 @@ const { title, interests, caption, tile = 'life' } = Astro.props
     class="bg-primary/10 anim-breathe pointer-events-none absolute -right-6 -bottom-10 h-40 w-40 rounded-full opacity-60 blur-2xl transition-[opacity,transform] duration-500 group-hover:scale-110 group-hover:opacity-90"
     aria-hidden="true"
   ></div>
-  <p class="text-muted-foreground relative z-10 mt-6 text-sm">{caption}</p>
+  {caption && (
+    <p class="text-muted-foreground relative z-10 mt-6 text-sm">{caption}</p>
+  )}
 </BentoTile>

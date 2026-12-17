@@ -44,7 +44,7 @@ export type Building = {
 
 export type StackItem = { name: string; useCases: string[] }
 
-export type IconLink = Link & { icon: IconName }
+export type IconLink = Link & { icon: IconName; wide?: boolean }
 
 export type Experiment = {
   slug: string

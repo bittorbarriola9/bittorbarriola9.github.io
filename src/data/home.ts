@@ -50,24 +50,33 @@ export const WORK_LIFE = {
   tile: 'daywork',
   title: 'On the clock',
   interests: [
-    { label: 'Product ownership', href: '/journey/', icon: 'briefcase' },
-    { label: 'Edge platforms', href: '/journey/', icon: 'network' },
-    { label: 'Cloud & DevOps', href: '/journey/', icon: 'layers' },
-    { label: 'Software architecture', href: '/journey/', icon: 'terminal' },
-    { label: 'AI workflows', href: '/journey/', icon: 'spark' },
+    { label: 'Product Ownership', href: '/journey/', icon: 'briefcase' },
+    { label: 'Edge Platform', href: '/journey/', icon: 'network' },
+    {
+      label: 'Cloud, DevOps & Architecture',
+      href: '/journey/',
+      icon: 'layers',
+      wide: true,
+    },
+    { label: 'AI', href: '/journey/', icon: 'spark' },
+    { label: 'Industrial IT', href: '/journey/', icon: 'terminal' },
   ] satisfies IconLink[],
-  caption: 'Industrial IT by day, microservices and Kubernetes by choice.',
 }
 
 export const LIFE = {
   title: 'Off the clock',
   interests: [
-    { label: 'Futsal', href: '/blog/', icon: 'trophy' },
-    { label: 'Football', href: '/blog/', icon: 'trophy' },
-    { label: 'Padel', href: LINKS.instagram, external: true, icon: 'camera' },
-    { label: 'Journal', href: '/blog/', icon: 'compass' },
+    { label: 'Futsal & Football', href: '/blog/', icon: 'football' },
+    { label: 'Padel', href: LINKS.instagram, external: true, icon: 'tennis' },
+    {
+      label: 'Quality time with my partner',
+      href: '/about/',
+      icon: 'handshake',
+      wide: true,
+    },
+    { label: 'Tech', href: LINKS.github, external: true, icon: 'cpu' },
+    { label: 'Films & Series', href: '/about/', icon: 'popcorn' },
   ] satisfies IconLink[],
-  caption: 'Four football teams, three padel teams and a lot of coffee.',
 }
 
 export const CONTACT = {
