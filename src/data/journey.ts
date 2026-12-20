@@ -23,9 +23,18 @@ export const ROLES: Role[] = [
         ],
       },
       {
+        title: 'Product Ownership',
+        items: [
+          'Being the visible face of the product: presentations, roadmaps and guiding stakeholders and teams.',
+          'Documentation, ticket handling and backlog management.',
+          'Fighting over costs: finding savings and restructuring where it makes sense.',
+        ],
+      },
+      {
         title: 'Cloud, DevOps & AI',
         items: [
-          'Driving cloud adoption (GCP) and DevOps practices across platform services.',
+          'Working in both worlds: the classic on-premise stack and infrastructure of large multinationals, and the cloud (GCP) where more and more services and consumption now live.',
+          'Bridging the two day to day: looking for improvements, new paths and new technologies to adopt, and applying DevOps practices across platform services.',
           'Actively exploring and integrating modern AI workflows into daily engineering and product operations.',
         ],
       },
@@ -94,7 +103,14 @@ export const ROLES: Role[] = [
         ],
       },
     ],
-    skills: ['C#', 'JavaScript', 'SQL', 'Auto-ID', 'CI/CD', 'Industrial Hardware'],
+    skills: [
+      'C#',
+      'JavaScript',
+      'SQL',
+      'Auto-ID',
+      'CI/CD',
+      'Industrial Hardware',
+    ],
   },
   {
     company: 'BSH',
@@ -156,7 +172,14 @@ export const HIGHLIGHTS: Highlight[] = [
       'Steered the evolution of a microservices-based edge platform covering end-to-end solution architecture, enterprise network integrations, GCP cloud adoption, and DevOps practices.',
     result:
       'Automated and digitized daily manufacturing workflows across plants while establishing a foundation for modern AI workflows in daily operations.',
-    stack: ['Microservices', 'GCP', 'Kubernetes', 'Rancher', 'DevOps', 'AI Workflows'],
+    stack: [
+      'Microservices',
+      'GCP',
+      'Kubernetes',
+      'Rancher',
+      'DevOps',
+      'AI Workflows',
+    ],
   },
   {
     title: 'SAP S/4HANA Industrial Device & Printing Tracks',
