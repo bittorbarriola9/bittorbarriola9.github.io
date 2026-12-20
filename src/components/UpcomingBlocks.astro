@@ -1,0 +1,25 @@
+---
+const blocks = [
+  {
+    title: 'A day in my life',
+    hint: 'From the first coffee to the last commit.',
+  },
+  { title: 'My setup', hint: 'Gear, tools and the desk where it happens.' },
+  { title: 'Values', hint: 'How I work and what I care about.' },
+  { title: 'Quick questions', hint: 'Tabs or spaces? Coffee or more coffee?' },
+]
+---
+
+<section class="mx-auto w-full max-w-6xl px-5 pb-16 sm:pb-20">
+  <ul class="grid gap-4 sm:grid-cols-2">
+    {blocks.map((b) => (
+      <li class="border-border/70 bg-card/40 flex flex-col gap-2 rounded-2xl border border-dashed p-6">
+        <span class="text-primary font-mono text-[0.65rem] tracking-[0.14em] uppercase">
+          Under development
+        </span>
+        <h2 class="text-xl font-semibold tracking-tight">{b.title}</h2>
+        <p class="text-muted-foreground text-sm">{b.hint}</p>
+      </li>
+    ))}
+  </ul>
+</section>
