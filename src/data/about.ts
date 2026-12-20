@@ -8,6 +8,7 @@ export const INTRO = {
   /** Portrait shown beside the greeting. */
   portrait: '/images/profile/memoji_G_hello.png',
   portraitAlt: 'Bittor Barriola memoji waving hello',
+  playerImage: '/images/profile/memoji_PlayerCard.png',
   player: {
     rating: 88,
     position: 'PO',
