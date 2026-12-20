@@ -22,75 +22,8 @@ const { title, posts, allHref } = Astro.props
   delay={200}
   label={title}
 >
-  <div class="flex items-center justify-between gap-4">
-    <div class="flex items-center gap-4">
-      <svg
-        class="h-14 w-11 shrink-0 opacity-80"
-        viewBox="0 0 68 88"
-        fill="none"
-        aria-hidden="true"
-      >
-        <rect
-          x="8"
-          y="4"
-          width="52"
-          height="72"
-          rx="4"
-          class="anim-float fill-card stroke-border"
-          stroke-width="1"
-        />
-        <rect
-          x="4"
-          y="8"
-          width="52"
-          height="72"
-          rx="4"
-          class="fill-secondary/60 stroke-border"
-          stroke-width="1"
-        />
-        <rect
-          x="14"
-          y="20"
-          width="28"
-          height="4"
-          rx="1.5"
-          class="fill-primary/60"
-        />
-        <rect
-          x="14"
-          y="30"
-          width="36"
-          height="3"
-          rx="1"
-          class="fill-muted-foreground/25"
-        />
-        <rect
-          x="14"
-          y="38"
-          width="32"
-          height="3"
-          rx="1"
-          class="fill-muted-foreground/20"
-        />
-        <rect
-          x="14"
-          y="46"
-          width="34"
-          height="3"
-          rx="1"
-          class="fill-muted-foreground/15"
-        />
-        <rect
-          x="14"
-          y="54"
-          width="22"
-          height="3"
-          rx="1"
-          class="fill-muted-foreground/15"
-        />
-      </svg>
-      <h2 class="text-xl font-semibold tracking-tight">{title}</h2>
-    </div>
+  <div class="flex items-baseline justify-between gap-4">
+    <h2 class="text-xl font-semibold tracking-tight">{title}</h2>
     <a class="journal-all" href={withBase(allHref)}>
       All posts <span aria-hidden="true">→</span>
     </a>
