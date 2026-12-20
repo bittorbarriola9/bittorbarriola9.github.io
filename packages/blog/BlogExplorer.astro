@@ -69,9 +69,11 @@ const layouts = [
               class={toggle}
               data-layout={value}
               aria-pressed={value === 'list'}
+              aria-label={label}
+              title={label}
             >
-              <Icon name={icon} class="size-3.5" />
-              {label}
+              <Icon name={icon} class="size-4 sm:size-3.5" />
+              <span class="sr-only sm:not-sr-only">{label}</span>
             </button>
           ))}
         </div>
