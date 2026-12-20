@@ -10,7 +10,7 @@ export const INTRO = {
   portraitAlt: 'Bittor Barriola memoji waving hello',
   playerImage: '/images/profile/memoji_PlayerCard.png',
   player: {
-    rating: 88,
+    rating: 97,
     position: 'PO',
     name: '@bittorbarriola9',
     club: 'BSH',
