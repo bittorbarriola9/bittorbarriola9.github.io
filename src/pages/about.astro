@@ -1,5 +1,5 @@
 ---
-import { withBase } from '@terrazzo/ui'
+import { Icon, withBase } from '@terrazzo/ui'
 import { LocationMap, Shelf, StackFolders } from '@terrazzo/portfolio'
 import SkillsTile from '../components/SkillsTile.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
@@ -11,24 +11,21 @@ import { FOLDERS, INTRO, PHOTOS, PLACES, SHELF } from '../data/about.ts'
 <BaseLayout title={PAGES.about.title} description={PAGES.about.description}>
   <main class="about-page relative w-full" transition:animate="fade">
     <section
-      class="mx-auto w-full max-w-6xl px-5 pt-16 pb-16 sm:pt-24 sm:pb-20"
+      class="mx-auto w-full max-w-5xl px-5 pt-14 pb-10 sm:pt-20 sm:pb-14"
       aria-labelledby="about-heading"
     >
-      <div class="grid items-start gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:gap-16 lg:gap-24">
-        <div class="mx-auto w-full max-w-[420px] md:sticky md:top-24 md:mx-0 md:max-w-none">
-          <figure class="portrait-frame">
-            <img
-              src={withBase(INTRO.portrait)}
-              alt={INTRO.portraitAlt}
-              width={560}
-              height={650}
-              loading="eager"
-              decoding="async"
-              class="portrait-ink anim-float w-full"
-            />
-          </figure>
-        </div>
-
+      <div class="flex flex-col items-center gap-8 text-center sm:flex-row sm:items-center sm:gap-10 sm:text-left">
+        <figure class="portrait-frame w-36 shrink-0 sm:w-44">
+          <img
+            src={withBase(INTRO.portrait)}
+            alt={INTRO.portraitAlt}
+            width={560}
+            height={650}
+            loading="eager"
+            decoding="async"
+            class="portrait-ink anim-float w-full"
+          />
+        </figure>
         <div>
           <h1
             id="about-heading"
@@ -36,26 +33,49 @@ import { FOLDERS, INTRO, PHOTOS, PLACES, SHELF } from '../data/about.ts'
           >
             {INTRO.greeting}
           </h1>
-
-          <div class="mt-10 space-y-7 sm:mt-12">
-            {INTRO.paragraphs.map((paragraph) => (
-              <p class="text-foreground/70 text-[1.0625rem] leading-[1.8] sm:text-lg sm:leading-[1.85]">
-                {paragraph}
-              </p>
-            ))}
-          </div>
-
-          <p class="text-muted-foreground mt-10 font-mono text-[0.65rem] tracking-[0.14em] uppercase">
-            Work, studies, and sports history live on{' '}
-            <a
-              href={withBase('/journey/')}
-              class="text-foreground underline-offset-4 hover:underline"
-            >
-              /journey
-            </a>
+          <p class="text-foreground/70 mt-4 max-w-xl text-lg leading-relaxed">
+            {INTRO.tagline}
           </p>
+          <ul class="mt-5 flex flex-wrap justify-center gap-2 sm:justify-start">
+            {INTRO.chips.map((chip) => (
+              <li class="bg-secondary/50 rounded-full border px-3 py-1 font-mono text-[0.7rem] tracking-wide">
+                {chip}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
+
+      <div class="mt-12 grid gap-4 sm:grid-cols-2">
+        {INTRO.chapters.map((chapter) => (
+          <article class="bg-card hover:border-primary/40 rounded-2xl border p-6 transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="text-primary border-border/70 bg-secondary/50 inline-flex size-9 items-center justify-center rounded-lg border">
+                <Icon name={chapter.icon} class="size-5" strokeWidth={1.5} />
+              </span>
+              <h2 class="text-lg font-semibold tracking-tight">
+                {chapter.title}
+              </h2>
+            </div>
+            <p class="text-foreground/70 mt-4 leading-relaxed">
+              {chapter.text}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <p class="text-foreground/70 mx-auto mt-10 max-w-2xl text-center leading-relaxed">
+        {INTRO.closing}
+      </p>
+      <p class="text-muted-foreground mt-6 text-center font-mono text-[0.65rem] tracking-[0.14em] uppercase">
+        Work, studies, and sports history live on{' '}
+        <a
+          href={withBase('/journey/')}
+          class="text-foreground underline-offset-4 hover:underline"
+        >
+          /journey
+        </a>
+      </p>
     </section>
 
     <section class="mx-auto w-full max-w-6xl px-5 py-6 sm:py-10">

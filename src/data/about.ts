@@ -1,18 +1,45 @@
+import type { IconName } from '@terrazzo/ui'
 import type { Folder, Place, ShelfItem } from '@terrazzo/portfolio'
 import { LINKS } from '../config.ts'
 
 export const INTRO = {
   greeting: "Hi, I'm Bittor!",
-  /** Portrait shown next to the bio. */
+  tagline:
+    'Mechanical engineer by diploma, Product Owner by job title, full-time tech addict by natural instinct.',
+  /** Portrait shown beside the greeting. */
   portrait: '/images/profile/memoji_G_hello.png',
   portraitAlt: 'Bittor Barriola memoji waving hello',
-  paragraphs: [
-    'Mechanical engineer by diploma, Product Owner by job title, and full-time tech addict by natural instinct. Most people online know me as bittorbarriola9, mostly because apparently using the same username everywhere counts as having a personal brand nowadays.',
-    'My work life is split into two parallel universes. One is the "serious corporate" world: endless Teams meetings, Jira tickets, roadmaps, planning sessions, and trying to make complicated things sound simple without starting another meeting about the meeting. The other is my technical playground: VS Code always open, GitHub repos, Kubernetes clusters, DevOps, dashboards, automations and integrations. It sadly gets smaller over time, but it is where I lose track of time and enjoy myself the most.',
-    "Outside work I'm still kind of working. I'm constantly testing new tools, AI platforms, gadgets, workflows, podcasts and anything remotely capable of making life smarter or easier. Some people relax watching Netflix; I relax reorganizing dashboards and discovering AI tools at 1AM.",
-    "And then there's sport, my second operating system: futsal, football and padel, mostly. I currently play in four football teams and three padel teams, which sounds impressive until you realize it's probably poor time management with extra cardio. All of it runs on a lot of coffee.",
-    'This site is my little digital space to share projects, ideas, experiments and probably a few overly ambitious concepts that sounded easier in my head. If you made it this far, feel free to say hi or send a virtual coffee.',
+  chips: [
+    'Navarra',
+    'IT Product Owner',
+    '4 football teams',
+    '3 padel teams',
+    '1 espresso too many',
   ],
+  chapters: [
+    {
+      title: 'The day job',
+      icon: 'briefcase',
+      text: 'The "serious corporate" world: endless Teams meetings, Jira tickets, roadmaps and planning sessions, and trying to make complicated things sound simple without starting another meeting about the meeting.',
+    },
+    {
+      title: 'The geek side',
+      icon: 'terminal',
+      text: "My technical playground: VS Code always open, GitHub repos, Kubernetes, DevOps, dashboards and automations. It sadly gets smaller over time, but it's where I lose track of time. Outside work I'm still testing new tools, AI platforms and gadgets; some people relax with Netflix, I discover AI tools at 1AM.",
+    },
+    {
+      title: 'Sport, my second OS',
+      icon: 'football',
+      text: "Futsal, football and padel, mostly. Four football teams and three padel teams sounds impressive until you realize it's probably poor time management with extra cardio.",
+    },
+    {
+      title: 'Fuelled by coffee',
+      icon: 'coffee',
+      text: "I'm not completely sure whether my projects run on passion, curiosity or espresso-based survival. Most people online know me as bittorbarriola9, because apparently using the same username everywhere counts as a personal brand.",
+    },
+  ] satisfies { title: string; icon: IconName; text: string }[],
+  closing:
+    'This site is my little digital space to share projects, ideas, experiments and probably a few overly ambitious concepts that sounded easier in my head. If you made it this far, feel free to say hi or send a virtual coffee.',
 }
 
 export const FOLDERS: Folder[] = [
