@@ -1,33 +1,23 @@
 ---
 import { withBase } from '@terrazzo/ui'
 import { getCollection } from 'astro:content'
+import { isListedPost, toBlogPostSummary } from '@terrazzo/blog'
 import {
-  formatPostDate,
-  formatReadingTime,
-  getFeaturedJournal,
-  isListedPost,
-  toBlogPostSummary,
-} from '@terrazzo/blog'
-import {
-  BuildLogTile,
   ContactTile,
   IdentityTile,
   LifeTile,
-  NotesTile,
   NowTile,
-  buildLog,
 } from '@terrazzo/portfolio'
+import JournalTile from '../components/JournalTile.astro'
 import SkillsTile from '../components/SkillsTile.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { PAGES, SITE } from '../config.ts'
 import { CONTACT, IDENTITY, LIFE, WORK_LIFE, NOW } from '../data/home.ts'
 import { SKILL_ROWS } from '../data/skills.ts'
-import { ROLES } from '../data/journey.ts'
 
 const posts = (await getCollection('blog', isListedPost))
   .map(toBlogPostSummary)
   .sort((a, b) => b.pubDate.localeCompare(a.pubDate))
-const latest = getFeaturedJournal(posts)
 ---
 
 <BaseLayout title={SITE.title} description={SITE.description}>
@@ -35,30 +25,14 @@ const latest = getFeaturedJournal(posts)
     <div class="bento-grid home-bento">
       <IdentityTile {...IDENTITY} />
       <NowTile {...NOW} />
-      {latest ? (
-        <NotesTile
-          eyebrow={PAGES.blog.title}
-          title={latest.title}
-          description={latest.description}
-          href={latest.href}
-          tags={latest.tags}
-          meta={`${formatPostDate(latest.pubDate)} · ${formatReadingTime(latest.readingTime)}`}
-          action={latest.isSeries ? 'Read series' : 'Read note'}
-        />
-      ) : (
-        <NotesTile
-          eyebrow={PAGES.blog.title}
-          title="Journal coming soon"
-          description="No posts yet. Check back soon."
-          href={withBase('/blog/')}
-          tags={[]}
-          meta=""
-        />
-      )}
+      <JournalTile
+        title={PAGES.blog.title}
+        posts={posts.slice(0, 5)}
+        allHref="/blog/"
+      />
       <LifeTile {...WORK_LIFE} />
       <LifeTile {...LIFE} />
       <SkillsTile title="My Skills" rows={SKILL_ROWS} />
-      <BuildLogTile entries={buildLog(posts, ROLES, '/journey/')} />
       <ContactTile {...CONTACT} />
     </div>
   </main>
@@ -88,20 +62,16 @@ const latest = getFeaturedJournal(posts)
       order: 3;
       grid-column: span 12;
     }
-    .home-bento :global([data-tile='notes']) {
+    .home-bento :global([data-tile='journal']) {
       order: 6;
-      grid-column: span 7;
+      grid-column: span 12;
     }
     .home-bento :global([data-tile='life']) {
       order: 5;
       grid-column: span 6;
     }
-    .home-bento :global([data-tile='log']) {
-      order: 7;
-      grid-column: span 5;
-    }
     .home-bento :global([data-tile='contact']) {
-      order: 8;
+      order: 7;
       grid-column: span 12;
     }
   }

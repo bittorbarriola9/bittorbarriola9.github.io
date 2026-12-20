@@ -1,0 +1,312 @@
+---
+import { withBase } from '@terrazzo/ui'
+import { BentoTile } from '@terrazzo/portfolio'
+import {
+  formatPostDate,
+  formatReadingTime,
+  type BlogPostSummary,
+} from '@terrazzo/blog'
+
+interface Props {
+  title: string
+  posts: BlogPostSummary[]
+  allHref: string
+}
+
+const { title, posts, allHref } = Astro.props
+---
+
+<BentoTile
+  tile="journal"
+  class="order-6 col-span-1 flex flex-col gap-5 p-5 sm:col-span-2 sm:p-6 lg:col-span-12"
+  delay={200}
+  label={title}
+>
+  <div class="flex items-baseline justify-between gap-4">
+    <h2 class="text-xl font-semibold tracking-tight">{title}</h2>
+    <a class="journal-all" href={withBase(allHref)}>
+      All posts <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  {posts.length === 0 ? (
+    <p class="text-muted-foreground text-sm">No posts yet. Check back soon.</p>
+  ) : (
+    <div class="journal" data-journal>
+      <div class="journal-stage">
+        {posts.map((post, i) => (
+          <a
+            href={post.href}
+            class="journal-slide"
+            data-slide
+            data-active={i === 0 ? 'true' : 'false'}
+            aria-hidden={i === 0 ? 'false' : 'true'}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            {post.heroImage ? (
+              <img
+                src={withBase(post.heroImage)}
+                alt={post.heroAlt ?? ''}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            ) : (
+              <div class="journal-fallback" aria-hidden="true"></div>
+            )}
+            <div class="journal-caption">
+              <p class="journal-meta">
+                {formatPostDate(post.pubDate)} ·{' '}
+                {formatReadingTime(post.readingTime)}
+              </p>
+              <h3>{post.title}</h3>
+              <p class="journal-desc">{post.description}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <ol class="journal-list" aria-label="Latest posts">
+        {posts.map((post, i) => (
+          <li>
+            <button
+              type="button"
+              class="journal-item"
+              data-item
+              data-active={i === 0 ? 'true' : 'false'}
+              aria-current={i === 0 ? 'true' : 'false'}
+            >
+              <span class="journal-num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="journal-text">
+                <span class="journal-item-title">{post.title}</span>
+                <span class="journal-item-date">
+                  {formatPostDate(post.pubDate)}
+                </span>
+              </span>
+              <span class="journal-bar" aria-hidden="true"></span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+</BentoTile>
+
+<script>
+  const INTERVAL = 6000
+  document.querySelectorAll<HTMLElement>('[data-journal]').forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')]
+    const items = [...root.querySelectorAll<HTMLElement>('[data-item]')]
+    if (slides.length < 2) return
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    let current = 0
+    let timer: number | undefined
+
+    const show = (index: number) => {
+      current = index
+      slides.forEach((slide, i) => {
+        const on = i === index
+        slide.dataset.active = String(on)
+        slide.setAttribute('aria-hidden', String(!on))
+        slide.tabIndex = on ? 0 : -1
+      })
+      items.forEach((item, i) => {
+        item.dataset.active = String(i === index)
+        item.setAttribute('aria-current', String(i === index))
+        // Restart the progress bar animation
+        const bar = item.querySelector<HTMLElement>('.journal-bar')
+        if (bar) {
+          bar.style.animation = 'none'
+          void bar.offsetWidth
+          bar.style.animation = ''
+        }
+      })
+    }
+    const stop = () => window.clearInterval(timer)
+    const start = () => {
+      if (reduce) return
+      stop()
+      root.dataset.playing = 'true'
+      timer = window.setInterval(
+        () => show((current + 1) % slides.length),
+        INTERVAL,
+      )
+    }
+    const pause = () => {
+      stop()
+      root.dataset.playing = 'false'
+    }
+
+    items.forEach((item, i) => {
+      item.addEventListener('click', () => show(i))
+      item.addEventListener('mouseenter', () => show(i))
+      item.addEventListener('focus', () => show(i))
+    })
+    root.addEventListener('mouseenter', pause)
+    root.addEventListener('mouseleave', start)
+    root.addEventListener('focusin', pause)
+    root.addEventListener('focusout', start)
+    start()
+  })
+</script>
+
+<style>
+  .journal-all {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: hsl(var(--muted-foreground));
+    transition: color 0.2s ease;
+  }
+  .journal-all:hover {
+    color: hsl(var(--primary));
+  }
+  .journal {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 900px) {
+    .journal {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    }
+  }
+  .journal-stage {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--secondary));
+  }
+  .journal-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+  .journal-slide[data-active='true'] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .journal-slide img,
+  .journal-fallback {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.02);
+    transition: transform 0.8s ease;
+  }
+  .journal-fallback {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary) / 0.25),
+      hsl(var(--secondary))
+    );
+  }
+  .journal-slide:hover img {
+    transform: scale(1.06);
+  }
+  .journal-caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 56px 24px 22px;
+    color: #fff;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.78), transparent);
+  }
+  .journal-meta {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+  .journal-caption h3 {
+    margin-top: 6px;
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+  .journal-desc {
+    margin-top: 6px;
+    max-width: 60ch;
+    font-size: 0.875rem;
+    opacity: 0.85;
+  }
+  .journal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .journal-item {
+    position: relative;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 14px;
+    overflow: hidden;
+    padding: 14px 16px;
+    text-align: left;
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.75rem;
+    background: transparent;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .journal-item[data-active='true'] {
+    background: hsl(var(--secondary) / 0.6);
+    border-color: hsl(var(--primary) / 0.5);
+  }
+  .journal-num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: hsl(var(--muted-foreground));
+  }
+  .journal-item[data-active='true'] .journal-num {
+    color: hsl(var(--primary));
+  }
+  .journal-text {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .journal-item-title {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .journal-item-date {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: hsl(var(--muted-foreground));
+  }
+  .journal-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 0;
+    background: hsl(var(--primary));
+  }
+  [data-playing='true'] .journal-item[data-active='true'] .journal-bar {
+    animation: journal-progress 6s linear forwards;
+  }
+  @keyframes journal-progress {
+    to {
+      width: 100%;
+    }
+  }
+  .journal-item:focus-visible,
+  .journal-slide:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 3px;
+  }
+</style>
