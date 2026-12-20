@@ -1,20 +1,82 @@
 ---
-import { withBase } from '@terrazzo/ui'
+import { BrandIcon, withBase } from '@terrazzo/ui'
+import { SOCIALS } from '../config.ts'
 import { INTRO } from '../data/about.ts'
 
 const { player, terminal } = INTRO
+
+const socials = (names: string[]) =>
+  names.map((name) => SOCIALS.find((s) => s.label === name)!)
+const left = socials(['GitHub', 'LinkedIn', 'X'])
+const right = socials(['Instagram', 'TikTok', 'Facebook'])
 ---
 
 <section
   class="mx-auto w-full max-w-6xl px-5 pt-12 pb-2 sm:pt-16 sm:pb-2"
   aria-labelledby="about-heading"
 >
-  <h1
-    id="about-heading"
-    class="text-center text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-6xl"
-  >
-    {INTRO.greeting}
-  </h1>
+  <div class="flex flex-col items-center justify-center gap-5 sm:flex-row sm:gap-8">
+    <ul
+      class="hidden items-center gap-3 sm:flex"
+      aria-label="Professional social links"
+    >
+      {left.map((s) => (
+        <li>
+          <a
+            href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={s.label}
+            title={s.label}
+            class="social-icon"
+          >
+            <BrandIcon name={s.label} class="size-5" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <h1
+      id="about-heading"
+      class="text-center text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-6xl"
+    >
+      {INTRO.greeting}
+    </h1>
+    <ul
+      class="hidden items-center gap-3 sm:flex"
+      aria-label="Personal social links"
+    >
+      {right.map((s) => (
+        <li>
+          <a
+            href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={s.label}
+            title={s.label}
+            class="social-icon"
+          >
+            <BrandIcon name={s.label} class="size-5" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <ul class="flex items-center gap-3 sm:hidden" aria-label="Social links">
+      {[...left, ...right].map((s) => (
+        <li>
+          <a
+            href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={s.label}
+            title={s.label}
+            class="social-icon"
+          >
+            <BrandIcon name={s.label} class="size-5" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
 
   <div class="mt-8 grid items-stretch gap-6 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]">
     <figure class="player-card relative mx-auto flex w-full max-w-[19rem] flex-col overflow-hidden rounded-[1.6rem] border p-5">
@@ -98,7 +160,6 @@ const { player, terminal } = INTRO
     </div>
   </div>
 
-
   <script
     type="application/json"
     id="terminal-data"
@@ -164,17 +225,39 @@ const { player, terminal } = INTRO
 </script>
 
 <style>
+  .social-icon {
+    display: inline-flex;
+    padding: 0.55rem;
+    border-radius: 9999px;
+    border: 1px solid hsl(var(--border));
+    color: hsl(var(--muted-foreground));
+    transition:
+      color 0.2s,
+      border-color 0.2s,
+      transform 0.2s;
+  }
+  .social-icon:hover,
+  .social-icon:focus-visible {
+    color: hsl(var(--foreground));
+    border-color: hsl(var(--primary));
+    transform: translateY(-2px);
+  }
+
   .player-card {
     background:
       radial-gradient(
         120% 80% at 50% 0%,
-        color-mix(in oklab, var(--primary) 28%, transparent),
+        color-mix(in oklab, hsl(var(--primary)) 28%, transparent),
         transparent 70%
       ),
-      var(--card);
-    border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+      hsl(var(--card));
+    border-color: color-mix(
+      in oklab,
+      hsl(var(--primary)) 45%,
+      hsl(var(--border))
+    );
     box-shadow: 0 18px 40px -22px
-      color-mix(in oklab, var(--primary) 60%, transparent);
+      color-mix(in oklab, hsl(var(--primary)) 60%, transparent);
   }
   .stat-bar {
     width: var(--w);
