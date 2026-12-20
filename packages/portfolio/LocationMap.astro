@@ -17,7 +17,7 @@ const [first] = places
     aria-labelledby="place-heading"
     role="region"
   >
-    <div class="mx-auto flex w-full max-w-4xl flex-col gap-2 px-5 pt-10 pb-6 sm:flex-row sm:items-baseline sm:justify-between">
+    <div class="mx-auto flex w-full max-w-4xl flex-col items-center gap-2 px-5 pt-2 pb-6 text-center">
       <div>
         <h2
           id="place-heading"
@@ -33,15 +33,6 @@ const [first] = places
           {first.coords}
         </p>
       </div>
-      <a
-        href={first.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-link
-        class="text-muted-foreground hover:text-foreground font-mono text-[0.65rem] tracking-[0.12em] uppercase transition-colors"
-      >
-        OpenStreetMap
-      </a>
     </div>
 
     <div class="bg-muted relative h-[min(52vh,420px)] w-full overflow-hidden">
@@ -68,7 +59,6 @@ const [first] = places
             data-embed={place.embed}
             data-note={place.note}
             data-coords={place.coords}
-            data-link={place.link}
             class="group bg-background/75 text-muted-foreground hover:bg-background hover:text-foreground focus-visible:ring-foreground/40 aria-pressed:bg-background aria-pressed:text-foreground inline-flex items-center gap-2 px-3 py-1.5 font-mono text-[0.65rem] tracking-[0.12em] uppercase transition-colors focus-visible:ring-2 focus-visible:outline-none aria-pressed:shadow-sm"
           >
             <span
@@ -89,7 +79,6 @@ const [first] = places
       const frame = this.querySelector('iframe')!
       const note = this.querySelector('h2[data-note]')!
       const coords = this.querySelector('p[data-coords]')!
-      const link = this.querySelector<HTMLAnchorElement>('a[data-link]')!
 
       this.addEventListener('click', (event) => {
         const button = (event.target as Element).closest<HTMLButtonElement>(
@@ -98,17 +87,11 @@ const [first] = places
         if (!button || button.getAttribute('aria-pressed') === 'true') return
         for (const b of this.querySelectorAll('button[data-embed]'))
           b.setAttribute('aria-pressed', String(b === button))
-        const {
-          embed = '',
-          note: text = '',
-          coords: at = '',
-          link: href = '',
-        } = button.dataset
+        const { embed = '', note: text = '', coords: at = '' } = button.dataset
         frame.src = embed
         frame.title = `Map: ${text}`
         note.textContent = text
         coords.textContent = at
-        link.href = href
       })
     }
   }
