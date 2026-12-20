@@ -1,0 +1,209 @@
+---
+import { withBase } from '@terrazzo/ui'
+import { INTRO } from '../data/about.ts'
+
+const { player, terminal } = INTRO
+---
+
+<section
+  class="mx-auto w-full max-w-6xl px-5 pt-12 pb-10 sm:pt-16 sm:pb-14"
+  aria-labelledby="about-heading"
+>
+  <h1
+    id="about-heading"
+    class="text-center text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-6xl"
+  >
+    {INTRO.greeting}
+  </h1>
+  <p class="text-muted-foreground mt-3 text-center font-mono text-xs tracking-[0.14em] uppercase">
+    Player card + a terminal you can talk to
+  </p>
+
+  <div class="mt-10 grid items-stretch gap-6 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]">
+    <figure class="player-card relative mx-auto flex w-full max-w-[19rem] flex-col overflow-hidden rounded-[1.6rem] border p-5">
+      <div class="flex items-start justify-between">
+        <div class="leading-none">
+          <p class="text-5xl font-bold tracking-tight">{player.rating}</p>
+          <p class="mt-1 font-mono text-sm font-semibold tracking-widest">
+            {player.position}
+          </p>
+        </div>
+        <p class="font-mono text-[0.65rem] font-semibold tracking-[0.2em] uppercase opacity-70">
+          {player.club}
+        </p>
+      </div>
+
+      <img
+        src={withBase(INTRO.portrait)}
+        alt={INTRO.portraitAlt}
+        width={560}
+        height={650}
+        loading="eager"
+        decoding="async"
+        class="anim-float mx-auto -mt-2 w-44"
+      />
+
+      <figcaption class="border-foreground/20 border-t pt-3 text-center text-xl font-bold tracking-[0.18em]">
+        {player.name}
+      </figcaption>
+
+      <ul class="mt-4 grid grid-cols-2 gap-x-5 gap-y-2.5">
+        {player.stats.map((stat) => (
+          <li class="flex items-center gap-2 font-mono text-xs">
+            <span class="w-6 text-right text-base font-bold">{stat.value}</span>
+            <span class="tracking-widest opacity-70">{stat.label}</span>
+            <span class="bg-foreground/10 h-1 flex-1 overflow-hidden rounded-full">
+              <span
+                class="stat-bar bg-primary block h-full rounded-full"
+                style={`--w:${stat.value}%`}
+              />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </figure>
+
+    <div
+      class="terminal border-border bg-card flex min-h-[26rem] flex-col overflow-hidden rounded-2xl border font-mono text-sm"
+      data-terminal
+    >
+      <div class="bg-secondary/60 flex items-center gap-2 border-b px-4 py-2.5">
+        <span class="size-3 rounded-full bg-[#ff5f57]"></span>
+        <span class="size-3 rounded-full bg-[#febc2e]"></span>
+        <span class="size-3 rounded-full bg-[#28c840]"></span>
+        <span class="text-muted-foreground ml-3 text-xs">
+          {terminal.user}:~
+        </span>
+      </div>
+
+      <div
+        class="flex-1 space-y-4 overflow-y-auto px-5 py-4 leading-relaxed"
+        data-output
+        aria-live="polite"
+      ></div>
+
+      <div class="border-t px-4 py-3">
+        <p class="text-muted-foreground mb-2 text-[0.65rem] tracking-widest uppercase">
+          Pick a command
+        </p>
+        <div class="flex flex-wrap gap-2">
+          {terminal.questions.map((q, i) => (
+            <button
+              type="button"
+              data-q={i}
+              class="hover:border-primary hover:text-primary focus-visible:ring-ring bg-secondary/40 rounded-md border px-2.5 py-1.5 text-xs transition-colors outline-none focus-visible:ring-2 disabled:opacity-50"
+            >
+              <span class="text-primary">$</span> {q.cmd}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="text-foreground/70 mx-auto mt-10 max-w-2xl text-center leading-relaxed">
+    {INTRO.closing}
+  </p>
+  <p class="text-muted-foreground mt-6 text-center font-mono text-[0.65rem] tracking-[0.14em] uppercase">
+    Work, studies, and sports history live on{' '}
+    <a
+      href={withBase('/journey/')}
+      class="text-foreground underline-offset-4 hover:underline"
+    >
+      /journey
+    </a>
+  </p>
+
+  <script
+    type="application/json"
+    id="terminal-data"
+    set:html={JSON.stringify(terminal)}
+  />
+</section>
+
+<script>
+  type Q = { cmd: string; answer: string[] }
+  const init = () => {
+    const root = document.querySelector<HTMLElement>('[data-terminal]')
+    const dataEl = document.getElementById('terminal-data')
+    if (!root || !dataEl || root.dataset.ready) return
+    root.dataset.ready = '1'
+    const { user, questions } = JSON.parse(dataEl.textContent ?? '{}') as {
+      user: string
+      questions: Q[]
+    }
+    const out = root.querySelector<HTMLElement>('[data-output]')!
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-q]')]
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+    let busy = false
+
+    const run = async (i: number) => {
+      if (busy) return
+      busy = true
+      buttons.forEach((b) => (b.disabled = true))
+      const q = questions[i]
+      const block = document.createElement('div')
+      const line = document.createElement('p')
+      line.innerHTML = `<span class="text-primary">${user}</span>:~$ `
+      const typed = document.createElement('span')
+      line.append(typed)
+      block.append(line)
+      out.append(block)
+
+      for (const ch of q.cmd) {
+        typed.textContent += ch
+        if (!reduced) await sleep(35)
+      }
+      if (!reduced) await sleep(250)
+
+      for (const para of q.answer) {
+        const p = document.createElement('p')
+        p.className = 'text-foreground/80 mt-1.5'
+        p.textContent = para
+        block.append(p)
+        out.scrollTop = out.scrollHeight
+        if (!reduced) await sleep(180)
+      }
+      out.scrollTop = out.scrollHeight
+      buttons.forEach((b) => (b.disabled = false))
+      busy = false
+    }
+
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => run(Number(b.dataset.q))),
+    )
+    run(0)
+  }
+  document.addEventListener('astro:page-load', init)
+</script>
+
+<style>
+  .player-card {
+    background:
+      radial-gradient(
+        120% 80% at 50% 0%,
+        color-mix(in oklab, var(--primary) 28%, transparent),
+        transparent 70%
+      ),
+      var(--card);
+    border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+    box-shadow: 0 18px 40px -22px
+      color-mix(in oklab, var(--primary) 60%, transparent);
+  }
+  .stat-bar {
+    width: var(--w);
+    transform-origin: left;
+    animation: stat-grow 1.1s ease-out both;
+  }
+  @keyframes stat-grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stat-bar {
+      animation: none;
+    }
+  }
+</style>

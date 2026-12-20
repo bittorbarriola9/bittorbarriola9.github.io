@@ -1,4 +1,3 @@
-import type { IconName } from '@terrazzo/ui'
 import type { Folder, Place, ShelfItem } from '@terrazzo/portfolio'
 import { LINKS } from '../config.ts'
 
@@ -9,35 +8,62 @@ export const INTRO = {
   /** Portrait shown beside the greeting. */
   portrait: '/images/profile/memoji_G_hello.png',
   portraitAlt: 'Bittor Barriola memoji waving hello',
-  chips: [
-    'Navarra',
-    'IT Product Owner',
-    '4 football teams',
-    '3 padel teams',
-    '1 espresso too many',
-  ],
-  chapters: [
-    {
-      title: 'The day job',
-      icon: 'briefcase',
-      text: 'The "serious corporate" world: endless Teams meetings, Jira tickets, roadmaps and planning sessions, and trying to make complicated things sound simple without starting another meeting about the meeting.',
-    },
-    {
-      title: 'The geek side',
-      icon: 'terminal',
-      text: "My technical playground: VS Code always open, GitHub repos, Kubernetes, DevOps, dashboards and automations. It sadly gets smaller over time, but it's where I lose track of time. Outside work I'm still testing new tools, AI platforms and gadgets; some people relax with Netflix, I discover AI tools at 1AM.",
-    },
-    {
-      title: 'Sport, my second OS',
-      icon: 'football',
-      text: "Futsal, football and padel, mostly. Four football teams and three padel teams sounds impressive until you realize it's probably poor time management with extra cardio.",
-    },
-    {
-      title: 'Fuelled by coffee',
-      icon: 'coffee',
-      text: "I'm not completely sure whether my projects run on passion, curiosity or espresso-based survival. Most people online know me as bittorbarriola9, because apparently using the same username everywhere counts as a personal brand.",
-    },
-  ] satisfies { title: string; icon: IconName; text: string }[],
+  player: {
+    rating: 88,
+    position: 'PO',
+    name: 'BITTOR',
+    club: 'BSH',
+    stats: [
+      { label: 'PRO', value: 92 },
+      { label: 'DEV', value: 78 },
+      { label: 'OPS', value: 80 },
+      { label: 'FUT', value: 84 },
+      { label: 'PAD', value: 76 },
+      { label: 'CAF', value: 99 },
+    ],
+  },
+  terminal: {
+    user: 'bittor@portfolio',
+    questions: [
+      {
+        cmd: 'whoami',
+        answer: [
+          'Mechanical engineer by diploma, Product Owner by job title, full-time tech addict by natural instinct.',
+        ],
+      },
+      {
+        cmd: 'cat day_job.md',
+        answer: [
+          'The "serious corporate" world: endless Teams meetings, Jira tickets, roadmaps and planning sessions, and trying to make complicated things sound simple without starting another meeting about the meeting.',
+        ],
+      },
+      {
+        cmd: 'ls ~/geek_stuff',
+        answer: [
+          'VS Code always open, GitHub repos, Kubernetes, DevOps, dashboards and automations. It sadly gets smaller over time, but it is where I lose track of time.',
+          'Some people relax with Netflix, I discover AI tools at 1AM.',
+        ],
+      },
+      {
+        cmd: './play_sports.sh',
+        answer: [
+          'Futsal, football and padel, mostly. Four football teams and three padel teams sounds impressive until you realize it is probably poor time management with extra cardio.',
+        ],
+      },
+      {
+        cmd: 'coffee --status',
+        answer: [
+          'I am not completely sure whether my projects run on passion, curiosity or espresso-based survival. Status: 1 espresso too many.',
+        ],
+      },
+      {
+        cmd: 'cat why_this_site.txt',
+        answer: [
+          'This site is my little digital space to share projects, ideas, experiments and probably a few overly ambitious concepts that sounded easier in my head. Most people online know me as bittorbarriola9, because apparently using the same username everywhere counts as a personal brand.',
+        ],
+      },
+    ],
+  },
   closing:
     'This site is my little digital space to share projects, ideas, experiments and probably a few overly ambitious concepts that sounded easier in my head. If you made it this far, feel free to say hi or send a virtual coffee.',
 }

@@ -1,6 +1,7 @@
 ---
-import { Icon, withBase } from '@terrazzo/ui'
+import { withBase } from '@terrazzo/ui'
 import { LocationMap, Shelf, StackFolders } from '@terrazzo/portfolio'
+import AboutIntro from '../components/AboutIntro.astro'
 import SkillsTile from '../components/SkillsTile.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { PAGES } from '../config.ts'
@@ -10,73 +11,7 @@ import { FOLDERS, INTRO, PHOTOS, PLACES, SHELF } from '../data/about.ts'
 
 <BaseLayout title={PAGES.about.title} description={PAGES.about.description}>
   <main class="about-page relative w-full" transition:animate="fade">
-    <section
-      class="mx-auto w-full max-w-5xl px-5 pt-14 pb-10 sm:pt-20 sm:pb-14"
-      aria-labelledby="about-heading"
-    >
-      <div class="flex flex-col items-center gap-8 text-center sm:flex-row sm:items-center sm:gap-10 sm:text-left">
-        <figure class="portrait-frame w-36 shrink-0 sm:w-44">
-          <img
-            src={withBase(INTRO.portrait)}
-            alt={INTRO.portraitAlt}
-            width={560}
-            height={650}
-            loading="eager"
-            decoding="async"
-            class="portrait-ink anim-float w-full"
-          />
-        </figure>
-        <div>
-          <h1
-            id="about-heading"
-            class="text-[2.75rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-6xl"
-          >
-            {INTRO.greeting}
-          </h1>
-          <p class="text-foreground/70 mt-4 max-w-xl text-lg leading-relaxed">
-            {INTRO.tagline}
-          </p>
-          <ul class="mt-5 flex flex-wrap justify-center gap-2 sm:justify-start">
-            {INTRO.chips.map((chip) => (
-              <li class="bg-secondary/50 rounded-full border px-3 py-1 font-mono text-[0.7rem] tracking-wide">
-                {chip}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div class="mt-12 grid gap-4 sm:grid-cols-2">
-        {INTRO.chapters.map((chapter) => (
-          <article class="bg-card hover:border-primary/40 rounded-2xl border p-6 transition-colors">
-            <div class="flex items-center gap-3">
-              <span class="text-primary border-border/70 bg-secondary/50 inline-flex size-9 items-center justify-center rounded-lg border">
-                <Icon name={chapter.icon} class="size-5" strokeWidth={1.5} />
-              </span>
-              <h2 class="text-lg font-semibold tracking-tight">
-                {chapter.title}
-              </h2>
-            </div>
-            <p class="text-foreground/70 mt-4 leading-relaxed">
-              {chapter.text}
-            </p>
-          </article>
-        ))}
-      </div>
-
-      <p class="text-foreground/70 mx-auto mt-10 max-w-2xl text-center leading-relaxed">
-        {INTRO.closing}
-      </p>
-      <p class="text-muted-foreground mt-6 text-center font-mono text-[0.65rem] tracking-[0.14em] uppercase">
-        Work, studies, and sports history live on{' '}
-        <a
-          href={withBase('/journey/')}
-          class="text-foreground underline-offset-4 hover:underline"
-        >
-          /journey
-        </a>
-      </p>
-    </section>
+    <AboutIntro />
 
     <section class="mx-auto w-full max-w-6xl px-5 py-6 sm:py-10">
       <SkillsTile title="My Skills" rows={SKILL_ROWS} />
