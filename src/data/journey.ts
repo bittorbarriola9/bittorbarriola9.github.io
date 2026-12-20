@@ -1,8 +1,4 @@
-import type { Highlight, Role } from '@terrazzo/portfolio'
-
-/** Shown under the Journey page title. */
-export const FOCUS_AREAS =
-  'IT product ownership & edge platforms, cloud (GCP) & DevOps, mechanical engineering foundations, and competitive team sports.'
+import type { Role } from '@terrazzo/portfolio'
 
 /** Newest first. Roles at the same company are grouped on the Journey page. */
 export const ROLES: Role[] = [
@@ -178,49 +174,6 @@ export const ROLES: Role[] = [
       },
     ],
     skills: ['Logistics', 'Inventory Management', 'Operations'],
-  },
-]
-
-export const HIGHLIGHTS: Highlight[] = [
-  {
-    title: 'Field Platform Edge Service',
-    context: 'BSH · Field Platform',
-    problem:
-      'Physical shop-floor hardware and daily manufacturing workflows needed a unified, scalable bridge into enterprise digital systems.',
-    approach:
-      'Steered the evolution of a microservices-based edge platform covering end-to-end solution architecture, enterprise network integrations, GCP cloud adoption, and DevOps practices.',
-    result:
-      'Automated and digitized daily manufacturing workflows across plants while establishing a foundation for modern AI workflows in daily operations.',
-    stack: [
-      'Microservices',
-      'GCP',
-      'Kubernetes',
-      'Rancher',
-      'DevOps',
-      'AI Workflows',
-    ],
-  },
-  {
-    title: 'SAP S/4HANA Industrial Device & Printing Tracks',
-    context: 'BSH · Production & Logistics Technology',
-    problem:
-      'Enterprise migrations from SAP to SAP S/4HANA required uninterrupted continuity across auto-ID hardware, labelling, and industrial printing on active plant lines.',
-    approach:
-      'Certified and staged industrial devices via EMM, maintained CI/CD-backed software and web applications, and supported international on-site commissioning.',
-    result:
-      'Delivered reliable hardware, printing, and auto-ID rollouts across manufacturing plants during SAP S/4HANA migration tracks.',
-    stack: ['SAP S/4HANA', 'EMM', 'Auto-ID', 'CI/CD', 'Jenkins'],
-  },
-  {
-    title: 'End-to-End RFID Vehicle Traceability',
-    context: "BSH · Bachelor's Thesis",
-    problem:
-      'Vehicle tracking required automated RFID capture, structured persistence, an operational interface, and analytical visibility in a single system.',
-    approach:
-      'Built a .NET data-capture middleware on Windows Servers backed by a SQL Server database, a management web application, and Power BI analytical reports.',
-    result:
-      'Delivered a complete traceability pipeline from physical RFID reads to daily operations management and reporting.',
-    stack: ['.NET', 'C#', 'SQL Server', 'Power BI', 'RFID', 'Windows Server'],
   },
 ]
 

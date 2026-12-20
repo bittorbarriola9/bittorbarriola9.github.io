@@ -1,17 +1,16 @@
 ---
-import { Highlights, WorkTimeline } from '@terrazzo/portfolio'
+import { WorkTimeline } from '@terrazzo/portfolio'
 import { Icon } from '@terrazzo/ui'
-import type { Highlight, Role } from '@terrazzo/portfolio'
+import type { Role } from '@terrazzo/portfolio'
 
 interface Props {
   roles: Role[]
-  highlights: Highlight[]
   education: Role[]
   sportsCareer: Role[]
   sportsRoles: Role[]
 }
 
-const { roles, highlights, education, sportsCareer, sportsRoles } = Astro.props
+const { roles, education, sportsCareer, sportsRoles } = Astro.props
 
 const tabs = [
   { id: 'education', label: 'Education', icon: 'graduation-cap' },
@@ -88,7 +87,6 @@ const group =
           currentLabel="Current role"
         />
       </section>
-      <Highlights highlights={highlights} />
     </div>
 
     <div
