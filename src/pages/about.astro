@@ -1,5 +1,4 @@
 ---
-import { withBase } from '@terrazzo/ui'
 import { Shelf } from '@terrazzo/portfolio'
 import AboutIntro from '../components/AboutIntro.astro'
 import PlacesMap from '../components/PlacesMap.astro'
@@ -7,7 +6,7 @@ import SkillsTile from '../components/SkillsTile.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { PAGES } from '../config.ts'
 import { SKILL_ROWS } from '../data/skills.ts'
-import { INTRO, MAP, PHOTOS, SHELF } from '../data/about.ts'
+import { MAP, SHELF } from '../data/about.ts'
 ---
 
 <BaseLayout title={PAGES.about.title} description={PAGES.about.description}>
@@ -20,49 +19,11 @@ import { INTRO, MAP, PHOTOS, SHELF } from '../data/about.ts'
 
     <PlacesMap {...MAP} />
 
-    <section id="shelf" class="mx-auto w-full max-w-4xl px-5 py-16 sm:py-20">
-      <Shelf items={SHELF} shuffle />
-    </section>
-
     <section
-      class="mx-auto w-full max-w-4xl px-5 pt-4 pb-24 sm:pb-32"
-      aria-labelledby="photos-heading"
+      id="shelf"
+      class="mx-auto w-full max-w-4xl px-5 pt-16 pb-24 sm:pt-20 sm:pb-32"
     >
-      <div class="flex items-baseline justify-between gap-4">
-        <h2
-          id="photos-heading"
-          class="text-2xl font-semibold tracking-tight sm:text-3xl"
-        >
-          {PHOTOS.title}
-        </h2>
-        <a
-          href={withBase(PHOTOS.link.href)}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-muted-foreground hover:text-foreground font-mono text-xs tracking-wide transition-colors"
-        >
-          {PHOTOS.link.label}
-        </a>
-      </div>
-
-      <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3">
-        {PHOTOS.categories.map((cat) => (
-          <li>
-            <a
-              href={withBase(cat.href)}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-muted-foreground hover:text-foreground font-mono text-sm tracking-[0.08em] uppercase transition-colors"
-            >
-              {cat.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-
-      <p class="text-foreground/65 mt-8 max-w-md text-base leading-relaxed">
-        {PHOTOS.text}
-      </p>
+      <Shelf items={SHELF} shuffle />
     </section>
   </main>
 </BaseLayout>

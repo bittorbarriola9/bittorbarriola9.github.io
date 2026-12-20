@@ -1,5 +1,4 @@
 import type { ShelfItem } from '@terrazzo/portfolio'
-import { LINKS } from '../config.ts'
 
 export const INTRO = {
   greeting: "Hi, I'm Bittor!",
@@ -148,10 +147,3 @@ export const SHELF: ShelfItem[] = [
   },
   { title: 'Vestido de novia', author: 'Pierre Lemaitre', category: 'books' },
 ]
-
-export const PHOTOS = {
-  title: 'Sport and life',
-  link: { label: 'Instagram', href: LINKS.instagram },
-  categories: [{ label: 'All', href: LINKS.instagram }],
-  text: 'Matches, trips and the occasional coffee live on Instagram.',
-}
