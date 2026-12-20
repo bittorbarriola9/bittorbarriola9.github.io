@@ -65,8 +65,6 @@ export const INTRO = {
       },
     ],
   },
-  closing:
-    'This site is my little digital space to share projects, ideas, experiments and probably a few overly ambitious concepts that sounded easier in my head. If you made it this far, feel free to say hi or send a virtual coffee.',
 }
 
 export const FOLDERS: Folder[] = [

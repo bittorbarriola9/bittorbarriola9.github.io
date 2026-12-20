@@ -85,3 +85,6 @@ export const CONTACT = {
   subheading: "Let's grab a virtual coffee.",
   action: 'Get in touch',
 }
+
+export const SITE_NOTE =
+  'This site is my little digital space to share projects, ideas, experiments and probably a few overly ambitious concepts that sounded easier in my head. If you made it this far, feel free to say hi or send a virtual coffee.'
