@@ -12,14 +12,14 @@ export const INTRO = {
     rating: 97,
     position: 'PO',
     name: '@bittorbarriola9',
-    club: 'BSH',
+    club: 'BB9',
     stats: [
       { label: 'PRO', value: 92 },
+      { label: 'CAF', value: 99 },
       { label: 'DEV', value: 78 },
       { label: 'OPS', value: 80 },
       { label: 'FUT', value: 84 },
       { label: 'PAD', value: 76 },
-      { label: 'CAF', value: 99 },
     ],
   },
   terminal: {
@@ -146,4 +146,10 @@ export const SHELF: ShelfItem[] = [
     category: 'books',
   },
   { title: 'Vestido de novia', author: 'Pierre Lemaitre', category: 'books' },
+]
+
+export const SHELF_FILTERS = [
+  { id: 'films', label: 'Films' },
+  { id: 'series', label: 'Series' },
+  { id: 'books', label: 'Books' },
 ]

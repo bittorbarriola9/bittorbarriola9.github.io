@@ -4,7 +4,7 @@ import { ROLES } from './journey.ts'
 
 export const IDENTITY = {
   eyebrow: 'IT Product Owner',
-  rotating: ['Mechanical engineer turned IT', 'Sport junkie', 'Proud geek'],
+  rotating: ['Engineer', 'Sport junkie', 'Proud geek'],
   image: {
     src: '/images/profile/memoji_G_laptop.png',
     alt: 'Memoji of Bittor with a laptop',
@@ -66,7 +66,7 @@ export const WORK_LIFE = {
 export const LIFE = {
   title: 'Off the clock',
   interests: [
-    { label: 'Futsal & Football', href: '/blog/', icon: 'football' },
+    { label: 'Football', href: '/blog/', icon: 'football' },
     { label: 'Padel', href: LINKS.instagram, external: true, icon: 'tennis' },
     {
       label: 'Quality time with my partner',

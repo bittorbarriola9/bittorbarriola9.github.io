@@ -1,5 +1,5 @@
 ---
-title: 'There was no triple crown'
+title: '😢 There was no triple crown'
 description: 'We lost in the final against Euskadi by 2-1.'
 pubDate: 2026-03-22
 tags: ['socca', 'football', 'football6', 'navarra', 'fs5']

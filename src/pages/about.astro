@@ -7,7 +7,7 @@ import SkillsTile from '../components/SkillsTile.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { PAGES } from '../config.ts'
 import { SKILL_ROWS } from '../data/skills.ts'
-import { MAP, SHELF } from '../data/about.ts'
+import { MAP, SHELF, SHELF_FILTERS } from '../data/about.ts'
 ---
 
 <BaseLayout title={PAGES.about.title} description={PAGES.about.description}>
@@ -22,7 +22,7 @@ import { MAP, SHELF } from '../data/about.ts'
       id="shelf"
       class="mx-auto w-full max-w-6xl px-5 pt-16 pb-10 sm:pt-20 sm:pb-12"
     >
-      <Shelf items={SHELF} shuffle />
+      <Shelf items={SHELF} filters={SHELF_FILTERS} shuffle />
     </section>
 
     <UpcomingBlocks />

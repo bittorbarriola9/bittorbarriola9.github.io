@@ -19,7 +19,7 @@ interface Props {
 
 const { posts, initialTag, hideViewToggle = true } = Astro.props
 
-const CHIP_LIMIT = 10
+const CHIP_LIMIT = 1000
 const defaultView: BlogView = 'date'
 const tags = initialTag ? [] : getAllTags(posts)
 const lanes = renderLanes(
@@ -81,7 +81,7 @@ const layouts = [
 
       {tags.length > 0 && (
         <div
-          class="flex flex-wrap gap-2"
+          class="flex gap-2 overflow-x-auto pb-1 [&>*]:shrink-0"
           role="group"
           aria-label="Filter by tag"
         >
@@ -145,7 +145,7 @@ const layouts = [
 
   const VIEWS: BlogView[] = ['series', 'category', 'date']
   const LAYOUTS: BlogLayout[] = ['list', 'grid', 'compact']
-  const CHIP_LIMIT = 10
+  const CHIP_LIMIT = 1000
 
   class BlogExplorer extends HTMLElement {
     connectedCallback() {
