@@ -1,21 +1,16 @@
 ---
 import { withBase } from '@terrazzo/ui'
 /** Links shown as book spines on a shelf, filterable by category. */
-import type { ShelfItem } from './types.ts'
+import type { ShelfFilter, ShelfItem } from './types.ts'
 
 interface Props {
   items: ShelfItem[]
+  filters: ShelfFilter[]
   title?: string
 }
 
-const { items, title = 'Shelf' } = Astro.props
-
-const filters = [
-  { id: 'all', label: 'All' },
-  { id: 'build', label: 'Build' },
-  { id: 'craft', label: 'Craft' },
-  { id: 'life', label: 'Life' },
-]
+const { items, filters, title = 'Shelf' } = Astro.props
+const initial = filters[0]?.id
 
 // Warm / ink / paper covers, cycled across the shelf.
 const covers = [
@@ -55,7 +50,7 @@ const covers = [
         <button
           type="button"
           data-filter={filter.id}
-          aria-pressed={filter.id === 'all'}
+          aria-pressed={filter.id === initial}
           class="text-muted-foreground hover:text-foreground aria-pressed:text-foreground font-mono text-[0.65rem] tracking-[0.14em] uppercase underline-offset-4 transition-colors aria-pressed:underline"
         >
           {filter.label}
@@ -68,17 +63,24 @@ const covers = [
     <ul class="flex items-end gap-2 overflow-x-auto px-1 pt-10 pb-0 sm:gap-3 sm:px-2">
       {items.map((item, index) => {
         const [face, stripe, height] = covers[index % covers.length]
+        const Tag = item.href ? 'a' : 'div'
         return (
-          <li class="shrink-0" data-category={item.category}>
-            <a
-              href={withBase(item.href)}
+          <li
+            class="shrink-0"
+            data-category={item.category}
+            hidden={item.category !== initial}
+          >
+            <Tag
+              href={item.href ? withBase(item.href) : undefined}
               target={item.external ? '_blank' : undefined}
               rel={item.external ? 'noopener noreferrer' : undefined}
               class:list={[
                 'group relative block origin-bottom transition-transform duration-300 ease-out hover:-translate-y-3 focus-visible:-translate-y-3',
                 index % 2 === 0 ? '-rotate-1' : 'rotate-1',
               ]}
-              aria-label={`${item.title} by ${item.author}`}
+              aria-label={
+                item.author ? `${item.title}, ${item.author}` : item.title
+              }
             >
               <span
                 class:list={[
@@ -98,9 +100,11 @@ const covers = [
                   <span class="line-clamp-4 block text-[0.72rem] leading-[1.15] font-semibold tracking-tight break-words hyphens-auto sm:text-[0.8rem]">
                     {item.title}
                   </span>
-                  <span class="line-clamp-1 block truncate text-[0.6rem] leading-snug opacity-70">
-                    {item.author}
-                  </span>
+                  {item.author && (
+                    <span class="line-clamp-2 block text-[0.6rem] leading-snug opacity-70">
+                      {item.author}
+                    </span>
+                  )}
                 </span>
                 <span
                   class="pointer-events-none absolute inset-y-0 left-0 w-px bg-white/25"
@@ -111,7 +115,7 @@ const covers = [
                   aria-hidden="true"
                 />
               </span>
-            </a>
+            </Tag>
           </li>
         )
       })}
@@ -139,7 +143,7 @@ const covers = [
         for (const item of this.querySelectorAll<HTMLElement>(
           '[data-category]',
         ))
-          item.hidden = filter !== 'all' && item.dataset.category !== filter
+          item.hidden = item.dataset.category !== filter
       })
     }
   }

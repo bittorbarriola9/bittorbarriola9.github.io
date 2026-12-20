@@ -107,10 +107,13 @@ export type Place = {
 
 export type ShelfItem = {
   title: string
-  author: string
-  category: 'build' | 'craft' | 'life'
-  href: string
+  /** Author, or a short note shown under the title. */
+  author?: string
+  category: string
+  href?: string
   external?: boolean
 }
+
+export type ShelfFilter = { id: string; label: string }
 
 export type LogEntry = { date: string; label: string; href?: string }
