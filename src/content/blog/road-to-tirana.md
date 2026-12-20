@@ -1,5 +1,5 @@
 ---
-title: 'Road to Tirana...'
+title: '👑 Kings of Europe!'
 description: 'SOCCA Eurocup 2026, Tirana, 20-24 May.'
 pubDate: 2026-05-11
 tags: ['socca', 'football', 'football6', 'spain', 'fs5']
