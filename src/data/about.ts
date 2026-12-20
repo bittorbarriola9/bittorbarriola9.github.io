@@ -1,4 +1,4 @@
-import type { Place, ShelfItem } from '@terrazzo/portfolio'
+import type { ShelfItem } from '@terrazzo/portfolio'
 import { LINKS } from '../config.ts'
 
 export const INTRO = {
@@ -67,19 +67,41 @@ export const INTRO = {
   },
 }
 
-/** Map embeds come from openstreetmap.org → Share → HTML. */
-export const PLACES: Place[] = [
-  {
-    id: 'current',
-    code: 'NA',
-    label: 'Current',
-    note: 'Based in Navarra, Spain',
-    coords: '42.7897° N, 1.6697° W',
-    embed:
-      'https://www.openstreetmap.org/export/embed.html?bbox=-1.7297%2C42.7597%2C-1.6097%2C42.8197&layer=mapnik&marker=42.7897%2C-1.6697',
-    link: 'https://www.openstreetmap.org/?mlat=42.7897&mlon=-1.6697#map=13/42.7897/-1.6697',
-  },
-]
+export type MapMarker = {
+  label: string
+  lat: number
+  lng: number
+  color: string
+  dir: 'top' | 'bottom'
+}
+
+export const MAP = {
+  heading: 'Based in Navarra, Spain',
+  coords: '42.7887° N, 1.6926° W',
+  markers: [
+    {
+      label: 'Home · Zizur Mayor',
+      lat: 42.7887,
+      lng: -1.6926,
+      color: '#16a34a',
+      dir: 'top',
+    },
+    {
+      label: 'Work · BSH Huarte',
+      lat: 42.8298,
+      lng: -1.5833,
+      color: '#2563eb',
+      dir: 'top',
+    },
+    {
+      label: 'Futsal & padel · Zizur',
+      lat: 42.7866,
+      lng: -1.6897,
+      color: '#ea580c',
+      dir: 'bottom',
+    },
+  ] satisfies MapMarker[],
+}
 
 export const SHELF: ShelfItem[] = [
   {

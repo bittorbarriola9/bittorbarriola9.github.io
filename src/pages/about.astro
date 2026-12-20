@@ -1,12 +1,13 @@
 ---
 import { withBase } from '@terrazzo/ui'
-import { LocationMap, Shelf } from '@terrazzo/portfolio'
+import { Shelf } from '@terrazzo/portfolio'
 import AboutIntro from '../components/AboutIntro.astro'
+import PlacesMap from '../components/PlacesMap.astro'
 import SkillsTile from '../components/SkillsTile.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { PAGES } from '../config.ts'
 import { SKILL_ROWS } from '../data/skills.ts'
-import { INTRO, PHOTOS, PLACES, SHELF } from '../data/about.ts'
+import { INTRO, MAP, PHOTOS, SHELF } from '../data/about.ts'
 ---
 
 <BaseLayout title={PAGES.about.title} description={PAGES.about.description}>
@@ -17,7 +18,7 @@ import { INTRO, PHOTOS, PLACES, SHELF } from '../data/about.ts'
       <SkillsTile title="My Skills" rows={SKILL_ROWS} />
     </section>
 
-    <LocationMap places={PLACES} />
+    <PlacesMap {...MAP} />
 
     <section id="shelf" class="mx-auto w-full max-w-4xl px-5 py-16 sm:py-20">
       <Shelf items={SHELF} />

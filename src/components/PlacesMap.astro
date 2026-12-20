@@ -1,0 +1,108 @@
+---
+import type { MapMarker } from '../data/about.ts'
+
+interface Props {
+  heading: string
+  coords: string
+  markers: MapMarker[]
+}
+
+const { heading, coords, markers } = Astro.props
+---
+
+<section class="block w-full" aria-labelledby="place-heading">
+  <div class="mx-auto flex w-full max-w-4xl flex-col items-center gap-2 px-5 pt-2 pb-6 text-center">
+    <h2
+      id="place-heading"
+      class="text-xl font-medium tracking-tight sm:text-2xl"
+    >
+      {heading}
+    </h2>
+    <p class="text-muted-foreground font-mono text-xs tracking-wide">
+      {coords}
+    </p>
+  </div>
+
+  <div
+    class="places-map bg-muted h-[min(60vh,460px)] w-full"
+    data-places-map
+    data-markers={JSON.stringify(markers)}
+    role="img"
+    aria-label={`Map with ${markers.map((m) => m.label).join(', ')}`}
+  ></div>
+</section>
+
+<script>
+  import L from 'leaflet'
+  import 'leaflet/dist/leaflet.css'
+
+  type Marker = {
+    label: string
+    lat: number
+    lng: number
+    color: string
+    dir: 'top' | 'bottom'
+  }
+
+  const pin = (color: string) =>
+    `<svg width="30" height="40" viewBox="0 0 30 40" xmlns="http://www.w3.org/2000/svg"><path d="M15 0C6.7 0 0 6.7 0 15c0 11 15 25 15 25s15-14 15-25C30 6.7 23.3 0 15 0z" fill="${color}" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="5.5" fill="#fff"/></svg>`
+
+  const init = () => {
+    const el = document.querySelector<HTMLElement>('[data-places-map]')
+    if (!el || el.dataset.ready) return
+    el.dataset.ready = '1'
+    const markers: Marker[] = JSON.parse(el.dataset.markers ?? '[]')
+
+    const map = L.map(el, { scrollWheelZoom: false, attributionControl: true })
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map)
+
+    for (const m of markers) {
+      const icon = L.divIcon({
+        html: pin(m.color),
+        className: 'places-pin',
+        iconSize: [30, 40],
+        iconAnchor: [15, 40],
+        tooltipAnchor: m.dir === 'top' ? [0, -34] : [0, 2],
+      })
+      L.marker([m.lat, m.lng], { icon, title: m.label })
+        .addTo(map)
+        .bindTooltip(m.label, {
+          permanent: true,
+          direction: m.dir,
+          className: 'places-label',
+        })
+    }
+    map.fitBounds(
+      L.latLngBounds(markers.map((m) => [m.lat, m.lng] as [number, number])),
+      { paddingTopLeft: [200, 90], paddingBottomRight: [90, 90], maxZoom: 15 },
+    )
+  }
+
+  document.addEventListener('astro:page-load', init)
+</script>
+
+<style is:global>
+  .places-map .leaflet-tile-pane {
+    filter: saturate(0) contrast(1.1);
+    opacity: 0.9;
+  }
+  .places-map .places-pin {
+    background: none;
+    border: 0;
+    filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.3));
+  }
+  .places-map .places-label {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .places-map {
+    z-index: 0;
+  }
+</style>
