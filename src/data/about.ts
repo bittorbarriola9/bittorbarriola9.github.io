@@ -103,12 +103,6 @@ export const MAP = {
   ] satisfies MapMarker[],
 }
 
-export const SHELF_FILTERS = [
-  { id: 'series', label: 'Series' },
-  { id: 'films', label: 'Films' },
-  { id: 'books', label: 'Books' },
-]
-
 /** Things I like and recommend. */
 export const SHELF: ShelfItem[] = [
   { title: 'Vikingos', category: 'series' },

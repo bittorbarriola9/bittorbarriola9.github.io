@@ -5,11 +5,13 @@ import type { ShelfFilter, ShelfItem } from './types.ts'
 
 interface Props {
   items: ShelfItem[]
-  filters: ShelfFilter[]
+  filters?: ShelfFilter[]
+  /** Reorder the spines randomly on every visit. */
+  shuffle?: boolean
   title?: string
 }
 
-const { items, filters, title = 'Shelf' } = Astro.props
+const { items, filters = [], shuffle = false, title = 'Shelf' } = Astro.props
 const initial = filters[0]?.id
 
 // Warm / ink / paper covers, cycled across the shelf.
@@ -60,7 +62,13 @@ const covers = [
   </div>
 
   <div class="relative">
-    <ul class="flex items-end gap-2 overflow-x-auto px-1 pt-10 pb-0 sm:gap-3 sm:px-2">
+    <ul
+      data-shelf-list
+      class:list={[
+        'shelf-list flex items-end gap-2 overflow-x-auto px-1 pt-10 pb-0 sm:gap-3 sm:px-2',
+        shuffle && 'is-shuffle',
+      ]}
+    >
       {items.map((item, index) => {
         const [face, stripe, height] = covers[index % covers.length]
         const Tag = item.href ? 'a' : 'div'
@@ -68,7 +76,7 @@ const covers = [
           <li
             class="shrink-0"
             data-category={item.category}
-            hidden={item.category !== initial}
+            hidden={initial !== undefined && item.category !== initial}
           >
             <Tag
               href={item.href ? withBase(item.href) : undefined}
@@ -132,6 +140,16 @@ const covers = [
 <script>
   class ShelfFilter extends HTMLElement {
     connectedCallback() {
+      const list = this.querySelector<HTMLElement>('[data-shelf-list]')
+      if (list?.classList.contains('is-shuffle')) {
+        const lis = [...list.children]
+        for (let i = lis.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1))
+          ;[lis[i], lis[j]] = [lis[j], lis[i]]
+        }
+        list.append(...lis)
+        list.classList.add('is-ready')
+      }
       this.addEventListener('click', (event) => {
         const button = (event.target as Element).closest<HTMLElement>(
           '[data-filter]',
@@ -149,3 +167,17 @@ const covers = [
   }
   customElements.define('shelf-filter', ShelfFilter)
 </script>
+
+<style>
+  .shelf-list.is-shuffle:not(.is-ready) {
+    visibility: hidden;
+  }
+</style>
+
+<noscript>
+  <style>
+    .shelf-list.is-shuffle {
+      visibility: visible !important;
+    }
+  </style>
+</noscript>

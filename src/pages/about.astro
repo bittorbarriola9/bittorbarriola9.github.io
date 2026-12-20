@@ -7,7 +7,7 @@ import SkillsTile from '../components/SkillsTile.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { PAGES } from '../config.ts'
 import { SKILL_ROWS } from '../data/skills.ts'
-import { INTRO, MAP, PHOTOS, SHELF, SHELF_FILTERS } from '../data/about.ts'
+import { INTRO, MAP, PHOTOS, SHELF } from '../data/about.ts'
 ---
 
 <BaseLayout title={PAGES.about.title} description={PAGES.about.description}>
@@ -21,7 +21,7 @@ import { INTRO, MAP, PHOTOS, SHELF, SHELF_FILTERS } from '../data/about.ts'
     <PlacesMap {...MAP} />
 
     <section id="shelf" class="mx-auto w-full max-w-4xl px-5 py-16 sm:py-20">
-      <Shelf items={SHELF} filters={SHELF_FILTERS} />
+      <Shelf items={SHELF} shuffle />
     </section>
 
     <section
