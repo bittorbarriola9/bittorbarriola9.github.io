@@ -25,15 +25,15 @@ export const ROLES: Role[] = [
       {
         title: 'Product Ownership',
         items: [
-          'Being the visible face of the product: presentations, roadmaps and guiding stakeholders and teams.',
-          'Documentation, ticket handling and backlog management.',
+          'The visible face of the product: presenting, shaping roadmaps and aligning stakeholders and teams around a shared direction.',
+          'Setting the course through well-kept documentation and a living backlog, with Jira as the compass for tickets and priorities.',
           'Fighting over costs: finding savings and restructuring where it makes sense.',
         ],
       },
       {
         title: 'Cloud, DevOps & AI',
         items: [
-          'Working in both worlds: the classic on-premise stack and infrastructure of large multinationals, and the cloud (GCP) where more and more services and consumption now live.',
+          'Working in both worlds: the classic on-premise stack and infrastructure of large multinationals, and the cloud where more and more services and consumption now live.',
           'Bridging the two day to day: looking for improvements, new paths and new technologies to adopt, and applying DevOps practices across platform services.',
           'Actively exploring and integrating modern AI workflows into daily engineering and product operations.',
         ],
