@@ -9,11 +9,9 @@ import {
   NowTile,
 } from '@terrazzo/portfolio'
 import JournalTile from '../components/JournalTile.astro'
-import SkillsTile from '../components/SkillsTile.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { PAGES, SITE } from '../config.ts'
 import { CONTACT, IDENTITY, LIFE, WORK_LIFE, NOW } from '../data/home.ts'
-import { SKILL_ROWS } from '../data/skills.ts'
 
 const posts = (await getCollection('blog', isListedPost))
   .map(toBlogPostSummary)
@@ -32,7 +30,6 @@ const posts = (await getCollection('blog', isListedPost))
       />
       <LifeTile {...WORK_LIFE} />
       <LifeTile {...LIFE} />
-      <SkillsTile title="My Skills" rows={SKILL_ROWS} />
       <ContactTile {...CONTACT} />
     </div>
   </main>
@@ -55,23 +52,19 @@ const posts = (await getCollection('blog', isListedPost))
   }
   @media (min-width: 1024px) {
     .home-bento :global([data-tile='daywork']) {
-      order: 4;
+      order: 3;
       grid-column: span 6;
     }
-    .home-bento :global([data-tile='skills']) {
-      order: 3;
-      grid-column: span 12;
-    }
     .home-bento :global([data-tile='journal']) {
-      order: 6;
+      order: 5;
       grid-column: span 12;
     }
     .home-bento :global([data-tile='life']) {
-      order: 5;
+      order: 4;
       grid-column: span 6;
     }
     .home-bento :global([data-tile='contact']) {
-      order: 7;
+      order: 6;
       grid-column: span 12;
     }
   }

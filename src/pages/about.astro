@@ -1,8 +1,10 @@
 ---
 import { withBase } from '@terrazzo/ui'
 import { LocationMap, Shelf, StackFolders } from '@terrazzo/portfolio'
+import SkillsTile from '../components/SkillsTile.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { PAGES } from '../config.ts'
+import { SKILL_ROWS } from '../data/skills.ts'
 import { FOLDERS, INTRO, PHOTOS, PLACES, SHELF } from '../data/about.ts'
 ---
 
@@ -54,6 +56,10 @@ import { FOLDERS, INTRO, PHOTOS, PLACES, SHELF } from '../data/about.ts'
           </p>
         </div>
       </div>
+    </section>
+
+    <section class="mx-auto w-full max-w-6xl px-5 py-6 sm:py-10">
+      <SkillsTile title="My Skills" rows={SKILL_ROWS} />
     </section>
 
     <section class="mx-auto w-full max-w-4xl px-5 py-10 sm:py-14">
