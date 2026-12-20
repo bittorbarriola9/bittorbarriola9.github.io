@@ -17,15 +17,10 @@ interface Props {
   hideViewToggle?: boolean
 }
 
-const { posts, initialTag, hideViewToggle = Boolean(initialTag) } = Astro.props
+const { posts, initialTag, hideViewToggle = true } = Astro.props
 
 const CHIP_LIMIT = 10
-const hasSeries = posts.some((post) => post.series)
-const defaultView: BlogView = initialTag
-  ? 'date'
-  : hasSeries
-    ? 'series'
-    : 'category'
+const defaultView: BlogView = 'date'
 const tags = initialTag ? [] : getAllTags(posts)
 const lanes = renderLanes(
   buildLanes(posts, { view: defaultView, search: '', tag: initialTag }),
@@ -36,11 +31,6 @@ const lanes = renderLanes(
 const toggle =
   'inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none not-aria-pressed:hover:bg-accent not-aria-pressed:hover:text-accent-foreground aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-sm'
 const group = 'border-border bg-muted/40 inline-flex rounded-md border p-0.5'
-const views = [
-  { value: 'series', label: 'Series' },
-  { value: 'category', label: 'Category' },
-  { value: 'date', label: 'Date' },
-]
 const layouts = [
   { value: 'list', label: 'List', icon: 'list' },
   { value: 'grid', label: 'Grid', icon: 'layout-grid' },
@@ -58,38 +48,8 @@ const layouts = [
     <p class="text-muted-foreground">No posts yet.</p>
   ) : (
     <>
-      <div class="flex flex-col gap-4">
-        <div class="flex flex-wrap items-center gap-2">
-          {!hideViewToggle && (
-            <div role="group" aria-label="Group posts by" class={group}>
-              {views.map(({ value, label }) => (
-                <button
-                  type="button"
-                  class={toggle}
-                  data-view={value}
-                  aria-pressed={value === defaultView}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          )}
-          <div role="group" aria-label="Post layout" class={group}>
-            {layouts.map(({ value, label, icon }) => (
-              <button
-                type="button"
-                class={toggle}
-                data-layout={value}
-                aria-pressed={value === 'list'}
-              >
-                <Icon name={icon} class="size-3.5" />
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <label class="relative block">
+      <div class="flex flex-wrap items-center gap-3">
+        <label class="relative block min-w-52 flex-1">
           <span class="sr-only">Search posts</span>
           <Icon
             name="search"
@@ -99,9 +59,22 @@ const layouts = [
             type="search"
             placeholder="Search"
             data-search
-            class="border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:ring-ring w-full rounded-md border py-2 pr-3 pl-9 text-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+            class="border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:ring-ring h-11 w-full rounded-md border py-2 pr-3 pl-9 text-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
           />
         </label>
+        <div role="group" aria-label="Post layout" class={group + ' ml-auto'}>
+          {layouts.map(({ value, label, icon }) => (
+            <button
+              type="button"
+              class={toggle}
+              data-layout={value}
+              aria-pressed={value === 'list'}
+            >
+              <Icon name={icon} class="size-3.5" />
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {tags.length > 0 && (
