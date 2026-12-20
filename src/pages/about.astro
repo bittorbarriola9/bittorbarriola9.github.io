@@ -17,13 +17,13 @@ import { MAP, SHELF } from '../data/about.ts'
       <SkillsTile title="My Skills" rows={SKILL_ROWS} />
     </section>
 
-    <PlacesMap {...MAP} />
-
     <section
       id="shelf"
-      class="mx-auto w-full max-w-4xl px-5 pt-16 pb-24 sm:pt-20 sm:pb-32"
+      class="mx-auto w-full max-w-4xl px-5 pt-16 pb-10 sm:pt-20 sm:pb-12"
     >
       <Shelf items={SHELF} shuffle />
     </section>
+
+    <PlacesMap {...MAP} />
   </main>
 </BaseLayout>
