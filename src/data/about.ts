@@ -11,7 +11,7 @@ export const INTRO = {
   player: {
     rating: 88,
     position: 'PO',
-    name: 'BITTOR',
+    name: '@bittorbarriola9',
     club: 'BSH',
     stats: [
       { label: 'PRO', value: 92 },

@@ -15,11 +15,8 @@ const { player, terminal } = INTRO
   >
     {INTRO.greeting}
   </h1>
-  <p class="text-muted-foreground mt-3 text-center font-mono text-xs tracking-[0.14em] uppercase">
-    Player card + a terminal you can talk to
-  </p>
 
-  <div class="mt-10 grid items-stretch gap-6 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]">
+  <div class="mt-8 grid items-stretch gap-6 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]">
     <figure class="player-card relative mx-auto flex w-full max-w-[19rem] flex-col overflow-hidden rounded-[1.6rem] border p-5">
       <div class="flex items-start justify-between">
         <div class="leading-none">
@@ -43,7 +40,7 @@ const { player, terminal } = INTRO
         class="anim-float mx-auto -mt-2 w-44"
       />
 
-      <figcaption class="border-foreground/20 border-t pt-3 text-center text-xl font-bold tracking-[0.18em]">
+      <figcaption class="border-foreground/20 border-t pt-3 text-center font-mono text-base font-bold tracking-wide">
         {player.name}
       </figcaption>
 
