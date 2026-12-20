@@ -1,4 +1,4 @@
-import type { Folder, Place, ShelfItem } from '@terrazzo/portfolio'
+import type { Place, ShelfItem } from '@terrazzo/portfolio'
 import { LINKS } from '../config.ts'
 
 export const INTRO = {
@@ -67,40 +67,17 @@ export const INTRO = {
   },
 }
 
-export const FOLDERS: Folder[] = [
-  {
-    id: '01',
-    category: 'product',
-    tools: ['jira', 'confluence', 'miro', 'mural'],
-  },
-  {
-    id: '02',
-    category: 'build',
-    tools: ['c#', 'python', 'javascript', 'astro'],
-  },
-  {
-    id: '03',
-    category: 'cloud',
-    tools: ['gcp', 'rancher', 'jenkins', 'artifactory'],
-  },
-  {
-    id: '04',
-    category: 'data',
-    tools: ['sql server', 'power bi', 'matlab', 'minitab'],
-  },
-]
-
 /** Map embeds come from openstreetmap.org → Share → HTML. */
 export const PLACES: Place[] = [
   {
     id: 'current',
     code: 'NA',
     label: 'Current',
-    note: 'Based in Navarra, Spain. Studied Mechanical Engineering in Pamplona.',
-    coords: '42.8125° N, 1.6458° W',
+    note: 'Based in Navarra, Spain',
+    coords: '42.7897° N, 1.6697° W',
     embed:
-      'https://www.openstreetmap.org/export/embed.html?bbox=-1.7058%2C42.7825%2C-1.5858%2C42.8425&layer=mapnik&marker=42.8125%2C-1.6458',
-    link: 'https://www.openstreetmap.org/?mlat=42.8125&mlon=-1.6458#map=13/42.8125/-1.6458',
+      'https://www.openstreetmap.org/export/embed.html?bbox=-1.7297%2C42.7597%2C-1.6097%2C42.8197&layer=mapnik&marker=42.7897%2C-1.6697',
+    link: 'https://www.openstreetmap.org/?mlat=42.7897&mlon=-1.6697#map=13/42.7897/-1.6697',
   },
 ]
 
