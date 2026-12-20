@@ -124,7 +124,6 @@ export const ROLES: Role[] = [
       'Windows Server',
       'Linux',
     ],
-    collapsed: true,
   },
   {
     company: 'CBL Logistica',
@@ -144,7 +143,6 @@ export const ROLES: Role[] = [
       },
     ],
     skills: ['Logistics', 'Inventory Management', 'Operations'],
-    collapsed: true,
   },
 ]
 
@@ -217,7 +215,6 @@ export const EDUCATION: Role[] = [
     type: 'Technology',
     summary:
       'Technology area, with a focus on scientific and technical disciplines.',
-    collapsed: true,
   },
   {
     company: 'Erreniega IP',
@@ -227,7 +224,6 @@ export const EDUCATION: Role[] = [
     end: '2010-06',
     period: 'Primary School',
     summary: 'First academic foundations and early learning path.',
-    collapsed: true,
   },
 ]
 
@@ -272,7 +268,6 @@ export const SPORTS_CAREER: Role[] = [
     type: 'Football',
     summary:
       'Long-term progression through competitive categories, focused on consistency and team impact.',
-    collapsed: true,
   },
   {
     company: 'CF Ardoi',
@@ -283,7 +278,6 @@ export const SPORTS_CAREER: Role[] = [
     type: 'Football',
     summary:
       'Youth academy development years, building technical and tactical fundamentals.',
-    collapsed: true,
   },
   {
     company: 'Ardoi Pilota Elkartea',
@@ -294,7 +288,6 @@ export const SPORTS_CAREER: Role[] = [
     type: 'Basque Handball',
     summary:
       'Parallel sport path in Basque handball, reinforcing coordination, discipline, and competitive mindset.',
-    collapsed: true,
   },
 ]
 
@@ -318,7 +311,6 @@ export const SPORTS_ROLES: Role[] = [
     type: 'Coaching',
     summary:
       'Supported training sessions and dynamic activities for children in sports campus environments.',
-    collapsed: true,
   },
   {
     company: 'Ardoi Pilota Elkartea',
@@ -329,6 +321,5 @@ export const SPORTS_ROLES: Role[] = [
     type: 'Coaching',
     summary:
       'Managed activities, groups, and sports logistics in youth campus programs.',
-    collapsed: true,
   },
 ]
