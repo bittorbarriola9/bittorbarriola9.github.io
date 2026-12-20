@@ -11,10 +11,13 @@ const posts = (await getCollection('blog', isListedPost))
 
 <PageLayout title={PAGES.blog.title} description={PAGES.blog.description}>
   <Fragment slot="header">
-    <h1 class="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight">
+    <h1 class="scroll-m-20 text-center text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-6xl">
       {PAGES.blog.title}
     </h1>
-    <p class="text-muted-foreground mt-4">{PAGES.blog.description}</p>
+    <p class="text-muted-foreground mt-3 text-center text-base">
+      When I feel like it, when I need it, when I remember: I leave something
+      here
+    </p>
   </Fragment>
 
   <BlogExplorer posts={posts} />
