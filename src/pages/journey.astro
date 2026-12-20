@@ -4,7 +4,6 @@ import PageLayout from '../layouts/PageLayout.astro'
 import { PAGES } from '../config.ts'
 import {
   EDUCATION,
-  FOCUS_AREAS,
   HIGHLIGHTS,
   ROLES,
   SPORTS_CAREER,
@@ -14,15 +13,11 @@ import {
 
 <PageLayout title={PAGES.journey.title} description={PAGES.journey.description}>
   <Fragment slot="header">
-    <h1 class="scroll-m-20 text-3xl font-semibold tracking-tight sm:text-4xl">
+    <h1 class="scroll-m-20 text-center text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-6xl">
       {PAGES.journey.title}
     </h1>
-    <p class="text-muted-foreground mt-3 max-w-2xl text-base">
-      {PAGES.journey.description}
-    </p>
-    <p class="text-muted-foreground mt-5 max-w-3xl text-sm leading-relaxed">
-      <strong class="text-foreground font-semibold">Focus areas</strong>
-      {FOCUS_AREAS}
+    <p class="text-muted-foreground mt-3 text-center text-base">
+      All my little steps so far
     </p>
   </Fragment>
 

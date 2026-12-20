@@ -14,8 +14,8 @@ interface Props {
 const { roles, highlights, education, sportsCareer, sportsRoles } = Astro.props
 
 const tabs = [
-  { id: 'work', label: 'Work Experiences', icon: 'briefcase' },
   { id: 'education', label: 'Education', icon: 'graduation-cap' },
+  { id: 'work', label: 'Work Experience', icon: 'briefcase' },
   { id: 'sports', label: 'Sports Experiences', icon: 'trophy' },
 ] as const
 
@@ -26,49 +26,32 @@ const group =
 ---
 
 <journey-tabs class="block">
-  <div role="tablist" aria-label="Journey sections" class={group}>
-    {tabs.map(({ id, label, icon }, index) => (
-      <button
-        type="button"
-        role="tab"
-        id={`tab-${id}`}
-        aria-controls={`panel-${id}`}
-        aria-selected={index === 0 ? 'true' : 'false'}
-        tabindex={index === 0 ? 0 : -1}
-        data-tab={id}
-        class={toggle}
-      >
-        <Icon name={icon} class="size-3.5" />
-        <span>{label}</span>
-      </button>
-    ))}
+  <div class="flex justify-center">
+    <div role="tablist" aria-label="Journey sections" class={group}>
+      {tabs.map(({ id, label, icon }, index) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${id}`}
+          aria-controls={`panel-${id}`}
+          aria-selected={index === 0 ? 'true' : 'false'}
+          tabindex={index === 0 ? 0 : -1}
+          data-tab={id}
+          class={toggle}
+        >
+          <Icon name={icon} class="size-3.5" />
+          <span>{label}</span>
+        </button>
+      ))}
+    </div>
   </div>
 
   <div class="mt-8">
-    <div
-      id="panel-work"
-      role="tabpanel"
-      aria-labelledby="tab-work"
-      data-panel="work"
-    >
-      <section aria-labelledby="experience-heading">
-        <h2
-          id="experience-heading"
-          class="mb-6 text-2xl font-semibold tracking-tight"
-        >
-          Work experience
-        </h2>
-        <WorkTimeline roles={roles} icon="briefcase" currentLabel="Current role" />
-      </section>
-      <Highlights highlights={highlights} />
-    </div>
-
     <div
       id="panel-education"
       role="tabpanel"
       aria-labelledby="tab-education"
       data-panel="education"
-      hidden
     >
       <section aria-labelledby="education-heading">
         <h2
@@ -83,6 +66,29 @@ const group =
           currentLabel="Current"
         />
       </section>
+    </div>
+
+    <div
+      id="panel-work"
+      role="tabpanel"
+      aria-labelledby="tab-work"
+      data-panel="work"
+      hidden
+    >
+      <section aria-labelledby="experience-heading">
+        <h2
+          id="experience-heading"
+          class="mb-6 text-2xl font-semibold tracking-tight"
+        >
+          Work experience
+        </h2>
+        <WorkTimeline
+          roles={roles}
+          icon="briefcase"
+          currentLabel="Current role"
+        />
+      </section>
+      <Highlights highlights={highlights} />
     </div>
 
     <div
@@ -113,11 +119,7 @@ const group =
         >
           Club &amp; coaching
         </h2>
-        <WorkTimeline
-          roles={sportsRoles}
-          icon="trophy"
-          currentLabel="Active"
-        />
+        <WorkTimeline roles={sportsRoles} icon="trophy" currentLabel="Active" />
       </section>
     </div>
   </div>
@@ -146,7 +148,7 @@ const group =
         }
         if (syncUrl) {
           const url = new URL(window.location.href)
-          if (id === 'work') url.searchParams.delete('tab')
+          if (id === 'education') url.searchParams.delete('tab')
           else url.searchParams.set('tab', id)
           history.replaceState(null, '', url)
         }
@@ -163,7 +165,8 @@ const group =
           if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
           event.preventDefault()
           const offset = event.key === 'ArrowRight' ? 1 : -1
-          const next = buttons[(index + offset + buttons.length) % buttons.length]
+          const next =
+            buttons[(index + offset + buttons.length) % buttons.length]
           next.focus()
           if (next.dataset.tab) activate(next.dataset.tab)
         })
