@@ -18,6 +18,7 @@ import {
 import { blogPostingJsonLd, ogImageUrl } from '@terrazzo/seo'
 import PageLayout from './PageLayout.astro'
 import PhotoCarousel from '../components/blog/PhotoCarousel.astro'
+import PhotoLightbox from '../components/blog/PhotoLightbox.astro'
 import { getPostPhotos } from '../lib/postPhotos.ts'
 import { PAGES, SITE } from '../config.ts'
 
@@ -149,10 +150,12 @@ const longDate = (date: Date) =>
       <TocInline items={toc} />
     </div>
   )}
-  <article class="prose max-w-none">
-    <Content />
-  </article>
-  <PhotoCarousel photos={photos.carousel.map((src) => ({ src }))} />
+  <PhotoLightbox>
+    <article class="prose max-w-none">
+      <Content />
+    </article>
+    <PhotoCarousel photos={photos.carousel.map((src) => ({ src }))} />
+  </PhotoLightbox>
   <Mermaid />
   {series && (
     <SeriesNav series={series} currentId={post.id} placement="footer" />

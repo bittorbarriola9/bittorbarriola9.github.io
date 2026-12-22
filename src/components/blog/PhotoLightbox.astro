@@ -1,0 +1,400 @@
+---
+/**
+ * Modal photo viewer (lightbox) for blog posts.
+ * Wraps the post body + end-of-post gallery and lets readers click any visible
+ * photo to inspect it enlarged and step through all post photos in DOM order.
+ */
+---
+
+<photo-lightbox class="block">
+  <slot />
+  <dialog
+    data-lightbox-dialog
+    aria-label="Photo viewer"
+    class="photo-lightbox"
+    {...({ closedby: 'any' } as Record<string, string>)}
+  >
+    <div class="flex items-center justify-between gap-4 pb-2">
+      <p data-counter class="font-mono text-xs text-white/80 tabular-nums"></p>
+      <button
+        type="button"
+        data-close
+        autofocus
+        aria-label="Close photo viewer"
+        class="inline-flex size-10 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white shadow-sm backdrop-blur transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          class="size-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div
+      data-stage
+      class="relative flex h-full min-h-0 w-full min-w-0 touch-pan-y items-center justify-center px-2 py-1 sm:px-14"
+    >
+      <button
+        type="button"
+        data-prev
+        aria-label="Previous photo"
+        class="absolute left-0 z-10 inline-flex size-10 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white shadow-sm backdrop-blur transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none disabled:pointer-events-none disabled:opacity-30 sm:left-2 sm:size-11"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          class="size-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+
+      <img
+        data-lightbox-img
+        alt=""
+        class="h-auto max-h-full min-h-0 w-auto max-w-full min-w-0 rounded-lg object-contain shadow-2xl select-none"
+      />
+
+      <button
+        type="button"
+        data-next
+        aria-label="Next photo"
+        class="absolute right-0 z-10 inline-flex size-10 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white shadow-sm backdrop-blur transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none disabled:pointer-events-none disabled:opacity-30 sm:right-2 sm:size-11"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          class="size-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+
+    <p data-caption class="min-h-5 pt-2 text-center text-sm text-white/85"></p>
+  </dialog>
+</photo-lightbox>
+
+<style is:global>
+  dialog.photo-lightbox[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  :is(dialog.photo-lightbox[open]):where(:not([data-closing])) {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: scale(1);
+
+      @starting-style {
+        transform: scale(0.96);
+      }
+    }
+
+    &::backdrop {
+      background-color: rgb(0 0 0 / 0.88);
+      backdrop-filter: blur(6px);
+
+      @starting-style {
+        background-color: rgb(0 0 0 / 0);
+      }
+    }
+  }
+
+  dialog.photo-lightbox {
+    margin: auto;
+    padding: 1rem;
+    width: min(94vw, 80rem);
+    max-width: 94vw;
+    height: 92dvh;
+    max-height: 92dvh;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    color: white;
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: scale(0.96);
+    }
+  }
+
+  dialog.photo-lightbox:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog.photo-lightbox::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgb(0 0 0 / 0);
+    transition-property: background-color, backdrop-filter, display, overlay;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    dialog.photo-lightbox,
+    dialog.photo-lightbox::backdrop {
+      transition-duration: 0.1s;
+    }
+  }
+
+  photo-lightbox article img {
+    cursor: zoom-in;
+  }
+</style>
+
+<script>
+  let supportsDisplayTransition: boolean | undefined
+
+  function canTransitionDisplay(): boolean {
+    if (supportsDisplayTransition !== undefined)
+      return supportsDisplayTransition
+    if (
+      !window.CSS?.supports?.('transition-behavior', 'allow-discrete') ||
+      !document.body
+    ) {
+      return false
+    }
+    const probe = document.createElement('div')
+    probe.style.cssText =
+      'transition: display 1s allow-discrete !important; display: block;'
+    document.body.appendChild(probe)
+    getComputedStyle(probe).display
+    probe.style.display = 'none'
+    supportsDisplayTransition = getComputedStyle(probe).display === 'block'
+    probe.remove()
+    return supportsDisplayTransition
+  }
+
+  function supportsTopLayerExit(): boolean {
+    return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay()
+  }
+
+  async function closeTopLayer(dialog: HTMLDialogElement): Promise<void> {
+    if (!dialog.open) return
+    if (!supportsTopLayerExit()) {
+      dialog.setAttribute('data-closing', '')
+      const animations = dialog.getAnimations({ subtree: true })
+      if (animations.length > 0) {
+        await Promise.race([
+          Promise.allSettled(animations.map((animation) => animation.finished)),
+          new Promise<void>((resolve) => setTimeout(resolve, 2000)),
+        ])
+      }
+      if (!dialog.hasAttribute('data-closing')) return
+      dialog.removeAttribute('data-closing')
+    }
+    dialog.close()
+  }
+
+  const outsideDialog = (
+    event: PointerEvent,
+    dialog: HTMLDialogElement,
+  ): boolean => {
+    const rect = dialog.getBoundingClientRect()
+    return (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    )
+  }
+
+  const getCaption = (img: HTMLImageElement): string =>
+    img.closest('figure')?.querySelector('figcaption')?.textContent?.trim() ||
+    img.alt.trim() ||
+    ''
+
+  class PhotoLightbox extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.ready) return
+      this.dataset.ready = '1'
+
+      const dialog = this.querySelector<HTMLDialogElement>(
+        '[data-lightbox-dialog]',
+      )!
+      const stage = dialog.querySelector<HTMLElement>('[data-stage]')!
+      const lightboxImg = dialog.querySelector<HTMLImageElement>(
+        '[data-lightbox-img]',
+      )!
+      const counter = dialog.querySelector<HTMLElement>('[data-counter]')!
+      const caption = dialog.querySelector<HTMLElement>('[data-caption]')!
+      const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-close]')!
+      const prevBtn = dialog.querySelector<HTMLButtonElement>('[data-prev]')!
+      const nextBtn = dialog.querySelector<HTMLButtonElement>('[data-next]')!
+
+      let items: HTMLImageElement[] = []
+      let index = 0
+
+      const collectImages = (): HTMLImageElement[] =>
+        [...this.querySelectorAll<HTMLImageElement>('img')].filter(
+          (img) =>
+            !img.closest('dialog') &&
+            !img.closest('[hidden]') &&
+            (img.closest('[data-lightbox-trigger]') ||
+              (img.closest('article') && !img.closest('a'))),
+        )
+
+      const preload = (item?: HTMLImageElement) => {
+        if (!item) return
+        const src = item.currentSrc || item.src
+        if (!src) return
+        const loader = new Image()
+        loader.src = src
+      }
+
+      const show = (nextIndex: number) => {
+        if (items.length === 0) return
+        index = Math.max(0, Math.min(items.length - 1, nextIndex))
+        const current = items[index]
+        lightboxImg.src = current.currentSrc || current.src
+        lightboxImg.alt = current.alt
+        counter.textContent = `${index + 1} / ${items.length}`
+        caption.textContent = getCaption(current)
+        const single = items.length <= 1
+        prevBtn.hidden = single
+        nextBtn.hidden = single
+        prevBtn.disabled = index === 0
+        nextBtn.disabled = index === items.length - 1
+        preload(items[index - 1])
+        preload(items[index + 1])
+      }
+
+      this.addEventListener('click', (event) => {
+        const target = event.target as HTMLElement | null
+        if (!target || target.closest('dialog')) return
+
+        const trigger = target.closest<HTMLElement>('[data-lightbox-trigger]')
+        const clickedImg =
+          trigger?.querySelector<HTMLImageElement>('img') ??
+          (target instanceof HTMLImageElement &&
+          target.closest('article') &&
+          !target.closest('a')
+            ? target
+            : null)
+
+        if (!clickedImg) return
+
+        items = collectImages()
+        const idx = items.indexOf(clickedImg)
+        if (idx === -1) return
+
+        dialog.removeAttribute('data-closing')
+        show(idx)
+        dialog.showModal()
+      })
+
+      prevBtn.addEventListener('click', () => show(index - 1))
+      nextBtn.addEventListener('click', () => show(index + 1))
+      closeBtn.addEventListener('click', () => void closeTopLayer(dialog))
+
+      dialog.addEventListener('cancel', (event) => {
+        if (!supportsTopLayerExit()) {
+          event.preventDefault()
+          void closeTopLayer(dialog)
+        }
+      })
+
+      dialog.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault()
+          show(index - 1)
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault()
+          show(index + 1)
+        } else if (event.key === 'Home') {
+          event.preventDefault()
+          show(0)
+        } else if (event.key === 'End') {
+          event.preventDefault()
+          show(items.length - 1)
+        }
+      })
+
+      const hasNativeClosedBy = 'closedBy' in HTMLDialogElement.prototype
+      let downX = 0
+      let downY = 0
+      let downOutside = false
+      let downEmpty = false
+
+      dialog.addEventListener('pointerdown', (event) => {
+        downX = event.clientX
+        downY = event.clientY
+        downOutside = !hasNativeClosedBy && outsideDialog(event, dialog)
+        downEmpty = event.target === dialog || event.target === stage
+      })
+
+      dialog.addEventListener('pointerup', (event) => {
+        const moved = Math.hypot(event.clientX - downX, event.clientY - downY)
+        if (moved >= 10) return
+        if (downOutside && outsideDialog(event, dialog)) {
+          void closeTopLayer(dialog)
+        } else if (
+          downEmpty &&
+          (event.target === dialog || event.target === stage)
+        ) {
+          void closeTopLayer(dialog)
+        }
+      })
+
+      let touchStartX = 0
+      let touchStartY = 0
+
+      stage.addEventListener(
+        'touchstart',
+        (event) => {
+          if (event.touches.length !== 1) return
+          touchStartX = event.touches[0].clientX
+          touchStartY = event.touches[0].clientY
+        },
+        { passive: true },
+      )
+
+      stage.addEventListener(
+        'touchend',
+        (event) => {
+          if (event.changedTouches.length !== 1) return
+          const dx = event.changedTouches[0].clientX - touchStartX
+          const dy = event.changedTouches[0].clientY - touchStartY
+          if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            show(dx < 0 ? index + 1 : index - 1)
+          }
+        },
+        { passive: true },
+      )
+    }
+  }
+
+  if (!customElements.get('photo-lightbox'))
+    customElements.define('photo-lightbox', PhotoLightbox)
+</script>

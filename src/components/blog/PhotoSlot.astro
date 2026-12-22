@@ -1,9 +1,11 @@
 ---
 import { withBase } from '@terrazzo/ui'
+import { getPhotoDimensions } from '../../lib/postPhotos.ts'
+import PhotoCarousel from './PhotoCarousel.astro'
 
 /**
  * Inline photo(s) number `n` of the current post: …-001 (or …-001-1,
- * …-001-2, … shown together as a grid) inside public/images/blogs/<post-file>/
+ * …-001-2, … shown on a single row) inside public/images/blogs/<post-file>/
  * (see src/lib/postPhotos.ts). Until a file exists it is a placeholder that
  * only shows in the dev server, with `note` describing the photo to pick, so
  * pending slots never go live.
@@ -17,40 +19,65 @@ interface Props {
 
 const { n, alt = '', caption, note } = Astro.props
 const photos = Astro.locals.postPhotos?.[n] ?? []
+const items = await Promise.all(
+  photos.map(async (src) => {
+    const dims = await getPhotoDimensions(src)
+    return {
+      src,
+      width: dims?.width,
+      height: dims?.height,
+      ratio: dims ? dims.width / dims.height : 4 / 3,
+    }
+  }),
+)
+const totalRatio = items.reduce((sum, item) => sum + item.ratio, 0)
 const label = `Photo ${String(n).padStart(3, '0')} pending`
-const grid =
-  photos.length === 2
-    ? 'grid-cols-2'
-    : photos.length >= 3
-      ? 'grid-cols-2 sm:grid-cols-3'
-      : ''
 ---
 
-{photos.length > 0 ? (
+{items.length > 0 ? (
   <figure class="not-prose my-8">
-    {photos.length === 1 ? (
-      <img
-        src={withBase(photos[0])}
-        alt={alt}
-        loading="lazy"
-        class="w-full rounded-lg object-cover shadow-sm"
-      />
-    ) : (
-      <div class:list={['grid gap-2 sm:gap-3', grid]}>
-        {photos.map((src, i) => (
-          <img
-            src={withBase(src)}
-            alt={alt}
-            loading="lazy"
-            class:list={[
-              'aspect-[3/4] h-full w-full rounded-lg object-cover shadow-sm',
-              photos.length === 3 &&
-                i === 0 &&
-                'col-span-2 aspect-[4/3] sm:col-span-1 sm:aspect-[3/4]',
-            ]}
-          />
+    {items.length === 1 ? (
+      <button
+        type="button"
+        data-lightbox-trigger
+        aria-label={alt ? `View photo: ${alt}` : 'View photo larger'}
+        class="group focus-visible:ring-ring mx-auto block w-fit max-w-full cursor-zoom-in overflow-hidden rounded-lg shadow-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+      >
+        <img
+          src={withBase(items[0].src)}
+          alt={alt}
+          width={items[0].width}
+          height={items[0].height}
+          loading="lazy"
+          class="block h-auto max-h-[75dvh] w-auto max-w-full transition-transform duration-300 group-hover:scale-[1.015]"
+        />
+      </button>
+    ) : items.length <= 3 ? (
+      <div
+        class="mx-auto flex gap-2 sm:gap-3"
+        style={`max-width: min(100%, calc(68dvh * ${totalRatio.toFixed(4)} + ${(items.length - 1) * 12}px));`}
+      >
+        {items.map(({ src, width, height, ratio }) => (
+          <button
+            type="button"
+            data-lightbox-trigger
+            aria-label={alt ? `View photo: ${alt}` : 'View photo larger'}
+            style={`flex: ${ratio.toFixed(4)} 1 0%;`}
+            class="group focus-visible:ring-ring min-w-0 cursor-zoom-in overflow-hidden rounded-lg shadow-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+          >
+            <img
+              src={withBase(src)}
+              alt={alt}
+              width={width}
+              height={height}
+              loading="lazy"
+              class="block h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+          </button>
         ))}
       </div>
+    ) : (
+      <PhotoCarousel photos={items.map(({ src }) => ({ src, alt }))} inline />
     )}
     {caption && (
       <figcaption class="text-muted-foreground mt-2 text-center text-sm">

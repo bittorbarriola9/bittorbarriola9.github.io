@@ -5,9 +5,12 @@
  * by default; the choice is remembered and can be shared with ?lang=es.
  */
 const languages = [
-  { code: 'en', label: 'English', flag: '🇬🇧' },
-  { code: 'es', label: 'Español', flag: '🇪🇸' },
+  { code: 'en', label: 'English' },
+  { code: 'es', label: 'Español' },
 ] as const
+
+const flagClass =
+  'h-3.5 w-5 shrink-0 overflow-hidden rounded-[2px] ring-1 ring-black/10 dark:ring-white/15'
 
 const toggle =
   'inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none not-aria-selected:text-muted-foreground not-aria-selected:hover:bg-accent not-aria-selected:hover:text-accent-foreground aria-selected:bg-primary/15 aria-selected:text-foreground aria-selected:shadow-[0_0_18px_-2px_hsl(var(--primary)/0.55)] aria-selected:ring-1 aria-selected:ring-primary/40'
@@ -20,7 +23,7 @@ const toggle =
       aria-label="Language"
       class="border-border bg-muted/40 inline-flex gap-0.5 rounded-md border p-0.5"
     >
-      {languages.map(({ code, label, flag }) => (
+      {languages.map(({ code, label }) => (
         <button
           type="button"
           role="tab"
@@ -30,7 +33,49 @@ const toggle =
           tabindex={code === 'en' ? 0 : -1}
           class={toggle}
         >
-          <span aria-hidden="true">{flag}</span>
+          {code === 'en' ? (
+            <svg viewBox="0 0 60 40" class={flagClass} aria-hidden="true">
+              <rect width="60" height="40" fill="#012169" />
+              <path
+                d="M0 0 L60 40 M60 0 L0 40"
+                stroke="#fff"
+                stroke-width="8"
+              />
+              <path
+                d="M0 0 L60 40 M60 0 L0 40"
+                stroke="#C8102E"
+                stroke-width="4"
+              />
+              <path d="M30 0 V40 M0 20 H60" stroke="#fff" stroke-width="12" />
+              <path
+                d="M30 0 V40 M0 20 H60"
+                stroke="#C8102E"
+                stroke-width="7.5"
+              />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 60 40" class={flagClass} aria-hidden="true">
+              <rect width="60" height="40" fill="#AA151B" />
+              <rect y="10" width="60" height="20" fill="#F1BF00" />
+              <rect x="12" y="16" width="1.8" height="9" fill="#B5B5B5" />
+              <rect x="22.2" y="16" width="1.8" height="9" fill="#B5B5B5" />
+              <rect x="11.7" y="15" width="2.4" height="1.3" fill="#C89B1E" />
+              <rect x="21.9" y="15" width="2.4" height="1.3" fill="#C89B1E" />
+              <path
+                d="M14.5 16.5 h7 v5.5 a3.5 3.5 0 0 1 -7 0 z"
+                fill="#AA151B"
+                stroke="#C89B1E"
+                stroke-width="0.9"
+              />
+              <rect x="18" y="16.5" width="3.5" height="3.5" fill="#F1BF00" />
+              <rect x="14.5" y="20" width="3.5" height="3.5" fill="#F1BF00" />
+              <circle cx="18" cy="20" r="1.2" fill="#0039A6" />
+              <path
+                d="M15 15.6 l1.2 -2.2 l1.8 1.2 l1.8 -1.2 l1.2 2.2 z"
+                fill="#C89B1E"
+              />
+            </svg>
+          )}
           <span>{label}</span>
         </button>
       ))}

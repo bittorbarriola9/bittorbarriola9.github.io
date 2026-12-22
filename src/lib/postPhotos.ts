@@ -9,6 +9,7 @@
 import { readdirSync } from 'node:fs'
 import { basename, extname, join } from 'node:path'
 import type { CollectionEntry } from 'astro:content'
+import sharp from 'sharp'
 import { toBlogPostSummary, type BlogPostSummary } from '@terrazzo/blog'
 
 type BlogEntry = CollectionEntry<'blog'>
@@ -70,5 +71,36 @@ export function summarizePost(entry: BlogEntry): BlogPostSummary {
   return {
     ...summary,
     heroImage: summary.heroImage ?? getPostPhotos(entry).hero,
+  }
+}
+
+const dimensionCache = new Map<
+  string,
+  { width: number; height: number } | undefined
+>()
+
+/** Read image pixel dimensions at build time, accounting for EXIF orientation. */
+export async function getPhotoDimensions(
+  src: string,
+): Promise<{ width: number; height: number } | undefined> {
+  if (dimensionCache.has(src)) return dimensionCache.get(src)
+  if (!src.startsWith('/')) return undefined
+
+  const filePath = join(process.cwd(), 'public', src.replace(/^\/+/, ''))
+  try {
+    const meta = await sharp(filePath).metadata()
+    if (!meta.width || !meta.height) {
+      dimensionCache.set(src, undefined)
+      return undefined
+    }
+    const swapped = (meta.orientation ?? 1) >= 5
+    const dims = swapped
+      ? { width: meta.height, height: meta.width }
+      : { width: meta.width, height: meta.height }
+    dimensionCache.set(src, dims)
+    return dims
+  } catch {
+    dimensionCache.set(src, undefined)
+    return undefined
   }
 }

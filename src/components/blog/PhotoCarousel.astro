@@ -1,42 +1,74 @@
 ---
 import { withBase } from '@terrazzo/ui'
+import { getPhotoDimensions } from '../../lib/postPhotos.ts'
 
-/** Swipeable photo carousel for the end of a post. Renders nothing when empty. */
+/** Swipeable photo carousel for posts (gallery or inline row). Renders nothing when empty. */
 interface Props {
   photos: { src: string; alt?: string; caption?: string }[]
   title?: string
+  inline?: boolean
 }
 
-const { photos, title = '📸 Gallery' } = Astro.props
+const { photos, title = '📸 Gallery', inline = false } = Astro.props
+const items = await Promise.all(
+  photos.map(async (photo) => {
+    const dims = await getPhotoDimensions(photo.src)
+    return { ...photo, width: dims?.width, height: dims?.height }
+  }),
+)
 const arrow =
-  'border-border bg-background/80 hover:bg-accent absolute top-1/2 z-10 hidden size-9 -translate-y-1/2 items-center justify-center rounded-full border shadow-sm backdrop-blur transition-colors disabled:pointer-events-none disabled:opacity-0 sm:flex'
+  'border-border bg-background/80 hover:bg-accent absolute top-1/2 z-10 flex size-8 sm:size-9 -translate-y-1/2 items-center justify-center rounded-full border shadow-sm backdrop-blur transition-colors disabled:pointer-events-none disabled:opacity-0'
 ---
 
 {photos.length > 0 && (
-  <photo-carousel class="not-prose mt-14 block">
-    <h2 class="mb-4 text-2xl font-semibold tracking-tight">{title}</h2>
+  <photo-carousel class={inline ? 'block' : 'not-prose mt-14 block'}>
+    {!inline && (
+      <h2 class="mb-4 text-2xl font-semibold tracking-tight">{title}</h2>
+    )}
     <div class="relative">
       <ul
         data-track
-        class="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none]"
+        class:list={[
+          'flex snap-x snap-mandatory items-start overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+          inline ? 'gap-2 pb-0 sm:gap-3' : 'gap-3 pb-2',
+        ]}
       >
-        {photos.map(({ src, alt = '', caption }) => (
-          <li class="w-[85%] shrink-0 snap-center sm:w-[70%]">
-            <figure>
+        {items.map(({ src, alt = '', caption, width, height }) => {
+          const button = (
+            <button
+              type="button"
+              data-lightbox-trigger
+              aria-label={alt ? `View photo: ${alt}` : 'View photo larger'}
+              class="group focus-visible:ring-ring block cursor-zoom-in overflow-hidden rounded-lg shadow-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+            >
               <img
                 src={withBase(src)}
                 alt={alt}
+                width={width}
+                height={height}
                 loading="lazy"
-                class="aspect-[4/3] w-full rounded-lg object-cover"
+                class:list={[
+                  'block w-auto max-w-none transition-transform duration-300 group-hover:scale-[1.02]',
+                  inline ? 'h-44 sm:h-64 md:h-72' : 'h-48 sm:h-72 md:h-[26rem]',
+                ]}
               />
-              {caption && (
-                <figcaption class="text-muted-foreground mt-2 text-sm">
-                  {caption}
-                </figcaption>
+            </button>
+          )
+          return (
+            <li class="shrink-0 snap-center">
+              {caption ? (
+                <figure>
+                  {button}
+                  <figcaption class="text-muted-foreground mt-2 w-0 min-w-full text-sm">
+                    {caption}
+                  </figcaption>
+                </figure>
+              ) : (
+                button
               )}
-            </figure>
-          </li>
-        ))}
+            </li>
+          )
+        })}
       </ul>
       <button
         type="button"
@@ -77,27 +109,39 @@ const arrow =
         </svg>
       </button>
     </div>
-    <p
-      data-counter
-      class="text-muted-foreground mt-2 text-center font-mono text-xs tabular-nums"
-    >
-      1 / {photos.length}
-    </p>
+    {!inline && (
+      <p
+        data-counter
+        class="text-muted-foreground mt-2 text-center font-mono text-xs tabular-nums"
+      >
+        1 / {photos.length}
+      </p>
+    )}
   </photo-carousel>
 )}
 
 <script>
   class PhotoCarousel extends HTMLElement {
+    #observer?: ResizeObserver
+
     connectedCallback() {
+      if (this.dataset.ready) return
+      this.dataset.ready = '1'
+
       const track = this.querySelector<HTMLElement>('[data-track]')!
       const prev = this.querySelector<HTMLButtonElement>('[data-prev]')!
       const next = this.querySelector<HTMLButtonElement>('[data-next]')!
-      const counter = this.querySelector<HTMLElement>('[data-counter]')!
+      const counter = this.querySelector<HTMLElement>('[data-counter]')
       const slides = [...track.children] as HTMLElement[]
       const mid = (slide: HTMLElement) =>
         slide.offsetLeft + slide.offsetWidth / 2
 
+      const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth)
+
       const current = () => {
+        if (track.scrollLeft <= 2) return 0
+        const max = maxScroll()
+        if (max > 0 && track.scrollLeft >= max - 2) return slides.length - 1
         const center = track.scrollLeft + track.clientWidth / 2
         let best = 0
         slides.forEach((slide, i) => {
@@ -110,20 +154,36 @@ const arrow =
       }
       const update = () => {
         const i = current()
-        counter.textContent = `${i + 1} / ${slides.length}`
-        prev.disabled = i === 0
-        next.disabled = i === slides.length - 1
+        const max = maxScroll()
+        if (counter) counter.textContent = `${i + 1} / ${slides.length}`
+        prev.disabled = track.scrollLeft <= 2
+        next.disabled = max <= 2 || track.scrollLeft >= max - 2
       }
       const go = (step: number) => {
-        const target = slides[current() + step]
-        if (target)
-          track.scrollTo({ left: mid(target) - track.clientWidth / 2 })
+        const max = maxScroll()
+        for (let i = current() + step; i >= 0 && i < slides.length; i += step) {
+          const left = Math.max(
+            0,
+            Math.min(max, mid(slides[i]) - track.clientWidth / 2),
+          )
+          if (Math.abs(left - track.scrollLeft) >= 8) {
+            track.scrollTo({ left })
+            return
+          }
+        }
       }
 
       prev.addEventListener('click', () => go(-1))
       next.addEventListener('click', () => go(1))
       track.addEventListener('scroll', update, { passive: true })
+      this.#observer = new ResizeObserver(update)
+      this.#observer.observe(track)
       update()
+    }
+
+    disconnectedCallback() {
+      this.#observer?.disconnect()
+      this.#observer = undefined
     }
   }
 
