@@ -1,0 +1,42 @@
+---
+import { withBase } from '@terrazzo/ui'
+
+/**
+ * Inline photo in a post. Without `src` it is a placeholder that only shows
+ * in the dev server (with `note` describing the photo to pick), so pending
+ * slots never reach the live site.
+ */
+interface Props {
+  src?: string
+  alt?: string
+  caption?: string
+  note?: string
+}
+
+const { src, alt = '', caption, note } = Astro.props
+---
+
+{src ? (
+  <figure class="not-prose my-8">
+    <img
+      src={withBase(src)}
+      alt={alt}
+      loading="lazy"
+      class="w-full rounded-lg object-cover shadow-sm"
+    />
+    {caption && (
+      <figcaption class="text-muted-foreground mt-2 text-center text-sm">
+        {caption}
+      </figcaption>
+    )}
+  </figure>
+) : (
+  import.meta.env.DEV && (
+    <div class="not-prose border-primary/40 bg-primary/5 text-muted-foreground my-8 rounded-lg border border-dashed p-4 text-sm">
+      <span class="text-primary font-mono text-xs tracking-wider uppercase">
+        Photo pending
+      </span>
+      {note && <p class="mt-1">{note}</p>}
+    </div>
+  )
+)}

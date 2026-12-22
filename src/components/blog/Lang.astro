@@ -1,0 +1,12 @@
+---
+/** One language version of a post body; use inside <LangSwitch>. */
+interface Props {
+  code: 'en' | 'es'
+}
+
+const { code } = Astro.props
+---
+
+<div lang={code} data-lang-block={code} hidden={code !== 'en'}>
+  <slot />
+</div>

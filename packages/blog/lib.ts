@@ -90,7 +90,9 @@ export function slugifyTag(tag: string): string {
 
 export function getReadingTime(body: string | undefined): number {
   if (!body) return 1
-  const text = body
+  // Bilingual posts: count a single language, not both.
+  const english = body.match(/<Lang code="en">([\s\S]*?)<\/Lang>/)?.[1]
+  const text = (english ?? body)
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/`[^`]*`/g, ' ')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
