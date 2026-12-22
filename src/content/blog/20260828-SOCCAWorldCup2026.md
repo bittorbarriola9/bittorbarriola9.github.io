@@ -1,4 +1,5 @@
 ---
+slug: 'socca-world-cup-2026-essen'
 title: '🌍 World Cup 2026 - Essen'
 description: 'SOCCA World Cup 2026, Essen, 28 August - 6 September.'
 pubDate: 2026-08-28
