@@ -8,6 +8,6 @@ interface ImportMetaEnv {
 declare namespace App {
   interface Locals {
     /** Current blog post photos by number, set by BlogPostLayout. */
-    postPhotos?: Record<number, string>
+    postPhotos?: Record<number, string[]>
   }
 }

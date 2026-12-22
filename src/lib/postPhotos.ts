@@ -3,6 +3,7 @@
  *
  *   public/images/blogs/<post-file>/<post-file>-000.jpg  → cover (heroImage)
  *   …-001, -002, …  → inline, one per <PhotoSlot n={…} /> in the post
+ *   …-001-1, -001-2 → several photos shown together in the same slot
  *   any other number → end-of-post carousel, in order
  */
 import { readdirSync } from 'node:fs'
@@ -14,8 +15,8 @@ type BlogEntry = CollectionEntry<'blog'>
 
 export interface PostPhotos {
   hero?: string
-  /** Every numbered photo, keyed by its number. */
-  byNumber: Record<number, string>
+  /** Numbered photos (with their -1, -2… variants, in order) by number. */
+  byNumber: Record<number, string[]>
   /** Numbers not used by any <PhotoSlot>, excluding the cover. */
   carousel: string[]
 }
@@ -26,7 +27,7 @@ export function getPostPhotos(entry: BlogEntry): PostPhotos {
   const folder = entry.filePath
     ? basename(entry.filePath, extname(entry.filePath))
     : entry.id
-  const pattern = new RegExp(`^${folder}-(\\d{3})\\.`, 'i')
+  const pattern = new RegExp(`^${folder}-(\\d{3})(?:-(\\d+))?\\.`, 'i')
 
   let files: string[] = []
   try {
@@ -35,12 +36,19 @@ export function getPostPhotos(entry: BlogEntry): PostPhotos {
     // No folder yet: the post simply has no photos.
   }
 
-  const byNumber: Record<number, string> = {}
+  const found: { n: number; part: number; src: string }[] = []
   for (const file of files) {
     const match = file.match(pattern)
     if (match && IMAGE.test(file))
-      byNumber[Number(match[1])] = `/images/blogs/${folder}/${file}`
+      found.push({
+        n: Number(match[1]),
+        part: Number(match[2] ?? 0),
+        src: `/images/blogs/${folder}/${file}`,
+      })
   }
+  const byNumber: Record<number, string[]> = {}
+  for (const { n, src } of found.sort((a, b) => a.n - b.n || a.part - b.part))
+    (byNumber[n] ??= []).push(src)
 
   const inline = new Set(
     [...(entry.body ?? '').matchAll(/<PhotoSlot[^>]*\bn=\{(\d+)\}/g)].map(
@@ -51,9 +59,9 @@ export function getPostPhotos(entry: BlogEntry): PostPhotos {
     .map(Number)
     .filter((n) => n !== 0 && !inline.has(n))
     .sort((a, b) => a - b)
-    .map((n) => byNumber[n])
+    .flatMap((n) => byNumber[n])
 
-  return { hero: byNumber[0], byNumber, carousel }
+  return { hero: byNumber[0]?.[0], byNumber, carousel }
 }
 
 /** `toBlogPostSummary` with the cover photo filled in from the post folder. */
