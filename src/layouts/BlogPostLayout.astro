@@ -17,6 +17,8 @@ import {
 } from '@terrazzo/blog'
 import { blogPostingJsonLd, ogImageUrl } from '@terrazzo/seo'
 import PageLayout from './PageLayout.astro'
+import PhotoCarousel from '../components/blog/PhotoCarousel.astro'
+import { getPostPhotos } from '../lib/postPhotos.ts'
 import { PAGES, SITE } from '../config.ts'
 
 interface Props {
@@ -25,12 +27,16 @@ interface Props {
 
 const { post } = Astro.props
 const { Content, headings } = await render(post)
+const photos = getPostPhotos(post)
+const heroImage = post.data.heroImage ?? photos.hero
+// Read by <PhotoSlot n={…} /> while the post body renders.
+Astro.locals.postPhotos = photos.byNumber
 const site = Astro.site!
 const author = post.data.author ?? SITE.author
 const modified = post.data.updatedDate ?? post.data.pubDate
 const url = new URL(withBase(`/blog/${post.id}/`), site).href
-const image = post.data.heroImage
-  ? new URL(withBase(post.data.heroImage), site).href
+const image = heroImage
+  ? new URL(withBase(heroImage), site).href
   : ogImageUrl(site, `blog/${post.id}`)
 const series = post.data.series
   ? getSeriesForPost(
@@ -146,6 +152,7 @@ const longDate = (date: Date) =>
   <article class="prose max-w-none">
     <Content />
   </article>
+  <PhotoCarousel photos={photos.carousel.map((src) => ({ src }))} />
   <Mermaid />
   {series && (
     <SeriesNav series={series} currentId={post.id} placement="footer" />

@@ -6,14 +6,14 @@ import {
   getAllTags,
   isListedPost,
   slugifyTag,
-  toBlogPostSummary,
 } from '@terrazzo/blog'
 import PageLayout from '../../../layouts/PageLayout.astro'
+import { summarizePost } from '../../../lib/postPhotos.ts'
 import { PAGES } from '../../../config.ts'
 
 export async function getStaticPaths() {
   const posts = (await getCollection('blog', isListedPost))
-    .map(toBlogPostSummary)
+    .map(summarizePost)
     .sort((a, b) => b.pubDate.localeCompare(a.pubDate))
 
   return getAllTags(posts).map(({ tag, slug }) => ({

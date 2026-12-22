@@ -2,18 +2,21 @@
 import { withBase } from '@terrazzo/ui'
 
 /**
- * Inline photo in a post. Without `src` it is a placeholder that only shows
- * in the dev server (with `note` describing the photo to pick), so pending
- * slots never reach the live site.
+ * Inline photo number `n` of the current post: …-001, -002, … inside
+ * public/images/blogs/<post-file>/ (see src/lib/postPhotos.ts). Until that
+ * file exists it is a placeholder that only shows in the dev server, with
+ * `note` describing the photo to pick, so pending slots never go live.
  */
 interface Props {
-  src?: string
+  n: number
   alt?: string
   caption?: string
   note?: string
 }
 
-const { src, alt = '', caption, note } = Astro.props
+const { n, alt = '', caption, note } = Astro.props
+const src = Astro.locals.postPhotos?.[n]
+const label = `Photo ${String(n).padStart(3, '0')} pending`
 ---
 
 {src ? (
@@ -34,7 +37,7 @@ const { src, alt = '', caption, note } = Astro.props
   import.meta.env.DEV && (
     <div class="not-prose border-primary/40 bg-primary/5 text-muted-foreground my-8 rounded-lg border border-dashed p-4 text-sm">
       <span class="text-primary font-mono text-xs tracking-wider uppercase">
-        Photo pending
+        {label}
       </span>
       {note && <p class="mt-1">{note}</p>}
     </div>

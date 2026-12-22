@@ -1,7 +1,7 @@
 ---
 import { withBase } from '@terrazzo/ui'
 import { getCollection } from 'astro:content'
-import { isListedPost, toBlogPostSummary } from '@terrazzo/blog'
+import { isListedPost } from '@terrazzo/blog'
 import {
   ContactTile,
   IdentityTile,
@@ -10,6 +10,7 @@ import {
 } from '@terrazzo/portfolio'
 import JournalTile from '../components/JournalTile.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
+import { summarizePost } from '../lib/postPhotos.ts'
 import { PAGES, SITE } from '../config.ts'
 import {
   CONTACT,
@@ -21,7 +22,7 @@ import {
 } from '../data/home.ts'
 
 const posts = (await getCollection('blog', isListedPost))
-  .map(toBlogPostSummary)
+  .map(summarizePost)
   .sort((a, b) => b.pubDate.localeCompare(a.pubDate))
 ---
 

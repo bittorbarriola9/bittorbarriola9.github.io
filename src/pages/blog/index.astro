@@ -1,11 +1,12 @@
 ---
 import { getCollection } from 'astro:content'
-import { BlogExplorer, isListedPost, toBlogPostSummary } from '@terrazzo/blog'
+import { BlogExplorer, isListedPost } from '@terrazzo/blog'
 import PageLayout from '../../layouts/PageLayout.astro'
+import { summarizePost } from '../../lib/postPhotos.ts'
 import { PAGES } from '../../config.ts'
 
 const posts = (await getCollection('blog', isListedPost))
-  .map(toBlogPostSummary)
+  .map(summarizePost)
   .sort((a, b) => b.pubDate.localeCompare(a.pubDate))
 ---
 
