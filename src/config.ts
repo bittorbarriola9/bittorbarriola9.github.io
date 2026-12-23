@@ -23,6 +23,7 @@ export const SITE = {
 
 export const LINKS = {
   email: 'mailto:bittorbarriola9@gmail.com',
+  whatsapp: 'https://wa.me/bittorbarriola9',
   github: 'https://github.com/bittorbarriola9',
   linkedin: 'https://www.linkedin.com/in/bittorbarriolaartieda',
   instagram: 'https://instagram.com/bittorbarriola9',
