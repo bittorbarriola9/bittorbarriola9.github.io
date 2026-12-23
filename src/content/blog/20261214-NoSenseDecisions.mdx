@@ -1,0 +1,159 @@
+---
+slug: 'fired-before-christmas'
+title: '🌊 They Want Us to Ride the AI Wave, While Taking Away Our Board'
+description: 'A reflection born of disappointment on how poorly things are handled.'
+pubDate: 2026-12-14
+tags: [AI, security, management, decisions, work, business]
+heroAlt: 'Fired Before Christmas'
+---
+import LangSwitch from '../../components/blog/LangSwitch.astro'
+import Lang from '../../components/blog/Lang.astro'
+import PhotoSlot from '../../components/blog/PhotoSlot.astro'
+
+<LangSwitch>
+
+<Lang code="en">
+
+# 🫠 Spreadsheet Over People (and Architecture)
+
+In the corporate world, we love throwing around big buzzwords: *People First*, family culture, talent development, agile methodologies, empowered teams. There are gorgeous slide decks, internal events full of smiling photos, and company-wide announcements declaring that a company's true value lies in its people. 💄
+
+Until it's time to balance a spreadsheet at the end of the year. 📉
+
+A few days ago, my team went through one of those decisions that breaks something inside you and makes you question way too many things all at once. 🤔
+
+> **ℹ️ Transparency note:** One of the two developers on my team is my partner. It's public, everyone knows, and we have always handled it with absolute professionalism from day one. But I want to make one thing crystal clear from the very first line: this post does not come from a personal outburst or victimhood. If this had happened to the other person on the team, I would be just as outraged, frustrated, and disappointed. Because the problem isn't *who*; the problem is **what happened, how it happened, and what it reveals about how decisions are being made**.
+
+---
+
+## 🥶 The Cold Cut: Two Days Before Christmas
+
+The context was simple and promising. After 11 months as an internal employee—on top of nearly two more years doing the exact same job for us as an external contractor—this developer had been promised a permanent contract. Everything pointed to continuity, or so we thought. 🤝🏽
+
+For opaque reasons that nobody quite clarifies, the process never closed, and three days before her temporary contract expired—just days before Christmas—the decision was made not to renew her. Two days before the deadline, she was called into a meeting and, with my manager sitting there in silence and with no room to maneuver, she was told she wouldn't be continuing. It would be handled as an unfair dismissal, with a minimal severance package, and that was that.
+
+The excuse: costs, the economic situation, the need to cut somewhere. The reality: **a cold, opaque, and deeply inhumane execution**. 💔
+
+And this is where it hurts twice as much. On one hand, there's the personal blow to someone who gave everything for years with a promise on the table. On the other, the blow to my own commitment. I've spent seven years at what is my first and only company; I've grown here both professionally and personally. I'm currently part of a talent development program because they supposedly value my potential and my future commitment. Seeing that very same company preach values while treating people like disposable line items in a budget leaves you with a sense of betrayal that is hard to swallow. 😔
+
+---
+
+## 🧩 The Lie of Agile Planning
+
+If we step out of the emotional side and into the purely operational one—my day-to-day as a Product Owner—the damage is simply absurd.
+
+In a multinational, *business plans* are prepared months in advance. We work in iterations, we plan *Program Increments* (PIs) three months out based on our actual capacity, and we manage business commitments *sprint* by *sprint* under agile methodologies.
+
+Suddenly, a stroke of a pen from upstairs wipes out half of your development capacity overnight. Taking two developers off a team of ten is not the same as taking **one off a team of two**. When you have a small team sustaining a complex microservices platform, losing 50% of your technical capacity isn't an "adjustment": it's wrecking the team, throwing your planning in the trash, and taking on operational debt that nobody on the top floor has evaluated. 💥
+
+Nobody asked. Nobody requested an impact analysis. Nobody gave us a chance to defend the case. They simply found a contract about to expire with a cheap severance and pressed the button.
+
+---
+
+## 🤖 The Mirage of Offshoring and Artificial Intelligence
+
+And this ties directly into two mantras repeated endlessly in executive hallways—and which, in fact, were part of the speech used to justify the decision about our teammate, confirming a direction we could already sense from above: **the transition to India** and **blind faith in Artificial Intelligence**.
+
+A dangerous fantasy has taken hold that software is an interchangeable *commodity*: you cut someone here, move the workload to a cheaper hub in another country, and let AI handle the rest.
+
+🏄‍♂️ Today, everyone wants to jump on the agentic AI bandwagon. Executive speeches are suddenly stuffed with *skills*, agents, orchestration, and total automation, yet it's hard not to wonder if they actually know what any of that means. It gets tiring hearing that recycled buzzword vocabulary, especially when you've been the biggest nerd riding the wave since ChatGPT first came out: defending it from day one, taking a stand, even debating it at home. AI is insane—in a good way, and it can *almost* do everything—but let's neither be delusional enough to think it magically solves everything, nor fall into the doomerism of those announcing the end of IT and all jobs.
+
+However, you only have to look at current tech news to see how quickly that narrative falls apart. Over the past few weeks, we've seen a brutal wave of cyberattacks and data breaches hitting banks, payment gateways, government agencies, airports, hospitals, and major tech companies. And almost everyone is pointing at artificial intelligence as the great culprit. I recently heard a take from [MoureDev](http://www.youtube.com/watch?v=03DsuW_Ucek) on this that hits the nail on the head:
+
+> **AI isn't inventing new vulnerabilities; it's simply making it cheaper, automated, and faster to discover the doors that humans have been leaving open for years.** 🔓
+
+For a long time, many systems didn't go down because they were well protected, but because it wasn't worth the attacker's time or money to try every lock. Today, agentic tools make it possible to scan and attack at an unthinkable scale for just a few hundred dollars. The techniques are still the same old classics—weak credentials, forgotten test accounts, outdated dependencies, lack of rate limits, secrets exposed in repositories: **human errors, years of accumulated security debt all coming due at once**.
+
+⚠️ And looking ahead, the danger multiplies if we fall into the trap of corporate *vibe coding*: shipping code at full speed with AI without stopping to understand or review it, simply because *"it works."* Writing code was never the hard part; the hard part is making sure that code is secure, maintainable, and doesn't open breaches that compromise data and the business. If on top of that we generate vulnerable code faster than ever while cutting the people who should be reviewing and governing it, we are buying every single ticket to disaster. ⚠️
+
+This is where AI and people have to work together. Our role as software professionals is evolving. Yes, repetitive work and heavy lifting can increasingly be delegated to AI agents—and we should also use them in our favor to audit, hunt for flaws, and defend ourselves. But **we are no longer mere code monkeys: we are software architects**. We are the ones who understand the business, design the integrations, orchestrate those agents, set the security boundaries, critically review what goes into production, and answer for it when something breaks. 🧠
+
+AI has made attacking and churning out code cheaper, but **it hasn't made doing things right any cheaper**. That still costs the exact same thing it always has: attention, judgment, context, and time. And no matter how nicely they package it in an executive slide deck, only a human brings that. Thinking you can **lay off talent, experience, and capacity** because *"AI and offshoring will cover it"* isn't efficiency: it's severe short-sightedness that ends up costing a fortune.
+
+> You can't ask us to ride the wave of AI and everything coming next while stripping away the capacity and resources to do it: **if you take away my board, I stop being a surfer, and the wave turns into a tsunami that sweeps us all away.** 🌊
+
+---
+
+## 🚀 Keep Evolving, Just Cut the Smoke
+
+Humans have always had to adapt to emerging technologies, and tech is no exception. Anyone who doesn't evolve into that role of architect, orchestrator, and guardian of quality will be left behind. On that, I completely agree.
+
+But companies need to grow up, too. You can't plaster *People First* across the walls, demand extreme commitment in talent programs, and expect technical excellence while treating people like disposable variables to dress up a quarterly report.
+
+Because in the end, a machine can spit out code faster than ever. But **building a platform, keeping it alive in production, understanding the business, and stopping the whole thing from collapsing** still depends on something that doesn't fit into a spreadsheet cell: **committed people with judgment**. 💪
+
+</Lang>
+
+<Lang code="es">
+
+# 🫠 El Excel por encima de las personas (y de la arquitectura)
+
+En el mundo corporativo se nos llena la boca con palabras grandes: *People First*, cultura de familia, desarrollo del talento, metodologías ágiles, empoderamiento de los equipos. Hay presentaciones preciosas, eventos internos con fotos sonrientes y comunicados que hablan de cómo el verdadero valor de una compañía son sus personas.💄
+
+Hasta que hay que cuadrar un Excel a final de año. 📉
+
+Hace unos días vivimos en mi equipo una de esas decisiones que te rompen por dentro y te hacen cuestionarte demasiadas cosas de golpe. 🤔
+
+> **ℹ️ Nota de transparencia:** Una de las dos desarrolladoras de mi equipo es mi pareja. Es algo público, conocido por todos y gestionado siempre con una profesionalidad absoluta desde el primer día. Pero quiero dejar claro desde la primera línea que este texto no nace de un arrebato personal ni del victimismo. Si esto hubiera ocurrido con la otra persona del equipo, estaría exactamente igual de indignado, frustrado y decepcionado. Porque el problema no es *quién*; el problema es **el qué, el cómo y lo que revela sobre cómo se están tomando las decisiones**.
+
+---
+
+## 🥶 El golpe en frío: dos días antes de Navidad
+
+El contexto era sencillo y prometedor. Después de 11 meses como empleada interna —tras casi dos años más haciendo exactamente lo mismo como externa para nosotros—, a esta desarrolladora se le había prometido un contrato indefinido. Todo apuntaba a continuidad, o eso creíamos. 🤝🏽
+
+Por motivos opacos que nadie termina de aclarar, el circuito no llegó a cerrarse y tres días antes de que terminara su contrato temporal —a escasas fechas de las Navidades—, se decidió que no se renovaba. A dos días de la fecha límite, la citaron y, con mi jefe delante en silencio y sin margen de maniobra, se le comunicó que no continuaba. Que se trataría como un despido improcedente, con una indemnización mínima, y punto.
+
+La excusa: costes, situación económica, la necesidad de recortar de algún sitio. La realidad: **una ejecución fría, opaca y profundamente inhumana**. 💔
+
+Y aquí es donde duele por partida doble. Por un lado, está el golpe personal hacia una persona que ha dado todo durante años con una promesa sobre la mesa. Por otro, el golpe a mi implicación. Llevo siete años en la que es mi primera y única empresa; he crecido aquí profesional y humanamente. Actualmente estoy metido en un programa de desarrollo de talento porque se supone que valoran mi potencial y mi compromiso de futuro. Ver cómo esa misma empresa predica valores mientras trata a las personas como líneas desechables en un presupuesto te deja con una sensación de traición difícil de digerir. 😔
+
+---
+
+## 🧩 La mentira de la planificación ágil
+
+Si salimos del plano anímico y nos vamos al puramente operativo —mi día a día como Product Owner—, el daño es sencillamente absurdo.
+
+En una multinacional se preparan *business plans* con meses de antelación. Trabajamos en iteraciones, planificamos *Program Increments* (PI) a tres meses vista en función de nuestra capacidad real y gestionamos los compromisos con el negocio *sprint* a *sprint* bajo metodologías ágiles.
+
+De repente, un plumazo desde arriba borra la mitad de tu capacidad de desarrollo de la noche a la mañana. No es lo mismo quitar dos desarrolladores en un equipo de diez que quitar **uno en un equipo de dos**. Cuando tienes un equipo pequeño que sostiene una plataforma compleja de microservicios, perder el 50% de tu capacidad técnica no es un "ajuste": es reventar el equipo, tirar a la basura la planificación y asumir una deuda operativa que nadie en la planta de arriba ha evaluado. 💥
+
+Nadie preguntó. Nadie pidió un análisis de impacto. Nadie dio opción a defender el caso. Simplemente encontraron un contrato a punto de vencer con una indemnización barata y apretaron el botón.
+
+---
+
+## 🤖 El espejismo de la deslocalización y la Inteligencia Artificial
+
+Y esto conecta directamente con dos mantras que se repiten sin descanso en los pasillos de dirección —y que, de hecho, formaron parte del discurso con el que se nos explicó la decisión sobre nuestra compañera, confirmando un rumbo que ya se intuía desde arriba—: **la transición hacia la India** y **la fe ciega en la Inteligencia Artificial**.
+
+Se ha instalado la peligrosa fantasía de que el software es una *commodity* intercambiable: quitas a alguien aquí, mueves la carga a un centro más barato en otro país y, lo que falte, que lo haga la IA.
+
+🏄‍♂️ Hoy todo el mundo quiere subirse a la ola de la IA agéntica. En los discursos de arriba aparecen de golpe *skills*, agentes, orquestación y automatización total, pero cuesta no preguntarse si realmente saben de qué va todo esto. A veces cansa escuchar ese vocabulario reciclado, sobre todo cuando llevas siendo el primer friki surfeando la ola desde que ChatGPT salió a la luz: defendiéndola desde el minuto uno, postulándome, incluso debatiendo en casa. La IA es una locura —en el buen sentido, y *casi* puede hacerlo todo—, pero ni seamos unos flipados creyendo que resuelve cualquier cosa por arte de magia ni caigamos en el catastrofismo de quienes anuncian el fin del IT y de los empleos.
+
+Sin embargo, basta mirar la actualidad tecnológica para ver cómo se desmonta ese discurso. En las últimas semanas hemos visto una oleada brutal de ciberataques y brechas de seguridad que ha salpicado a bancos, pasarelas de pago, administraciones públicas, aeropuertos, hospitales y grandes tecnológicas. Y casi todo el mundo señala a la inteligencia artificial como la gran culpable. Hace poco escuchaba una reflexión de [MoureDev](http://www.youtube.com/watch?v=03DsuW_Ucek) al respecto que da en el clavo:
+
+> **La IA no está inventando vulnerabilidades nuevas; simplemente está abaratando, automatizando y acelerando el descubrimiento de las puertas que las personas llevamos años dejando abiertas.** 🔓
+
+Durante mucho tiempo, muchos sistemas no se cayeron por estar bien protegidos, sino porque al atacante no le compensaba el tiempo ni el dinero de probar todas las cerraduras. Hoy, herramientas agénticas permiten escanear y atacar a una escala impensable por unos pocos cientos de dólares. Las técnicas siguen siendo las de toda la vida —credenciales débiles, cuentas de prueba olvidadas, dependencias sin actualizar, falta de límites de uso, secretos expuestos en repositorios—: **fallos humanos, deuda de seguridad acumulada durante años que ahora empieza a vencer toda a la vez**.
+
+⚠️ Y si miramos hacia adelante, el peligro se multiplica si caemos en la trampa del *vibe coding* corporativo: producir código a toda velocidad con IA, sin detenerse a entenderlo ni revisarlo, porque *"funciona"*. Escribir código nunca fue lo difícil; lo difícil es que ese código sea seguro, mantenible y no abra brechas que comprometan datos y negocio. Si encima generamos código vulnerable más rápido que nunca y recortamos al personal que debería revisarlo y gobernarlo, estamos comprando todas las papeletas para el desastre. ⚠️
+
+Aquí es donde la IA y las personas tienen que entenderse. Nuestro rol como profesionales del software está evolucionando. Sí, el trabajo repetitivo y la escritura pesada pueden delegarse cada vez más en agentes de IA —y debemos usarlos también a nuestro favor para auditar, buscar fallos y defendernos—. Pero **nosotros ya no somos simples picadores de código: somos arquitectos de software**. Somos quienes entendemos el negocio, diseñamos las integraciones, orquestamos a esos agentes, definimos los límites de seguridad, revisamos con criterio lo que entra en producción y respondemos cuando algo falla. 🧠
+
+La IA ha abaratado el hecho de atacar y de picar código, pero **no ha abaratado hacer las cosas bien**. Eso sigue costando lo mismo de siempre: atención, criterio, contexto y tiempo. Y eso, por mucho que quieran venderlo en una presentación de dirección, solo lo pone una persona. Pensar que puedes **despedir talento, experiencia y capacidad** porque *"la IA y el offshoring lo cubrirán"* no es eficiencia: es una miopía tremenda que acaba saliendo carísima.
+
+> No puedes pedir que nos subamos a la ola de la IA y todo lo que viene mientras nos quitas capacidad y recursos para hacerlo: **si me quitas la tabla, dejo de ser surfero y la ola se convierte en un tsunami que nos lleva por delante.** 🌊
+
+---
+
+## 🚀 A seguir evolucionando, pero sin vender humo
+
+El ser humano siempre ha tenido que adaptarse a las tecnologías emergentes, y en tecnología no va a ser distinto. Quien no evolucione hacia ese papel de arquitecto, orquestador y guardián de la calidad, se quedará atrás. En eso estoy completamente de acuerdo.
+
+Pero las empresas también tienen que madurar. No puedes llenar las paredes de *People First*, pedir compromiso extremo en programas de talento y exigir excelencia técnica mientras gestionas a las personas como variables prescindibles para maquillar un trimestre.
+
+Porque al final, el código lo puede escupir una máquina más rápido que nunca. Pero **levantar una plataforma, sostenerla en producción, entender el negocio y evitar que todo se venga abajo** sigue dependiendo de algo que no cabe en una celda de Excel: **personas comprometidas y con criterio**. 💪
+
+</Lang>
+
+</LangSwitch>
