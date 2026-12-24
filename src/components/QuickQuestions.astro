@@ -1,0 +1,239 @@
+---
+import { BentoTile } from '@terrazzo/portfolio'
+import { Icon } from '@terrazzo/ui'
+import { QUIZ } from '../data/about.ts'
+
+const data = {
+  rounds: QUIZ.rounds,
+  levels: QUIZ.levels,
+  questions: QUIZ.questions,
+}
+
+const primaryButton =
+  'bg-primary text-primary-foreground inline-flex h-10 items-center gap-2 rounded-md px-4 text-sm font-medium transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
+const eyebrow =
+  'text-primary font-mono text-[0.65rem] tracking-[0.14em] uppercase'
+---
+
+<BentoTile
+  tile="quiz"
+  class="flex flex-col gap-6 p-5 sm:p-6"
+  delay={220}
+  label={QUIZ.title}
+>
+  <quick-quiz class="flex flex-col gap-6" data-quiz={JSON.stringify(data)}>
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="text-xl font-semibold tracking-tight">{QUIZ.title}</h2>
+        <p class="text-muted-foreground mt-1 text-sm">{QUIZ.subtitle}</p>
+      </div>
+      <p class="font-mono text-sm" data-score hidden></p>
+    </div>
+
+    <div data-screen="start" class="flex flex-col items-center gap-4 py-6 text-center">
+      <span class="text-primary bg-primary/10 grid size-14 place-items-center rounded-full">
+        <Icon name="circle-question-mark" class="size-7" />
+      </span>
+      <p class="text-muted-foreground max-w-md text-sm">
+        Coffee, sport, food and a few confessions. Let's see how much you know.
+      </p>
+      <button type="button" class={primaryButton} data-start>
+        Start the quiz
+        <Icon name="arrow-right" class="size-4" />
+      </button>
+    </div>
+
+    <div data-screen="play" class="mx-auto flex w-full max-w-2xl flex-col gap-5" hidden>
+      <div class="flex items-center gap-3">
+        <span class={eyebrow} data-progress-label></span>
+        <div class="bg-muted h-1.5 flex-1 overflow-hidden rounded-full">
+          <div class="progress bg-primary h-full rounded-full" data-progress></div>
+        </div>
+      </div>
+      <h3 class="text-lg font-semibold" data-question aria-live="polite"></h3>
+      <div class="grid gap-2 sm:grid-cols-2" data-options></div>
+      <div class="flex min-h-10 flex-wrap items-center justify-between gap-3">
+        <p class="text-muted-foreground text-sm" data-why aria-live="polite"></p>
+        <button type="button" class={primaryButton} data-next hidden>
+          <span data-next-label>Next</span>
+          <Icon name="arrow-right" class="size-4" />
+        </button>
+      </div>
+    </div>
+
+    <div data-screen="end" class="flex flex-col items-center gap-3 py-6 text-center" hidden>
+      <p class={eyebrow}>Your score</p>
+      <p class="text-5xl font-semibold tracking-tight">
+        <span class="text-primary" data-final></span><span class="text-muted-foreground text-2xl"> / {QUIZ.rounds}</span>
+      </p>
+      <h3 class="text-lg font-semibold" data-level-title></h3>
+      <p class="text-muted-foreground max-w-md text-sm" data-level-text></p>
+      <button type="button" class={`${primaryButton} mt-2`} data-restart>
+        <Icon name="rotate-ccw" class="size-4" />
+        Play again
+      </button>
+    </div>
+  </quick-quiz>
+</BentoTile>
+
+<script>
+  type Question = { q: string; options: string[]; why: string }
+  type Level = { min: number; title: string; text: string }
+  type Data = { rounds: number; levels: Level[]; questions: Question[] }
+
+  const shuffle = <T,>(list: T[]) => {
+    const copy = [...list]
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[copy[i], copy[j]] = [copy[j], copy[i]]
+    }
+    return copy
+  }
+
+  class QuickQuiz extends HTMLElement {
+    connectedCallback() {
+      const data = JSON.parse(this.dataset.quiz ?? '{}') as Data
+      const $ = <T extends HTMLElement>(selector: string) =>
+        this.querySelector<T>(selector)!
+
+      const screens = [...this.querySelectorAll<HTMLElement>('[data-screen]')]
+      const score = $('[data-score]')
+      const progress = $('[data-progress]')
+      const progressLabel = $('[data-progress-label]')
+      const question = $('[data-question]')
+      const options = $('[data-options]')
+      const why = $('[data-why]')
+      const next = $<HTMLButtonElement>('[data-next]')
+      const nextLabel = $('[data-next-label]')
+
+      let round: Question[] = []
+      let index = 0
+      let correct = 0
+
+      const show = (name: string) => {
+        for (const screen of screens) screen.hidden = screen.dataset.screen !== name
+      }
+
+      const updateScore = () => {
+        score.hidden = false
+        score.textContent = `${correct} / ${data.rounds}`
+      }
+
+      const render = () => {
+        const item = round[index]
+        progressLabel.textContent = `${index + 1} / ${round.length}`
+        progress.style.width = `${(index / round.length) * 100}%`
+        question.textContent = item.q
+        why.textContent = ''
+        next.hidden = true
+        options.replaceChildren()
+
+        for (const option of shuffle(item.options)) {
+          const button = document.createElement('button')
+          button.type = 'button'
+          button.className = 'option'
+          button.textContent = option
+          button.addEventListener('click', () => answer(button, option))
+          options.append(button)
+        }
+        options.querySelector<HTMLButtonElement>('button')?.focus({ preventScroll: true })
+      }
+
+      const answer = (picked: HTMLButtonElement, option: string) => {
+        const item = round[index]
+        const right = item.options[0]
+        if (option === right) correct++
+        for (const button of options.querySelectorAll<HTMLButtonElement>('button')) {
+          button.disabled = true
+          if (button.textContent === right) button.dataset.state = 'right'
+          else if (button === picked) button.dataset.state = 'wrong'
+        }
+        why.textContent = `${option === right ? 'Correct!' : 'Nope.'} ${item.why}`
+        progress.style.width = `${((index + 1) / round.length) * 100}%`
+        nextLabel.textContent = index + 1 === round.length ? 'See my score' : 'Next'
+        next.hidden = false
+        next.focus({ preventScroll: true })
+        updateScore()
+      }
+
+      const finish = () => {
+        const level =
+          data.levels.find((l) => correct >= l.min) ?? data.levels.at(-1)!
+        $('[data-final]').textContent = String(correct)
+        $('[data-level-title]').textContent = level.title
+        $('[data-level-text]').textContent = level.text
+        show('end')
+      }
+
+      const start = () => {
+        round = shuffle(data.questions).slice(0, data.rounds)
+        index = 0
+        correct = 0
+        updateScore()
+        show('play')
+        render()
+      }
+
+      next.addEventListener('click', () => {
+        index++
+        if (index < round.length) render()
+        else finish()
+      })
+      $('[data-start]').addEventListener('click', start)
+      $('[data-restart]').addEventListener('click', start)
+    }
+  }
+
+  if (!customElements.get('quick-quiz')) {
+    customElements.define('quick-quiz', QuickQuiz)
+  }
+</script>
+
+<style>
+  .progress {
+    width: 0;
+    transition: width 0.3s ease;
+  }
+  :global(quick-quiz .option) {
+    min-height: 2.75rem;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.9rem;
+    text-align: left;
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.6rem;
+    background: hsl(var(--secondary) / 0.3);
+    transition:
+      border-color 0.15s,
+      background-color 0.15s,
+      transform 0.15s;
+  }
+  :global(quick-quiz .option:not(:disabled):hover) {
+    border-color: hsl(var(--primary) / 0.6);
+    background: hsl(var(--primary) / 0.1);
+    transform: translateY(-1px);
+  }
+  :global(quick-quiz .option:focus-visible) {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  :global(quick-quiz .option:disabled) {
+    cursor: default;
+    opacity: 0.55;
+  }
+  :global(quick-quiz .option[data-state='right']) {
+    opacity: 1;
+    border-color: #22c55e;
+    background: color-mix(in oklab, #22c55e 18%, transparent);
+  }
+  :global(quick-quiz .option[data-state='wrong']) {
+    opacity: 1;
+    border-color: #ef4444;
+    background: color-mix(in oklab, #ef4444 18%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .progress,
+    :global(quick-quiz .option) {
+      transition: none;
+    }
+  }
+</style>

@@ -560,3 +560,65 @@ export const SETUP = {
     },
   ] satisfies SetupVariant[],
 }
+
+export type QuizQuestion = {
+  q: string
+  /** The first option is the correct one. Options are shuffled on screen. */
+  options: string[]
+  /** Shown after answering. */
+  why: string
+}
+
+/** Draft. The game picks a random set of `rounds` questions each time. */
+export const QUIZ = {
+  title: 'How well do you know me?',
+  subtitle: '10 random questions. Pick an answer and find out how close you were.',
+  rounds: 10,
+  levels: [
+    { min: 10, title: 'Are you my mum?', text: 'Perfect score. Either we grew up together or you read this page twice.' },
+    { min: 8, title: 'Cuadrilla material', text: 'You know me better than most of my group chats.' },
+    { min: 6, title: 'Teammate level', text: "We've definitely shared a dressing room, or at least a coffee." },
+    { min: 4, title: 'Nice to meet you', text: 'A decent start. A couple of espressos and we fix the rest.' },
+    { min: 0, title: 'Total stranger', text: "We've never met, have we? Scroll back up and try again." },
+  ],
+  questions: [
+    { q: 'How many coffees on a normal work day?', options: ['5 or more', '1', '2 or 3', 'None, I drink tea'], why: 'The day starts with one at 06:05 and they keep coming until the evening.' },
+    { q: 'What time does my alarm go off on a work day?', options: ['06:00', '07:30', '08:30', 'Alarm? I wake up whenever'], why: '06:00. The office mornings are mine.' },
+    { q: 'Early bird or night owl?', options: ['Early bird, even at weekends', 'Night owl', 'Depends on the day', 'Both, I barely sleep'], why: 'Not a big fan of late nights. A chill plan, a film and off to bed.' },
+    { q: 'Big night out or quiet night in?', options: ['Quiet night in with my partner and a film', 'Party until sunrise', 'Karaoke', 'Gaming all night'], why: 'Partying until late is not really my thing.' },
+    { q: 'How do I take my coffee?', options: ['Espresso', 'Latte', 'Iced coffee', 'Black, filter'], why: 'Short and strong. Many times a day.' },
+    { q: "What's always in my fridge?", options: ['Hummus', 'Sushi', 'Energy drinks', 'Kombucha'], why: 'Hummus. Always.' },
+    { q: 'Which streaming service is my favourite?', options: ['Apple TV', 'Netflix', 'HBO Max', 'Prime Video'], why: 'Apple TV. Ted Lasso and Slow Horses might have something to do with it.' },
+    { q: 'What did I study?', options: ['Mechanical engineering', 'Computer science', 'Business', 'Telecom engineering'], why: 'Mechanical engineer by diploma, tech addict by instinct.' },
+    { q: "What's my job title?", options: ['Product Owner', 'Software developer', 'Data scientist', 'Project manager'], why: 'Product Owner: roadmaps, Jira and making complicated things sound simple.' },
+    { q: 'How did I end up at my company?', options: ['By mistake', 'LinkedIn', 'InfoJobs', 'A friend got me in'], why: 'An administrative mix-up during my final-year internship. Best mistake ever.' },
+    { q: 'My #1 Gallup strength?', options: ['Achiever', 'Communication', 'Woo', 'Adaptability'], why: "If it's on my list, it gets done." },
+    { q: 'Dark mode or light mode?', options: ['Dark mode', 'Light mode', 'Automatic', 'Whatever comes by default'], why: 'Dark mode, everywhere. Like this website.' },
+    { q: 'The tool I could not work without?', options: ['AI', 'Excel', 'Jira', 'Post-its'], why: 'AI. It is in almost everything I do now.' },
+    { q: "What's harder for me at work?", options: ['Delegating', 'Public speaking', 'Waking up early', 'Learning new tools'], why: "Delegating. If I do it myself, I know it's done my way." },
+    { q: 'If I could keep only one sport?', options: ['Futsal', 'Football', 'Padel', 'Climbing'], why: 'Futsal. Padel and football will understand.' },
+    { q: 'Which position do I play in futsal?', options: ['Defender (cierre)', 'Goalkeeper', 'Pivot (striker)', 'Winger (ala)'], why: 'Cierre: the last line before the keeper.' },
+    { q: 'Which teams do I support?', options: ['Real Sociedad and Real Madrid', 'Osasuna', 'Athletic Club', 'FC Barcelona'], why: 'Real Sociedad and Real Madrid. Yes, both.' },
+    { q: 'My favourite athlete?', options: ['Karim Benzema', 'Cristiano Ronaldo', 'Lionel Messi', 'Rafa Nadal'], why: 'Karim Benzema.' },
+    { q: 'What happens after a match?', options: ['Post-match beers', 'Ice bath', 'Straight home to stretch', 'Watch the replay'], why: 'The third half is sacred.' },
+    { q: 'Shy or the life of the party?', options: ['Shy and reserved', 'Life of the party', 'Depends on the beer count', 'The DJ'], why: 'Shy and reserved. Give me some time and some trust.' },
+    { q: 'Which sport do I share with my partner?', options: ['Climbing', 'Running', 'Yoga', 'Surf'], why: 'Climbing, on our getaways.' },
+    { q: 'Where would you find me on a Saturday night?', options: ['Dinner with friends or my partner', 'Clubbing', 'Coding alone', 'Asleep at 21:00'], why: 'Dinners with my cuadrilla or my partner. Almost every weekend.' },
+    { q: 'Travel or stay home?', options: ['Travel, always with a return ticket', 'Stay home forever', 'Move abroad for good', 'Digital nomad'], why: 'I love filling my world map, but home is Navarra.' },
+    { q: 'Mountain or beach?', options: ['Mountain', 'Beach', 'Pool', 'City'], why: 'Mountain.' },
+    { q: 'The best place I have visited?', options: ['Maldives', 'New York', 'Japan', 'Iceland'], why: 'The Maldives. Hard to beat.' },
+    { q: 'San Fermín: all in or run away?', options: ['All in', 'Run away', 'Only the fireworks', 'Watch it on TV'], why: 'All in. I am from Navarra after all.' },
+    { q: 'My favourite series of all time?', options: ['Peaky Blinders', 'Breaking Bad', 'The Office', 'Stranger Things'], why: 'Peaky Blinders. By order of… you know.' },
+    { q: 'Which car do I drive?', options: ['Audi A3 plug-in hybrid', 'Tesla Model 3', 'Seat León', 'I cycle everywhere'], why: 'Audi A3 TFSIe S Line. The AirTag keeps the keys from getting lost.' },
+    { q: 'iPhone or Android?', options: ['iPhone', 'Android', 'A Nokia 3310', 'Both'], why: 'iPhone. Have you seen my setup?' },
+    { q: 'macOS or Windows?', options: ['macOS', 'Windows', 'Linux', 'ChromeOS'], why: 'macOS at home. Windows at work, because corporate.' },
+    { q: 'Sensitive or tough as nails?', options: ['Sensitive', 'Tough as nails', 'Only during sad films', 'Never cried'], why: 'Definitely sensitive.' },
+    { q: 'Beer or wine?', options: ['Beer', 'Wine', 'Neither', 'Cocktails'], why: 'Beer. Especially after a match.' },
+    { q: 'My favourite colour?', options: ['Blue', 'Orange', 'Green', 'Black'], why: 'Blue.' },
+    { q: 'Formula 1 or MotoGP?', options: ['Formula 1', 'MotoGP', 'Neither', 'Rally'], why: 'Formula 1.' },
+    { q: 'Do I want kids someday?', options: ['Yes', 'No', 'Not sure', 'I prefer dogs'], why: 'Yes.' },
+    { q: 'Sweet or savoury?', options: ['Sweet', 'Savoury', 'Both', 'Neither'], why: 'Sweet tooth.' },
+    { q: 'Spanish omelette: with or without onion?', options: ['With onion, always', 'Without onion', 'Whatever comes', 'I do not eat omelette'], why: 'With onion. Always. Non-negotiable.' },
+    { q: 'How do I like my steak?', options: ['Very rare', 'Medium', 'Well done', 'I do not eat meat'], why: 'Very rare. Barely introduced to the grill.' },
+  ] satisfies QuizQuestion[],
+}
