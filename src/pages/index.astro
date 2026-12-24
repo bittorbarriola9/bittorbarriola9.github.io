@@ -12,14 +12,7 @@ import JournalTile from '../components/JournalTile.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { summarizePost } from '../lib/postPhotos.ts'
 import { PAGES, SITE } from '../config.ts'
-import {
-  CONTACT,
-  IDENTITY,
-  LIFE,
-  NOW,
-  SITE_NOTE,
-  WORK_LIFE,
-} from '../data/home.ts'
+import { CONTACT, IDENTITY, LIFE, NOW, WORK_LIFE } from '../data/home.ts'
 
 const posts = (await getCollection('blog', isListedPost))
   .map(summarizePost)
@@ -40,9 +33,6 @@ const posts = (await getCollection('blog', isListedPost))
       <LifeTile {...LIFE} />
       <ContactTile {...CONTACT} />
     </div>
-    <p class="text-foreground/70 mx-auto mt-10 max-w-2xl text-center leading-relaxed">
-      {SITE_NOTE}
-    </p>
   </main>
 </BaseLayout>
 
