@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content'
 import { getAllTags, isListedPost, toBlogPostSummary } from '@terrazzo/blog'
 import { renderOgPng, type OgImage } from '@terrazzo/seo'
 import { PAGES, SITE } from '../../config.ts'
+import { OG_COLORS } from '../../lib/theme.ts'
 
 export const getStaticPaths = (async () => {
   const page = (path: string, title: string, description: string): OgImage => ({
@@ -49,6 +50,7 @@ export const GET: APIRoute = async ({ props, site }) => {
   const png = await renderOgPng(props.image as OgImage, {
     monogram: SITE.ogMonogram,
     host: site?.host ?? '',
+    colors: OG_COLORS,
   })
   return new Response(new Uint8Array(png), {
     headers: { 'Content-Type': 'image/png' },

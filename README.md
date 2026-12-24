@@ -62,6 +62,8 @@ All the sample content belongs to a made-up person, Alex Morgan. Replace it in t
 | Favicons                             | `public/`                      |
 | Colors, fonts and radius             | `packages/ui/styles.css`       |
 
+Colors are defined once, in `packages/ui/styles.css`. The share images and `site.webmanifest` read their colors from that file at build time (`src/lib/theme.ts`), so changing `--primary` there updates the whole site.
+
 ### Blog posts
 
 Add Markdown or MDX files to `src/content/blog/`:

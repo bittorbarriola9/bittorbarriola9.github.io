@@ -398,15 +398,15 @@
   .contact-tile,
   .contact-tile .bento-arrow,
   .contact-tile:hover .bento-arrow {
-    color: hsl(24 12% 10%);
+    color: hsl(var(--primary-foreground));
   }
 
   .contact-tile:hover {
-    box-shadow: 0 18px 44px -20px hsl(22 70% 40% / 0.55);
+    box-shadow: 0 18px 44px -20px hsl(var(--primary) / 0.55);
   }
 
   .contact-tile p {
-    color: hsl(24 12% 10% / 0.78);
+    color: hsl(var(--primary-foreground) / 0.78);
   }
 }
 

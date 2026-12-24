@@ -16,6 +16,7 @@ import { rehypeLinksNewTab } from '../packages/blog/rehype.ts'
 import { rssXml } from '../packages/blog/rss.ts'
 import { buildLog, yearsOfExperience } from '../packages/portfolio/lib.ts'
 import { ogPathFor, wrapLines } from '../packages/seo/og.ts'
+import { hslCss, hslToHex, themeTokens } from '../packages/ui/theme.ts'
 import { stripBase, withBase } from '../packages/ui/url.ts'
 
 const post = (
@@ -189,4 +190,19 @@ test('withBase prefixes site-root paths once and leaves URLs alone', () => {
   assert.equal(withBase('/blog/'), '/blog/')
   assert.equal(stripBase('/repo/blog/x/', b), '/blog/x/')
   assert.equal(stripBase('/other/', b), '/other/')
+})
+
+test('theme tokens are read from the stylesheet', () => {
+  const css = `
+    @layer base {
+      /* comment */
+      :root { --primary: 22 74% 48%; --radius: 1rem; }
+      .dark { --primary: 22 70% 56%; }
+    }`
+  assert.equal(themeTokens(css, 'light').primary, '22 74% 48%')
+  assert.equal(themeTokens(css, 'dark').primary, '22 70% 56%')
+  assert.equal(themeTokens(css, 'dark').radius, '1rem')
+  assert.equal(hslCss('22 74% 48%'), 'hsl(22, 74%, 48%)')
+  assert.equal(hslToHex('0 0% 100%'), '#ffffff')
+  assert.equal(hslToHex('120 100% 25%'), '#008000')
 })

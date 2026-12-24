@@ -71,6 +71,7 @@ export type MapMarker = {
   label: string
   lat: number
   lng: number
+  /** Any CSS color; `hsl(var(--primary))` follows the site accent. */
   color: string
   dir: 'top' | 'bottom'
 }
@@ -90,7 +91,7 @@ export const MAP = {
       label: 'Work',
       lat: 42.8298,
       lng: -1.5833,
-      color: '#ea580c',
+      color: 'hsl(var(--primary))',
       dir: 'top',
     },
     {

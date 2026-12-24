@@ -14,19 +14,23 @@ interface Props {
 const { items, filters = [], shuffle = false, title = 'Shelf' } = Astro.props
 const initial = filters[0]?.id
 
-// Warm / ink / paper covers, cycled across the shelf.
+// Accent / ink / paper covers, cycled across the shelf.
 const covers = [
-  ['bg-[#1c1814] text-[#f4efe8]', 'bg-[#c56a32]', 'h-[11.5rem] sm:h-[13.5rem]'],
-  ['bg-[#c56a32] text-[#fff7ef]', 'bg-[#1c1814]', 'h-[12.5rem] sm:h-[14.5rem]'],
-  ['bg-[#efe6da] text-[#1c1814]', 'bg-[#c56a32]', 'h-[10.5rem] sm:h-[12.5rem]'],
+  ['bg-[#1c1814] text-[#f4efe8]', 'bg-primary', 'h-[11.5rem] sm:h-[13.5rem]'],
+  [
+    'bg-primary text-primary-foreground',
+    'bg-[#1c1814]',
+    'h-[12.5rem] sm:h-[14.5rem]',
+  ],
+  ['bg-[#efe6da] text-[#1c1814]', 'bg-primary', 'h-[10.5rem] sm:h-[12.5rem]'],
   ['bg-[#2a221c] text-[#f4efe8]', 'bg-[#efe6da]', 'h-[13rem] sm:h-[15rem]'],
   ['bg-[#d9c4ae] text-[#1c1814]', 'bg-[#1c1814]', 'h-[11rem] sm:h-[13rem]'],
-  ['bg-[#c56a32] text-[#fff7ef]', 'bg-[#efe6da]', 'h-[12rem] sm:h-[14rem]'],
   [
-    'bg-[#1c1814] text-[#efe6da]',
-    'bg-[#c56a32]',
-    'h-[10.75rem] sm:h-[12.75rem]',
+    'bg-primary text-primary-foreground',
+    'bg-[#efe6da]',
+    'h-[12rem] sm:h-[14rem]',
   ],
+  ['bg-[#1c1814] text-[#efe6da]', 'bg-primary', 'h-[10.75rem] sm:h-[12.75rem]'],
   [
     'bg-[#efe6da] text-[#1c1814]',
     'bg-[#2a221c]',

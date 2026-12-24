@@ -18,16 +18,15 @@ export type OgBrand = {
   monogram: string
   /** Shown in the footer, e.g. `example.com`. */
   host: string
-  colors?: Partial<typeof DEFAULT_COLORS>
-}
-
-const DEFAULT_COLORS = {
-  background: 'hsl(36, 18%, 97%)',
-  foreground: 'hsl(24, 10%, 8%)',
-  muted: 'hsl(25, 6%, 38%)',
-  primary: 'hsl(22, 74%, 48%)',
-  border: 'hsl(30, 8%, 86%)',
-  card: 'hsl(40, 25%, 99%)',
+  /** Any CSS color, e.g. `hsl(22, 74%, 48%)`. */
+  colors: {
+    background: string
+    foreground: string
+    muted: string
+    primary: string
+    border: string
+    card: string
+  }
 }
 
 const SANS = 'ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif'
@@ -84,7 +83,7 @@ export function wrapLines(
 }
 
 export function ogSvg(image: OgImage, brand: OgBrand): string {
-  const c = { ...DEFAULT_COLORS, ...brand.colors }
+  const c = brand.colors
   const titleLines = wrapLines(image.title, 34, 3).map(escapeXml)
   const descriptionLines = wrapLines(image.description, 52, 2).map(escapeXml)
   const titleY = 248

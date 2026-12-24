@@ -8,4 +8,11 @@ export { default as ThemeToggle } from './ThemeToggle.astro'
 export { brands } from './brands.ts'
 export { buttonClass, chipClass, type ButtonOptions } from './button.ts'
 export { icons, type IconName } from './icons.ts'
+export {
+  hslCss,
+  hslToHex,
+  themeTokens,
+  type ThemeMode,
+  type ThemeTokens,
+} from './theme.ts'
 export { stripBase, withBase } from './url.ts'
