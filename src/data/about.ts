@@ -237,6 +237,170 @@ export const DAY = {
   ] satisfies DayVariant[],
 }
 
+export type StrengthDomain =
+  | 'executing'
+  | 'influencing'
+  | 'relationship'
+  | 'strategic'
+
+export type Strength = {
+  name: string
+  domain: StrengthDomain
+  line?: string
+}
+
+export type LifeItem = {
+  icon: IconName
+  title: string
+  /** A few words, shown around the portrait. */
+  short: string
+  /** Shown when the item is hovered or tapped. */
+  detail: string
+}
+
+/** First draft, in my own words. Edit freely. */
+export const VALUES = {
+  title: 'Values',
+  tabs: [
+    { id: 'strengths', label: 'Strengths', icon: 'trophy' },
+    { id: 'work', label: 'At work', icon: 'briefcase' },
+    { id: 'life', label: 'Off the clock', icon: 'heart' },
+  ] satisfies { id: string; label: string; icon: IconName }[],
+  domains: {
+    executing: { label: 'Executing', color: '#a855f7' },
+    influencing: { label: 'Influencing', color: '#f97316' },
+    relationship: { label: 'Relationship', color: '#3b82f6' },
+    strategic: { label: 'Strategic', color: '#22c55e' },
+  } satisfies Record<StrengthDomain, { label: string; color: string }>,
+  strengths: {
+    intro:
+      'My Gallup CliftonStrengths top 10 out of 34. Three of my top five are about getting things done, the other two about thinking them through first.',
+    top: [
+      {
+        name: 'Achiever',
+        domain: 'executing',
+        line: "If it's on my list, it gets done. I also tend to put more on the list than I should.",
+      },
+      {
+        name: 'Analytical',
+        domain: 'strategic',
+        line: 'I want to know why something happens before I decide what to do about it.',
+      },
+      {
+        name: 'Deliberative',
+        domain: 'executing',
+        line: 'I think things through before I act. Sometimes it looks like hesitation, it is homework.',
+      },
+      {
+        name: 'Learner',
+        domain: 'strategic',
+        line: 'Learning something new excites me more than mastering it. Hello, 1AM AI tools.',
+      },
+      {
+        name: 'Arranger',
+        domain: 'executing',
+        line: 'I enjoy putting people, tasks and resources in the right place so the whole thing flows.',
+      },
+    ],
+    next: [
+      { name: 'Competition', domain: 'influencing' },
+      { name: 'Maximizer', domain: 'influencing' },
+      { name: 'Focus', domain: 'executing' },
+      { name: 'Strategic', domain: 'strategic' },
+      { name: 'Relator', domain: 'relationship' },
+    ],
+  } satisfies { intro: string; top: Strength[]; next: Strength[] },
+  work: [
+    {
+      title: 'How I see myself',
+      items: [
+        'Shy and reserved by nature. I measure my words before I say them.',
+        'Structure, rigour and curiosity are where I feel strongest.',
+        'Self-taught: if I need a tool, I learn it.',
+        'Workaholic. Self-diagnosed, peer-reviewed.',
+        "Delegating is hard. If I do it myself, I know it's done my way.",
+        'Saying "no" is even harder.',
+      ],
+    },
+    {
+      title: 'How others see me',
+      items: [
+        'Reliable: if I take something on, it gets delivered.',
+        'Organised and always willing to help or explain.',
+        'Quick to pick up any new technology or product.',
+        'Easy to approach, honest, someone people trust.',
+      ],
+    },
+    {
+      title: "What I'm working on",
+      items: [
+        'Delegating more and trusting other ways of doing things.',
+        'Recovering workaholic: disconnecting, and not filling every free hour with work. Progress: ongoing.',
+        'Staying calm and warm when things get messy or rushed.',
+        'Not expecting from others the same pace I demand from myself.',
+      ],
+    },
+  ],
+  life: {
+    portrait: '/images/profile/memoji_G_heart1.png',
+    portraitAlt: 'Bittor memoji making a heart with his hands',
+    intro:
+      'The people and things that keep me going when the laptop is closed. Hover or tap around me.',
+    items: [
+      {
+        icon: 'house',
+        title: 'Family',
+        short: 'Parents and siblings',
+        detail:
+          'My parents and my siblings, without a doubt. Basically, they are just always there.',
+      },
+      {
+        icon: 'heart',
+        title: 'A S',
+        short: 'Part of me',
+        detail:
+          "Same tastes, same way of being, and we just get each other. She's the one who makes me forget about everything else. Getaways packed with plans, sport, climbing and good food, cinema and series nights, or just a quiet plan making each other laugh.",
+      },
+      {
+        icon: 'football',
+        title: 'Sport',
+        short: 'Mandatory',
+        detail:
+          'Futsal, football and padel. Four football teams and three padel teams. The dressing room is my other group chat.',
+      },
+      {
+        icon: 'plane',
+        title: 'Travel',
+        short: 'Anywhere',
+        detail:
+          'I love discovering new countries, cultures and places, and colouring one more spot on my world map.',
+      },
+      {
+        icon: 'map-pin',
+        title: 'Roots',
+        short: 'Always a return ticket.',
+        detail:
+          'Travelling, yes. But home is here, in Navarra, and that is not changing.',
+      },
+      {
+        icon: 'leaf',
+        title: 'Simple life',
+        short: 'Calm, tidy, no drama.',
+        detail:
+          "I'm a quiet guy, not much of a wild one. I like my life calm, a bit under control, simple and without complications.",
+      },
+      {
+        icon: 'beer',
+        title: 'Friends',
+        short: 'Since forever.',
+        detail:
+          'My lifelong cuadrilla, and we are really close. Almost every weekend together: drinks, dinners, long chats, and holidays or trips together whenever we can.',
+      },
+    ] satisfies LifeItem[],
+    values: ['Loyalty', 'Hard work', 'Commitment'],
+  },
+}
+
 export type SetupSlot =
   | 'phone'
   | 'watch'

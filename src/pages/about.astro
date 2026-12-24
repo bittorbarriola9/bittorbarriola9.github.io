@@ -6,6 +6,7 @@ import UpcomingBlocks from '../components/UpcomingBlocks.astro'
 import DayInLife from '../components/DayInLife.astro'
 import SetupTile from '../components/SetupTile.astro'
 import SkillsTile from '../components/SkillsTile.astro'
+import ValuesTile from '../components/ValuesTile.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { PAGES } from '../config.ts'
 import { SKILL_ROWS } from '../data/skills.ts'
@@ -33,6 +34,10 @@ import { MAP, SHELF, SHELF_FILTERS } from '../data/about.ts'
 
     <section class="mx-auto w-full max-w-6xl px-5 pb-10 sm:pb-12">
       <SetupTile />
+    </section>
+
+    <section class="mx-auto w-full max-w-6xl px-5 pb-10 sm:pb-12">
+      <ValuesTile />
     </section>
 
     <UpcomingBlocks />

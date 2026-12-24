@@ -44,3 +44,6 @@ Thumbs.db
 
 # Local planning notes
 plan
+
+# Personal source documents (Gallup report, feedback), never publish
+private/
