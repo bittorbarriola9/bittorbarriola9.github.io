@@ -1,0 +1,207 @@
+---
+import { BentoTile } from '@terrazzo/portfolio'
+import { Icon } from '@terrazzo/ui'
+import { SETUP } from '../data/about.ts'
+import SetupScene from './SetupScene.astro'
+
+const first = SETUP.variants[0].id
+
+const toggle =
+  'inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none not-aria-selected:text-muted-foreground not-aria-selected:hover:bg-accent not-aria-selected:hover:text-accent-foreground aria-selected:bg-primary/15 aria-selected:text-foreground aria-selected:shadow-[0_0_18px_-2px_hsl(var(--primary)/0.55)] aria-selected:ring-1 aria-selected:ring-primary/40'
+const group =
+  'border-border bg-muted/40 inline-flex flex-wrap gap-0.5 rounded-md border p-0.5'
+---
+
+<BentoTile
+  tile="setup"
+  class="flex flex-col gap-6 p-5 sm:p-6"
+  delay={180}
+  label={SETUP.title}
+>
+  <setup-tabs class="flex flex-col gap-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="text-xl font-semibold tracking-tight">{SETUP.title}</h2>
+        <p class="text-muted-foreground mt-1 text-sm">{SETUP.subtitle}</p>
+      </div>
+      <div role="tablist" aria-label="Desks" class={group}>
+        {SETUP.variants.map(({ id, label, icon }) => (
+          <button
+            type="button"
+            role="tab"
+            id={`setup-tab-${id}`}
+            aria-controls={`setup-panel-${id}`}
+            aria-selected={id === first ? 'true' : 'false'}
+            tabindex={id === first ? 0 : -1}
+            data-tab={id}
+            class={toggle}
+          >
+            <Icon name={icon} class="size-3.5" />
+            <span>{label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    {SETUP.variants.map((variant) => (
+      <div
+        id={`setup-panel-${variant.id}`}
+        role="tabpanel"
+        aria-labelledby={`setup-tab-${variant.id}`}
+        data-panel={variant.id}
+        hidden={variant.id !== first}
+      >
+        <div class="stage relative mx-auto w-full max-w-4xl">
+          <SetupScene variant={variant} />
+          <div class="tip" data-tip hidden>
+            <p class="tip-kind" data-tip-kind></p>
+            <p class="tip-name" data-tip-name></p>
+            <p class="tip-note" data-tip-note></p>
+          </div>
+        </div>
+
+        <ul class="mt-6 grid gap-2 sm:hidden">
+          {variant.items.map((item) => (
+            <li class="border-border/70 bg-secondary/30 rounded-lg border px-3 py-2">
+              <p class="text-primary font-mono text-[0.65rem] tracking-[0.14em] uppercase">
+                {item.kind}
+              </p>
+              <p class="text-sm font-medium">{item.name}</p>
+              {item.note && (
+                <p class="text-muted-foreground text-xs">{item.note}</p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </setup-tabs>
+</BentoTile>
+
+<script>
+  class SetupTabs extends HTMLElement {
+    connectedCallback() {
+      const buttons = [
+        ...this.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
+      ]
+      const panels = [
+        ...this.querySelectorAll<HTMLElement>('[role="tabpanel"]'),
+      ]
+
+      const hideTips = () => {
+        for (const tip of this.querySelectorAll<HTMLElement>('[data-tip]'))
+          tip.hidden = true
+        for (const piece of this.querySelectorAll('.piece.is-active'))
+          piece.classList.remove('is-active')
+      }
+
+      const activate = (id: string) => {
+        hideTips()
+        for (const button of buttons) {
+          const active = button.dataset.tab === id
+          button.setAttribute('aria-selected', String(active))
+          button.tabIndex = active ? 0 : -1
+        }
+        for (const panel of panels) panel.hidden = panel.dataset.panel !== id
+      }
+
+      for (const [index, button] of buttons.entries()) {
+        button.addEventListener('click', () => {
+          if (button.dataset.tab) activate(button.dataset.tab)
+        })
+        button.addEventListener('keydown', (event) => {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+          event.preventDefault()
+          const offset = event.key === 'ArrowRight' ? 1 : -1
+          const next =
+            buttons[(index + offset + buttons.length) % buttons.length]
+          next.focus()
+          if (next.dataset.tab) activate(next.dataset.tab)
+        })
+      }
+
+      const show = (piece: SVGGElement) => {
+        const stage = piece.closest<HTMLElement>('.stage')
+        const tip = stage?.querySelector<HTMLElement>('[data-tip]')
+        if (!stage || !tip) return
+        hideTips()
+        piece.classList.add('is-active')
+        tip.querySelector('[data-tip-kind]')!.textContent =
+          piece.dataset.kind ?? ''
+        tip.querySelector('[data-tip-name]')!.textContent =
+          piece.dataset.name ?? ''
+        const note = tip.querySelector<HTMLElement>('[data-tip-note]')!
+        note.textContent = piece.dataset.note ?? ''
+        note.hidden = !piece.dataset.note
+        tip.hidden = false
+
+        const s = stage.getBoundingClientRect()
+        const p = piece.getBoundingClientRect()
+        const half = tip.offsetWidth / 2
+        const center = p.left - s.left + p.width / 2
+        const left = Math.min(Math.max(center, half), s.width - half)
+        const above = p.top - s.top - 10
+        const below = p.bottom - s.top + 10
+        const fitsAbove = above - tip.offsetHeight > 0
+        tip.style.left = `${left}px`
+        tip.style.top = `${fitsAbove ? above : below}px`
+        tip.style.transform = fitsAbove
+          ? 'translate(-50%, -100%)'
+          : 'translate(-50%, 0)'
+      }
+
+      for (const piece of this.querySelectorAll<SVGGElement>('.piece')) {
+        piece.addEventListener('mouseenter', () => show(piece))
+        piece.addEventListener('focus', () => show(piece))
+        piece.addEventListener('click', (event) => {
+          event.stopPropagation()
+          show(piece)
+        })
+        piece.addEventListener('mouseleave', hideTips)
+        piece.addEventListener('blur', hideTips)
+      }
+      document.addEventListener('click', hideTips)
+    }
+  }
+
+  if (!customElements.get('setup-tabs')) {
+    customElements.define('setup-tabs', SetupTabs)
+  }
+</script>
+
+<style>
+  .tip {
+    position: absolute;
+    z-index: 5;
+    width: max-content;
+    max-width: min(18rem, 90%);
+    padding: 0.55rem 0.8rem;
+    pointer-events: none;
+    border: 1px solid hsl(var(--primary) / 0.5);
+    border-radius: 0.75rem;
+    background: hsl(var(--popover, var(--card)));
+    box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6);
+  }
+  .tip[hidden] {
+    display: none;
+  }
+  .tip-kind {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: hsl(var(--primary));
+  }
+  .tip-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .tip-note {
+    margin-top: 0.15rem;
+    font-size: 0.78rem;
+    color: hsl(var(--muted-foreground));
+  }
+  .tip-note[hidden] {
+    display: none;
+  }
+</style>

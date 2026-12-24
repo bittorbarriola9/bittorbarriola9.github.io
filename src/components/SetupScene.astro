@@ -1,0 +1,284 @@
+---
+import type { SetupItem, SetupSlot, SetupVariant } from '../data/about.ts'
+
+interface Props {
+  variant: SetupVariant
+}
+
+const { variant } = Astro.props
+const isWork = variant.id === 'work'
+const item = (slot: SetupSlot): SetupItem | undefined =>
+  variant.items.find((i) => i.slot === slot)
+
+const attrs = (i: SetupItem) => ({
+  'data-slot': i.slot,
+  'data-kind': i.kind,
+  'data-name': i.name,
+  'data-note': i.note ?? '',
+  'aria-label': `${i.kind}: ${i.name}`,
+  role: 'button' as const,
+  tabindex: 0,
+})
+---
+
+<svg
+  viewBox="0 84 1020 356"
+  class="scene h-auto w-full overflow-visible"
+  role="group"
+  aria-label={`${variant.label} desk`}
+>
+  <g class="neon" aria-hidden="true">
+    <text x="54" y="152" class="neon-outer">{variant.sign}</text>
+    <text x="54" y="152" class="neon-inner">{variant.sign}</text>
+  </g>
+
+  <g class="desk">
+    <path d="M30 300 H990 L1010 346 H10 Z" class="ln"></path>
+    <rect x="10" y="346" width="1000" height="14" rx="3" class="ln"></rect>
+    <rect x="50" y="360" width="12" height="70" rx="3" class="ln"></rect>
+    <rect x="958" y="360" width="12" height="70" rx="3" class="ln"></rect>
+  </g>
+
+  {item('tablet') && (
+    <g class="piece" transform="translate(92 0)" {...attrs(item('tablet')!)}>
+      <rect x="46" y="208" width="142" height="104" fill="transparent"></rect>
+      <rect x="52" y="214" width="130" height="94" rx="9" class="ln"></rect>
+      <rect x="59" y="221" width="116" height="80" rx="3" class="screen"></rect>
+      <path d="M72 238 H126 M72 250 H152 M72 262 H108" class="fx"></path>
+    </g>
+  )}
+
+  {item('tabletKeyboard') && (
+    <g class="piece" transform="translate(92 0)" {...attrs(item('tabletKeyboard')!)}>
+      <rect x="26" y="304" width="182" height="40" fill="transparent"></rect>
+      <rect x="46" y="308" width="142" height="7" rx="3" class="ln"></rect>
+      <path d="M40 316 H194 L204 342 H30 Z" class="ln"></path>
+      <path d="M52 322 H182 M50 327 H184" class="keys"></path>
+      <rect x="98" y="331" width="38" height="8" rx="2" class="ln"></rect>
+    </g>
+  )}
+
+  {item('monitors') && (
+    <g class="piece" {...attrs(item('monitors')!)}>
+      <rect x="300" y="110" width="415" height="192" fill="transparent"></rect>
+      <g transform="translate(55 0)">
+        <rect x="250" y="115" width="195" height="135" rx="6" class="ln"></rect>
+        <path d="M268 138 H340 M282 154 H382 M282 170 H350 M268 186 H320 M282 202 H390" class="fx"></path>
+        <rect x="337" y="250" width="20" height="38" class="ln"></rect>
+        <rect x="305" y="288" width="84" height="10" rx="3" class="ln"></rect>
+      </g>
+      <g transform="translate(265 0)">
+        <rect x="250" y="115" width="195" height="135" rx="6" class="ln"></rect>
+        <path d="M278 226 V196 M300 226 V170 M322 226 V206 M344 226 V150 M366 226 V184 M388 226 V160" class="fx bars"></path>
+        <rect x="337" y="250" width="20" height="38" class="ln"></rect>
+        <rect x="305" y="288" width="84" height="10" rx="3" class="ln"></rect>
+      </g>
+    </g>
+  )}
+
+  {item('webcam') && (
+    <g class="piece" transform="translate(210 0)" {...attrs(item('webcam')!)}>
+      <rect x="380" y="92" width="44" height="24" fill="transparent"></rect>
+      {isWork ? (
+        <>
+          <rect x="388" y="100" width="28" height="12" rx="3" class="ln"></rect>
+          <circle cx="402" cy="106" r="3" class="dot"></circle>
+        </>
+      ) : (
+        <>
+          <circle cx="402" cy="103" r="9" class="ln"></circle>
+          <circle cx="402" cy="103" r="3.5" class="dot"></circle>
+          <path d="M402 112 V115" class="ln"></path>
+        </>
+      )}
+    </g>
+  )}
+
+  {item('earbuds') && (
+    <g class="piece" {...attrs(item('earbuds')!)}>
+      <rect x="318" y="312" width="48" height="28" fill="transparent"></rect>
+      <rect x="326" y="316" width="30" height="20" rx="8" class="ln"></rect>
+      <circle cx="341" cy="326" r="2" class="dot"></circle>
+    </g>
+  )}
+
+  {item('keyboard') && (
+    <g class="piece" {...attrs(item('keyboard')!)}>
+      <rect x="387" y="310" width="240" height="28" fill="transparent"></rect>
+      <rect x="393" y="312" width="228" height="24" rx="5" class="ln"></rect>
+      <path d="M403 319 H611 M403 325 H611 M403 331 H611" class="keys"></path>
+    </g>
+  )}
+
+  {item('mouse') && (
+    <g class="piece" {...attrs(item('mouse')!)}>
+      <rect x="646" y="308" width="44" height="34" fill="transparent"></rect>
+      <rect x="656" y="311" width="24" height="28" rx="11" class="ln"></rect>
+      <path d="M668 311 V321" class="ln"></path>
+    </g>
+  )}
+
+  {item('laptop') && (
+    <g class="piece" {...attrs(item('laptop')!)}>
+      <rect x="716" y="186" width="168" height="116" fill="transparent"></rect>
+      <rect x="742" y="192" width="116" height="76" rx="5" class="ln"></rect>
+      <path d="M754 210 H800 M754 222 H830 M754 234 H790" class="fx"></path>
+      <rect x="724" y="268" width="152" height="11" rx="3" class="ln"></rect>
+      <path d="M742 279 L734 298 M858 279 L866 298" class="ln"></path>
+      <rect x="728" y="279" width="144" height="5" rx="2" class="ln"></rect>
+      {isWork && <circle cx="800" cy="273" r="2" class="dot"></circle>}
+    </g>
+  )}
+
+  <g transform="translate(152 0)">
+    <g class="stand">
+      <path d="M744 300 V292 H840 V300 Z" class="ln"></path>
+      <path d="M748 292 V268 Q748 262 754 262 H790 V292" class="ln"></path>
+    </g>
+
+    {item('phone') && (
+      <g class="piece" {...attrs(item('phone')!)}>
+        <rect x="746" y="226" width="50" height="70" fill="transparent"></rect>
+        <rect x="753" y="230" width="36" height="62" rx="7" class="ln"></rect>
+        <path d="M764 236 H778" class="ln"></path>
+        <path d="M761 252 H781 M761 262 H775" class="fx"></path>
+      </g>
+    )}
+
+    {item('watch') && (
+      <g class="piece" {...attrs(item('watch')!)}>
+        <rect x="800" y="236" width="40" height="58" fill="transparent"></rect>
+        <rect x="810" y="240" width="20" height="14" rx="3" class="ln"></rect>
+        <rect x="806" y="254" width="28" height="26" rx="8" class="ln"></rect>
+        <circle cx="820" cy="267" r="5" class="dot"></circle>
+        <rect x="810" y="280" width="20" height="12" rx="3" class="ln"></rect>
+      </g>
+    )}
+  </g>
+  {item('keys') && (
+    <g class="piece" {...attrs(item('keys')!)}>
+      <rect x="880" y="302" width="116" height="44" fill="transparent"></rect>
+      <path d="M909 316 C902 313 896 316 893 323" class="cord"></path>
+      <circle cx="893" cy="331" r="9" class="ln"></circle>
+      <circle cx="893" cy="324.5" r="1.6" class="ln"></circle>
+      <circle cx="893" cy="332" r="2.2" class="dot"></circle>
+      <g transform="translate(952 324) rotate(16)">
+        <circle cx="-40" cy="0" r="5" class="ln"></circle>
+        <rect x="-32" y="-10" width="66" height="20" rx="9" class="ln"></rect>
+        <circle cx="-18" cy="0" r="3.5" class="ln"></circle>
+        <circle cx="0" cy="0" r="3" class="dot"></circle>
+        <circle cx="11" cy="0" r="3" class="dot"></circle>
+        <circle cx="22" cy="0" r="3" class="dot"></circle>
+      </g>
+    </g>
+  )}
+</svg>
+
+<style>
+  .scene {
+    color: hsl(var(--muted-foreground));
+  }
+  .ln {
+    fill: hsl(var(--card));
+    stroke: hsl(var(--muted-foreground) / 0.65);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    transition:
+      stroke 0.2s,
+      fill 0.2s;
+  }
+  .fx {
+    fill: none;
+    stroke: hsl(var(--primary) / 0.45);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .bars {
+    stroke-width: 10;
+  }
+  .keys {
+    fill: none;
+    stroke: hsl(var(--muted-foreground) / 0.5);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 8 4;
+  }
+  .dot {
+    fill: hsl(var(--primary));
+    stroke: none;
+  }
+  .desk .ln {
+    fill: hsl(var(--secondary) / 0.6);
+  }
+  .stand .ln {
+    fill: hsl(var(--secondary) / 0.9);
+  }
+
+  .neon {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    filter: drop-shadow(0 0 2px hsl(var(--primary)))
+      drop-shadow(0 0 10px hsl(var(--primary) / 0.8))
+      drop-shadow(0 0 22px hsl(var(--primary) / 0.5));
+    animation: neon-flicker 7s infinite;
+  }
+  .neon-outer {
+    fill: hsl(var(--card));
+    stroke: color-mix(in oklab, hsl(var(--primary)) 70%, white);
+    stroke-width: 6;
+    stroke-linejoin: round;
+  }
+  .neon-inner {
+    fill: none;
+    stroke: hsl(var(--card));
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+  }
+  .cord {
+    fill: none;
+    stroke: hsl(var(--muted-foreground) / 0.8);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+  .screen {
+    fill: none;
+    stroke: hsl(var(--muted-foreground) / 0.35);
+    stroke-width: 1.5;
+  }
+  @keyframes neon-flicker {
+    0%,
+    18%,
+    22%,
+    62%,
+    64%,
+    100% {
+      opacity: 1;
+    }
+    20%,
+    63% {
+      opacity: 0.72;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .neon {
+      animation: none;
+    }
+  }
+
+  .piece {
+    cursor: pointer;
+    outline: none;
+  }
+  .piece:hover .ln,
+  .piece:focus-visible .ln,
+  .piece.is-active .ln {
+    stroke: hsl(var(--primary));
+    fill: color-mix(in oklab, hsl(var(--primary)) 12%, hsl(var(--card)));
+  }
+  .piece.is-active {
+    filter: drop-shadow(0 0 8px hsl(var(--primary) / 0.5));
+  }
+</style>

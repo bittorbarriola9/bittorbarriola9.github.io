@@ -21,7 +21,6 @@ const group =
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
         <h2 class="text-xl font-semibold tracking-tight">{DAY.title}</h2>
-        <p class="text-muted-foreground mt-1 text-sm">{DAY.subtitle}</p>
       </div>
       <div role="tablist" aria-label="Kinds of day" class={group}>
         {DAY.variants.map(({ id, label, icon }) => (

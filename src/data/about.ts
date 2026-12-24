@@ -236,3 +236,163 @@ export const DAY = {
     },
   ] satisfies DayVariant[],
 }
+
+export type SetupSlot =
+  | 'phone'
+  | 'watch'
+  | 'tablet'
+  | 'tabletKeyboard'
+  | 'laptop'
+  | 'earbuds'
+  | 'mouse'
+  | 'keyboard'
+  | 'monitors'
+  | 'webcam'
+  | 'keys'
+
+export type SetupItem = {
+  slot: SetupSlot
+  kind: string
+  name: string
+  note?: string
+}
+
+export type SetupVariant = {
+  id: string
+  label: string
+  icon: IconName
+  /** Text on the wall sign. */
+  sign: string
+  items: SetupItem[]
+}
+
+const watch: SetupItem = {
+  slot: 'watch',
+  kind: 'Watch',
+  name: 'Apple Watch Series 9',
+  note: 'Closing rings, one padel match at a time.',
+}
+const earbuds: SetupItem = {
+  slot: 'earbuds',
+  kind: 'Earbuds',
+  name: 'AirPods Pro 2',
+  note: 'Noise cancelling for the open space.',
+}
+const keys: SetupItem = {
+  slot: 'keys',
+  kind: 'Car keys',
+  name: 'Audi A3 TFSIe S Line',
+  note: 'Plug-in hybrid. The AirTag keeps them from getting lost.',
+}
+
+/** Draft notes, edit freely. Items shared by both desks reuse the same object. */
+export const SETUP = {
+  title: 'My setup',
+  subtitle: 'Hover or tap the pieces. Switch between my desk at home and the one at the office.',
+  variants: [
+    {
+      id: 'personal',
+      label: 'Personal',
+      icon: 'house',
+      sign: 'BB9',
+      items: [
+        {
+          slot: 'laptop',
+          kind: 'Laptop',
+          name: 'MacBook Air M3',
+          note: 'Light enough to follow me everywhere.',
+        },
+        {
+          slot: 'tablet',
+          kind: 'Tablet',
+          name: 'iPad Pro M1',
+          note: 'M1 and still going strong.',
+        },
+        {
+          slot: 'tabletKeyboard',
+          kind: 'Tablet keyboard',
+          name: 'Apple Magic Keyboard',
+          note: 'Turns the iPad into a tiny laptop.',
+        },
+        {
+          slot: 'monitors',
+          kind: 'Monitors',
+          name: 'BenQ PD2700U + BenQ PD2705Q',
+          note: 'Two 27" screens, because one tab was never enough.',
+        },
+        {
+          slot: 'keyboard',
+          kind: 'Keyboard',
+          name: 'Logitech G915 X TKL',
+          note: 'Low-profile and compact.',
+        },
+        {
+          slot: 'mouse',
+          kind: 'Mouse',
+          name: 'Logitech MX Master 4',
+          note: 'Where my hand ends up resting.',
+        },
+        {
+          slot: 'webcam',
+          kind: 'Webcam',
+          name: 'Logitech StreamCam',
+        },
+        {
+          slot: 'phone',
+          kind: 'Phone',
+          name: 'iPhone 16 Pro',
+          note: 'Alarm clock, camera and 80% of my notifications.',
+        },
+        watch,
+        earbuds,
+        keys,
+      ],
+    },
+    {
+      id: 'work',
+      label: 'Work',
+      icon: 'briefcase',
+      sign: 'B/S/H/',
+      items: [
+        {
+          slot: 'laptop',
+          kind: 'Laptop',
+          name: 'Lenovo ThinkPad T14 Gen 3',
+          note: 'Corporate-approved and Teams-ready.',
+        },
+        {
+          slot: 'monitors',
+          kind: 'Monitors',
+          name: 'Dell UltraSharp 27" x2',
+          note: 'Roadmaps on one, Jira on the other.',
+        },
+        {
+          slot: 'keyboard',
+          kind: 'Keyboard',
+          name: 'Logitech G915 X TKL',
+          note: 'Same as at home. It comes with me.',
+        },
+        {
+          slot: 'mouse',
+          kind: 'Mouse',
+          name: 'Logitech MX Master 4',
+          note: 'Same as at home. It comes with me.',
+        },
+        {
+          slot: 'webcam',
+          kind: 'Webcam',
+          name: 'Logitech C920',
+          note: 'The face for the meetings.',
+        },
+        {
+          slot: 'phone',
+          kind: 'Phone',
+          name: 'iPhone 16e',
+        },
+        { ...watch, note: 'The same one. It goes where I go.' },
+        earbuds,
+        keys,
+      ],
+    },
+  ] satisfies SetupVariant[],
+}
