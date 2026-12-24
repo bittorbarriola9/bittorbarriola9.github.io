@@ -50,7 +50,7 @@ export const WORK_LIFE = {
   tile: 'daywork',
   title: 'On the clock',
   interests: [
-    { label: 'Product Ownership', href: '/journey/', icon: 'briefcase' },
+    { label: 'Product Owner', href: '/journey/', icon: 'briefcase' },
     { label: 'Edge Platform', href: '/journey/', icon: 'network' },
     {
       label: 'Cloud, DevOps & Architecture',

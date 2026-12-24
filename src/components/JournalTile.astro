@@ -162,7 +162,7 @@ const { title, posts, allHref } = Astro.props
   .journal {
     display: grid;
     gap: 16px;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   @media (min-width: 900px) {
     .journal {

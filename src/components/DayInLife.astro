@@ -18,11 +18,15 @@ const group =
   label={DAY.title}
 >
   <day-timeline class="flex flex-col gap-6">
-    <div class="flex flex-wrap items-end justify-between gap-4">
+    <div class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
       <div>
         <h2 class="text-xl font-semibold tracking-tight">{DAY.title}</h2>
       </div>
-      <div role="tablist" aria-label="Kinds of day" class={group}>
+      <div
+        role="tablist"
+        aria-label="Kinds of day"
+        class:list={[group, 'self-center sm:self-auto']}
+      >
         {DAY.variants.map(({ id, label, icon }) => (
           <button
             type="button"
@@ -32,10 +36,13 @@ const group =
             aria-selected={id === first ? 'true' : 'false'}
             tabindex={id === first ? 0 : -1}
             data-tab={id}
-            class={toggle}
+            class:list={[
+              toggle,
+              'max-sm:w-10 max-sm:justify-center max-sm:px-0',
+            ]}
           >
-            <Icon name={icon} class="size-3.5" />
-            <span>{label}</span>
+            <Icon name={icon} class="size-4 sm:size-3.5" />
+            <span class="max-sm:sr-only">{label}</span>
           </button>
         ))}
       </div>

@@ -30,11 +30,15 @@ const eyebrow =
   label={VALUES.title}
 >
   <values-tabs class="flex flex-col gap-6">
-    <div class="flex flex-wrap items-end justify-between gap-4">
+    <div class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
       <div>
         <h2 class="text-xl font-semibold tracking-tight">{VALUES.title}</h2>
       </div>
-      <div role="tablist" aria-label="Values" class={group}>
+      <div
+        role="tablist"
+        aria-label="Values"
+        class:list={[group, 'self-center sm:self-auto']}
+      >
         {VALUES.tabs.map(({ id, label, icon }) => (
           <button
             type="button"
@@ -44,10 +48,13 @@ const eyebrow =
             aria-selected={id === first ? 'true' : 'false'}
             tabindex={id === first ? 0 : -1}
             data-tab={id}
-            class={toggle}
+            class:list={[
+              toggle,
+              'max-sm:w-10 max-sm:justify-center max-sm:px-0',
+            ]}
           >
-            <Icon name={icon} class="size-3.5" />
-            <span>{label}</span>
+            <Icon name={icon} class="size-4 sm:size-3.5" />
+            <span class="max-sm:sr-only">{label}</span>
           </button>
         ))}
       </div>
@@ -139,7 +146,7 @@ const eyebrow =
       <div class="flex flex-col items-center gap-6">
         <p class="text-muted-foreground text-center text-sm">{life.intro}</p>
 
-        <div class="orbit relative hidden aspect-square w-full max-w-md lg:block xl:max-w-lg">
+        <div class="orbit relative aspect-square w-full max-w-md xl:max-w-lg">
           <span class="orbit-ring orbit-outer" aria-hidden="true"></span>
           <span class="orbit-ring orbit-inner" aria-hidden="true"></span>
           <img
@@ -155,36 +162,23 @@ const eyebrow =
               type="button"
               class="sat"
               style={`--x:${item.x}%;--y:${item.y}%;--i:${i}`}
-              data-side={item.x >= 50 ? 'right' : 'left'}
+              data-title={item.title}
+              data-detail={item.detail}
               aria-expanded="false"
-              aria-describedby={`life-bubble-${i}`}
+              aria-controls="life-tip"
             >
               <span class="sat-icon">
                 <Icon name={item.icon} class="size-5" />
               </span>
               <span class="sat-title">{item.title}</span>
               <span class="sat-short">{item.short}</span>
-              <span class="bubble" id={`life-bubble-${i}`} role="tooltip">
-                <span class="bubble-title">{item.title}</span>
-                {item.detail}
-              </span>
             </button>
           ))}
+          <div class="orbit-tip" id="life-tip" data-orbit-tip role="status" hidden>
+            <p class="bubble-title" data-orbit-tip-title></p>
+            <p data-orbit-tip-detail></p>
+          </div>
         </div>
-
-        <ul class="grid w-full gap-2 lg:hidden">
-          {life.items.map((item) => (
-            <li class="border-border/70 bg-secondary/30 flex gap-3 rounded-xl border p-3">
-              <span class="text-primary bg-primary/10 grid size-9 shrink-0 place-items-center rounded-full">
-                <Icon name={item.icon} class="size-4.5" />
-              </span>
-              <div>
-                <h3 class="text-sm font-semibold">{item.title}</h3>
-                <p class="text-muted-foreground text-xs leading-relaxed">{item.detail}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
 
         <div class="flex flex-col items-center gap-2">
           <p class={eyebrow}>What I stand for</p>
@@ -236,16 +230,32 @@ const eyebrow =
       }
 
       const sats = [...this.querySelectorAll<HTMLButtonElement>('.sat')]
+      const tip = this.querySelector<HTMLElement>('[data-orbit-tip]')
+      const tipTitle = this.querySelector<HTMLElement>(
+        '[data-orbit-tip-title]',
+      )
+      const tipDetail = this.querySelector<HTMLElement>(
+        '[data-orbit-tip-detail]',
+      )
       const open = (target: HTMLButtonElement | null) => {
         for (const sat of sats)
           sat.setAttribute('aria-expanded', String(sat === target))
+        if (!tip || !tipTitle || !tipDetail) return
+        tip.hidden = !target
+        if (target) {
+          tipTitle.textContent = target.dataset.title ?? ''
+          tipDetail.textContent = target.dataset.detail ?? ''
+        }
       }
       for (const sat of sats) {
         sat.addEventListener('click', (event) => {
           event.stopPropagation()
           open(sat.getAttribute('aria-expanded') === 'true' ? null : sat)
         })
+        sat.addEventListener('mouseenter', () => open(sat))
         sat.addEventListener('mouseleave', () => open(null))
+        sat.addEventListener('focus', () => open(sat))
+        sat.addEventListener('blur', () => open(null))
       }
       document.addEventListener('click', () => open(null))
     }
@@ -374,10 +384,12 @@ const eyebrow =
   .sat[aria-expanded='true'] {
     z-index: 3;
   }
-  .bubble {
+  .orbit-tip {
     position: absolute;
-    top: 1.45rem;
-    width: 14rem;
+    left: 50%;
+    top: 50%;
+    z-index: 5;
+    width: min(17rem, 88%);
     padding: 0.7rem 0.9rem;
     font-size: 0.8rem;
     line-height: 1.5;
@@ -387,51 +399,9 @@ const eyebrow =
     border-radius: 0.9rem;
     background: hsl(var(--popover, var(--card)));
     box-shadow: 0 14px 34px -14px rgb(0 0 0 / 0.7);
-    opacity: 0;
-    visibility: hidden;
+    transform: translate(-50%, -50%);
     pointer-events: none;
-    transition:
-      opacity 0.18s,
-      transform 0.18s,
-      visibility 0.18s;
-  }
-  .bubble::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    width: 0.7rem;
-    height: 0.7rem;
-    background: inherit;
-    border: inherit;
-    border-width: 0 0 1px 1px;
-  }
-  .sat[data-side='right'] .bubble {
-    left: calc(50% + 2.1rem);
-    transform: translate(-6px, -50%);
-  }
-  .sat[data-side='right'] .bubble::before {
-    left: -0.4rem;
-    transform: translateY(-50%) rotate(45deg);
-  }
-  .sat[data-side='left'] .bubble {
-    right: calc(50% + 2.1rem);
-    transform: translate(6px, -50%);
-  }
-  .sat[data-side='left'] .bubble::before {
-    right: -0.4rem;
-    transform: translateY(-50%) rotate(-135deg);
-  }
-  .sat:hover .bubble,
-  .sat:focus-visible .bubble,
-  .sat[aria-expanded='true'] .bubble {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(0, -50%);
-  }
-  @media (min-width: 1200px) {
-    .bubble {
-      width: 16rem;
-    }
+    animation: tip-in 0.18s ease-out;
   }
   .bubble-title {
     display: block;
@@ -447,6 +417,12 @@ const eyebrow =
       transform: rotate(360deg);
     }
   }
+  @keyframes tip-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.94);
+    }
+  }
   @keyframes pop {
     from {
       opacity: 0;
@@ -455,11 +431,11 @@ const eyebrow =
   }
   @media (prefers-reduced-motion: reduce) {
     .strength,
-    .sat-icon,
-    .bubble {
+    .sat-icon {
       transition: none;
     }
     .orbit-outer,
+    .orbit-tip,
     .sat {
       animation: none;
     }

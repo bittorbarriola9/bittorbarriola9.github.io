@@ -19,12 +19,16 @@ const group =
   label={SETUP.title}
 >
   <setup-tabs class="flex flex-col gap-6">
-    <div class="flex flex-wrap items-end justify-between gap-4">
+    <div class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
       <div>
         <h2 class="text-xl font-semibold tracking-tight">{SETUP.title}</h2>
         <p class="text-muted-foreground mt-1 text-sm">{SETUP.subtitle}</p>
       </div>
-      <div role="tablist" aria-label="Desks" class={group}>
+      <div
+        role="tablist"
+        aria-label="Desks"
+        class:list={[group, 'self-center sm:self-auto']}
+      >
         {SETUP.variants.map(({ id, label, icon }) => (
           <button
             type="button"
@@ -59,20 +63,6 @@ const group =
             <p class="tip-note" data-tip-note></p>
           </div>
         </div>
-
-        <ul class="mt-6 grid gap-2 sm:hidden">
-          {variant.items.map((item) => (
-            <li class="border-border/70 bg-secondary/30 rounded-lg border px-3 py-2">
-              <p class="text-primary font-mono text-[0.65rem] tracking-[0.14em] uppercase">
-                {item.kind}
-              </p>
-              <p class="text-sm font-medium">{item.name}</p>
-              {item.note && (
-                <p class="text-muted-foreground text-xs">{item.note}</p>
-              )}
-            </li>
-          ))}
-        </ul>
       </div>
     ))}
   </setup-tabs>
