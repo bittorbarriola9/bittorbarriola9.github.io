@@ -1,4 +1,5 @@
 import type { ShelfItem } from '@terrazzo/portfolio'
+import type { IconName } from '@terrazzo/ui'
 
 export const INTRO = {
   greeting: "Hi, I'm Bittor!",
@@ -153,3 +154,85 @@ export const SHELF_FILTERS = [
   { id: 'series', label: 'Series' },
   { id: 'books', label: 'Books' },
 ]
+
+export type DayStep = {
+  time: string
+  label: string
+  icon: IconName
+}
+
+export type DayVariant = {
+  id: string
+  label: string
+  icon: IconName
+  steps: DayStep[]
+}
+
+/** Draft times and steps, in order. Edit freely. */
+export const DAY = {
+  title: 'A day in my life',
+  variants: [
+    {
+      id: 'work',
+      label: 'Work day',
+      icon: 'briefcase',
+      steps: [
+        { time: '06:00', label: 'Wake up', icon: 'alarm-clock' },
+        { time: '06:05', label: 'First coffee', icon: 'coffee' },
+        { time: '06:45', label: 'Head to the office', icon: 'car' },
+        { time: '07:00', label: 'Emails', icon: 'mail' },
+        { time: '08:00', label: 'Coffee', icon: 'coffee' },
+        { time: '09:00', label: 'Meetings', icon: 'users' },
+        { time: '10:00', label: 'Deep work', icon: 'laptop' },
+        { time: '11:00', label: 'Coffee', icon: 'coffee' },
+        { time: '11:30', label: 'Deep work', icon: 'laptop' },
+        { time: '12:00', label: 'Meetings', icon: 'users' },
+        { time: '14:00', label: 'Lunch', icon: 'utensils' },
+        { time: '14:30', label: 'Another coffee', icon: 'coffee' },
+        { time: '14:35', label: 'Back to work', icon: 'laptop' },
+        { time: '16:30', label: 'Back Home', icon: 'car' },
+        { time: '17:00', label: 'Coffee', icon: 'coffee' },
+        { time: '17:05', label: 'GeekTime', icon: 'laptop' },
+        { time: '19:00', label: 'Futsal/Padel', icon: 'tennis' },
+        { time: '21:30', label: 'Dinner', icon: 'utensils' },
+        { time: '22:00', label: 'Film or series', icon: 'tv' },
+        { time: '23:00', label: 'Sleep', icon: 'bed-double' },
+      ],
+    },
+    {
+      id: 'weekend',
+      label: 'Weekend',
+      icon: 'sun',
+      steps: [
+        { time: '08:00', label: 'Wake up', icon: 'alarm-clock' },
+        { time: '08:15', label: 'Slow coffee', icon: 'coffee' },
+        { time: '09:00', label: 'Side project', icon: 'laptop' },
+        { time: '11:00', label: 'Coffee', icon: 'coffee' },
+        { time: '11:30', label: 'Padel', icon: 'tennis' },
+        { time: '14:30', label: 'Lunch', icon: 'utensils' },
+        { time: '15:00', label: 'Coffee', icon: 'coffee' },
+        { time: '17:00', label: 'Time with my partner', icon: 'heart' },
+        { time: '20:30', label: 'Dinner with friends/partner', icon: 'beer' },
+        { time: '22:00', label: 'Film or series', icon: 'tv' },
+        { time: '00:00', label: 'Sleep', icon: 'bed-double' },
+      ],
+    },
+    {
+      id: 'match',
+      label: 'Match day',
+      icon: 'trophy',
+      steps: [
+        { time: '08:00', label: 'Wake up', icon: 'alarm-clock' },
+        { time: '08:15', label: 'Coffee', icon: 'coffee' },
+        { time: '09:00', label: 'Side project', icon: 'laptop' },
+        { time: '13:00', label: 'Lunch', icon: 'utensils' },
+        { time: '14:00', label: 'Coffee', icon: 'coffee' },
+        { time: '16:00', label: 'Kick-off', icon: 'football' },
+        { time: '18:00', label: 'Post-match beers', icon: 'beer' },
+        { time: '21:30', label: 'Dinner', icon: 'utensils' },
+        { time: '23:00', label: 'Series, legs up', icon: 'tv' },
+        { time: '00:00', label: 'Sleep', icon: 'bed-double' },
+      ],
+    },
+  ] satisfies DayVariant[],
+}

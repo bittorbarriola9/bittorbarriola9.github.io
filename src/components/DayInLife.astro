@@ -1,0 +1,203 @@
+---
+import { BentoTile } from '@terrazzo/portfolio'
+import { Icon } from '@terrazzo/ui'
+import { DAY } from '../data/about.ts'
+
+const first = DAY.variants[0].id
+
+const toggle =
+  'inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none not-aria-selected:text-muted-foreground not-aria-selected:hover:bg-accent not-aria-selected:hover:text-accent-foreground aria-selected:bg-primary/15 aria-selected:text-foreground aria-selected:shadow-[0_0_18px_-2px_hsl(var(--primary)/0.55)] aria-selected:ring-1 aria-selected:ring-primary/40'
+const group =
+  'border-border bg-muted/40 inline-flex flex-wrap gap-0.5 rounded-md border p-0.5'
+---
+
+<BentoTile
+  tile="day"
+  class="flex flex-col gap-6 p-5 sm:p-6"
+  delay={160}
+  label={DAY.title}
+>
+  <day-timeline class="flex flex-col gap-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="text-xl font-semibold tracking-tight">{DAY.title}</h2>
+        <p class="text-muted-foreground mt-1 text-sm">{DAY.subtitle}</p>
+      </div>
+      <div role="tablist" aria-label="Kinds of day" class={group}>
+        {DAY.variants.map(({ id, label, icon }) => (
+          <button
+            type="button"
+            role="tab"
+            id={`day-tab-${id}`}
+            aria-controls={`day-panel-${id}`}
+            aria-selected={id === first ? 'true' : 'false'}
+            tabindex={id === first ? 0 : -1}
+            data-tab={id}
+            class={toggle}
+          >
+            <Icon name={icon} class="size-3.5" />
+            <span>{label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    {DAY.variants.map(({ id, steps }) => (
+      <div
+        id={`day-panel-${id}`}
+        role="tabpanel"
+        aria-labelledby={`day-tab-${id}`}
+        data-panel={id}
+        hidden={id !== first}
+        class="day-scroll"
+        tabindex="0"
+      >
+        <ol class="day-track">
+          {steps.map((step, i) => (
+            <li class="day-step" style={`--i:${i}`} title={step.label}>
+              <time class="day-time">{step.time}</time>
+              <span class="day-node">
+                <Icon name={step.icon} class="size-5" />
+              </span>
+              <span class="sr-only">{step.label}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </day-timeline>
+</BentoTile>
+
+<script>
+  class DayTimeline extends HTMLElement {
+    connectedCallback() {
+      const buttons = [
+        ...this.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
+      ]
+      const panels = [
+        ...this.querySelectorAll<HTMLElement>('[role="tabpanel"]'),
+      ]
+
+      const activate = (id: string) => {
+        for (const button of buttons) {
+          const active = button.dataset.tab === id
+          button.setAttribute('aria-selected', String(active))
+          button.tabIndex = active ? 0 : -1
+        }
+        for (const panel of panels) {
+          const active = panel.dataset.panel === id
+          panel.hidden = !active
+          if (active) panel.scrollLeft = 0
+        }
+      }
+
+      for (const [index, button] of buttons.entries()) {
+        button.addEventListener('click', () => {
+          if (button.dataset.tab) activate(button.dataset.tab)
+        })
+        button.addEventListener('keydown', (event) => {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+          event.preventDefault()
+          const offset = event.key === 'ArrowRight' ? 1 : -1
+          const next =
+            buttons[(index + offset + buttons.length) % buttons.length]
+          next.focus()
+          if (next.dataset.tab) activate(next.dataset.tab)
+        })
+      }
+    }
+  }
+
+  if (!customElements.get('day-timeline')) {
+    customElements.define('day-timeline', DayTimeline)
+  }
+</script>
+
+<style>
+  .day-scroll {
+    overflow-x: auto;
+    padding: 0.5rem 0 0.75rem;
+    scrollbar-width: thin;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 3%,
+      black 97%,
+      transparent
+    );
+  }
+  .day-track {
+    display: flex;
+    width: max-content;
+    min-width: 100%;
+    padding: 0 1.5rem;
+  }
+  .day-step {
+    position: relative;
+    display: flex;
+    flex: 1 0 4.75rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    text-align: center;
+    animation: day-pop 0.45s ease-out both;
+    animation-delay: calc(var(--i) * 60ms);
+  }
+  .day-step::before {
+    content: '';
+    position: absolute;
+    top: calc(0.9rem + 0.6rem + 1.4rem);
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: hsl(var(--border));
+  }
+  .day-step:first-child::before {
+    left: 50%;
+  }
+  .day-step:last-child::before {
+    right: 50%;
+  }
+  .day-time {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 0.9rem;
+    color: hsl(var(--primary));
+  }
+  .day-node {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 9999px;
+    border: 1px solid
+      color-mix(in oklab, hsl(var(--primary)) 45%, hsl(var(--border)));
+    background: hsl(var(--card));
+    color: hsl(var(--primary));
+    transition:
+      transform 0.2s,
+      background-color 0.2s;
+  }
+  .day-step:hover .day-node {
+    transform: translateY(-3px) scale(1.08);
+    background: color-mix(in oklab, hsl(var(--primary)) 15%, hsl(var(--card)));
+  }
+  @keyframes day-pop {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .day-step {
+      animation: none;
+    }
+    .day-node {
+      transition: none;
+    }
+  }
+</style>
