@@ -3,7 +3,7 @@
  * Roles grouped by company. Roles with a summary or sections expand and
  * collapse with <details>.
  */
-import { Icon, type IconName } from '@terrazzo/ui'
+import { Icon, withBase, type IconName } from '@terrazzo/ui'
 import type { Role } from './types.ts'
 
 interface Props {
@@ -16,24 +16,54 @@ const { roles, icon = 'briefcase', currentLabel = 'Current' } = Astro.props
 
 const companies = new Map<
   string,
-  { url?: string; current: boolean; roles: Role[] }
+  {
+    url?: string
+    logo?: string
+    logoFill?: boolean
+    current: boolean
+    roles: Role[]
+  }
 >()
 for (const role of roles) {
   const entry = companies.get(role.company) ?? { current: false, roles: [] }
   entry.roles.push(role)
   entry.url ??= role.companyUrl
+  entry.logo ??= role.companyLogo
+  entry.logoFill ||= role.companyLogoFill ?? false
   entry.current ||= !role.end
   companies.set(role.company, entry)
 }
 ---
 
 <div>
-  {[...companies].map(([company, { url, current, roles }]) => (
+  {[...companies].map(([company, { url, logo, logoFill, current, roles }]) => (
     <div class="border-border/70 space-y-4 border-t py-8">
       <div class="flex items-center gap-3">
-        <div class="flex size-6 shrink-0 items-center justify-center">
-          <span class="bg-muted-foreground/40 flex size-2 rounded-full" />
-        </div>
+        {logo ? (
+          <span
+            class:list={[
+              '-mx-1 flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-white shadow-xs',
+              !logoFill && 'p-1',
+            ]}
+          >
+            <img
+              src={withBase(logo)}
+              alt=""
+              width="64"
+              height="64"
+              loading="lazy"
+              decoding="async"
+              class:list={[
+                'size-full',
+                logoFill ? 'object-cover' : 'object-contain',
+              ]}
+            />
+          </span>
+        ) : (
+          <div class="flex size-6 shrink-0 items-center justify-center">
+            <span class="bg-muted-foreground/40 flex size-2 rounded-full" />
+          </div>
+        )}
         <h3 class="text-lg leading-snug font-semibold">
           {url ? (
             <a
@@ -62,9 +92,28 @@ for (const role of roles) {
           const hasDetail = Boolean(role.summary || role.sections?.length)
           const head = (
             <>
-              <div class="relative z-1 mb-1 flex items-start gap-3 text-base">
-                <div class="bg-muted text-muted-foreground border-muted-foreground/15 ring-line ring-offset-background flex size-6 shrink-0 items-center justify-center rounded-lg border ring-1 ring-offset-1">
-                  <Icon name={icon} class="size-4" />
+              <div class="relative z-1 mb-1 flex items-start gap-3 pl-9 text-base">
+                <div
+                  class:list={[
+                    'border-muted-foreground/15 ring-line ring-offset-background flex shrink-0 items-center justify-center rounded-lg border ring-1 ring-offset-1',
+                    role.logo
+                      ? '-mx-1 size-8 bg-white'
+                      : 'bg-muted text-muted-foreground size-6',
+                  ]}
+                >
+                  {role.logo ? (
+                    <img
+                      src={withBase(role.logo)}
+                      alt=""
+                      width="48"
+                      height="48"
+                      loading="lazy"
+                      decoding="async"
+                      class="size-full rounded-[inherit] object-contain p-1"
+                    />
+                  ) : (
+                    <Icon name={role.icon ?? icon} class="size-4" />
+                  )}
                 </div>
                 <h4 class="text-foreground flex-1 font-medium text-balance">
                   {role.title}

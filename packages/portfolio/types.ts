@@ -68,6 +68,10 @@ export type RoleSection = { title: string; items: string[] }
 export type Role = {
   company: string
   companyUrl?: string
+  /** Company logo shown in the timeline header; falls back to a dot. */
+  companyLogo?: string
+  /** Fill the whole logo badge (crop) instead of fitting inside it. */
+  companyLogoFill?: boolean
   title: string
   /** `YYYY-MM`; the timeline shows the year unless `period` is set. */
   start: string
@@ -79,6 +83,10 @@ export type Role = {
   summary?: string
   sections?: RoleSection[]
   skills?: string[]
+  /** Overrides the timeline icon for this role. */
+  icon?: IconName
+  /** Image shown instead of the timeline icon (e.g. a league badge). */
+  logo?: string
   /** Start collapsed instead of open. */
   collapsed?: boolean
 }
