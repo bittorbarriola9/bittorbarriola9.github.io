@@ -187,7 +187,7 @@ export const ROLES: Role[] = [
 
 export const EDUCATION: Role[] = [
   {
-    company: 'Universidad Publica de Navarra (UPNA)',
+    company: 'Universidad Pública de Navarra (UPNA)',
     companyUrl: 'https://www.unavarra.es/portada',
     companyLogo: '/images/journey/logo_upna.png',
     title: 'Specialization Diploma in Professional Transversal Competencies',
@@ -199,7 +199,7 @@ export const EDUCATION: Role[] = [
     skills: ['Leadership', 'Teamwork', 'Communication'],
   },
   {
-    company: 'Universidad Publica de Navarra (UPNA)',
+    company: 'Universidad Pública de Navarra (UPNA)',
     companyUrl: 'https://www.unavarra.es/portada',
     companyLogo: '/images/journey/logo_upna.png',
     title: 'Mechanical Engineering',

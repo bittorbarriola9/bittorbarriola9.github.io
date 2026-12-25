@@ -1,6 +1,7 @@
 ---
 import JourneyTabs from '../components/JourneyTabs.astro'
 import PageLayout from '../layouts/PageLayout.astro'
+import { buttonClass, Icon, withBase } from '@terrazzo/ui'
 import { PAGES } from '../config.ts'
 import {
   EDUCATION,
@@ -8,6 +9,19 @@ import {
   SPORTS_CAREER,
   SPORTS_ROLES,
 } from '../data/journey.ts'
+
+const CV_LINKS = [
+  {
+    href: '/cv-en.pdf',
+    file: 'Bittor-Barriola-CV-EN.pdf',
+    label: 'Download CV · EN',
+  },
+  {
+    href: '/cv-es.pdf',
+    file: 'Bittor-Barriola-CV-ES.pdf',
+    label: 'Descargar CV · ES',
+  },
+]
 ---
 
 <PageLayout title={PAGES.journey.title} description={PAGES.journey.description}>
@@ -19,6 +33,19 @@ import {
       All my little steps so far
     </p>
   </Fragment>
+
+  <div class="mb-8 flex flex-wrap justify-center gap-2">
+    {CV_LINKS.map(({ href, file, label }) => (
+      <a
+        href={withBase(href)}
+        download={file}
+        class={buttonClass({ variant: 'outline', size: 'sm' })}
+      >
+        <Icon name="download" />
+        {label}
+      </a>
+    ))}
+  </div>
 
   <JourneyTabs
     roles={ROLES}

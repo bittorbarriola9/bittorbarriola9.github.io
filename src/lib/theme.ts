@@ -22,3 +22,6 @@ export const MANIFEST_COLORS = {
   theme: hslToHex(light.primary),
   background: hslToHex(light.background),
 }
+
+/** Accent for the generated CV PDFs (hex, as PDF drawing needs). */
+export const CV_ACCENT = hslToHex(light.primary)
