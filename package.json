@@ -42,7 +42,7 @@
     "@types/leaflet": "^1.9.23",
     "astro": "^7.4.13",
     "leaflet": "^1.9.4",
-    "mermaid": "^11.17.2",
+    "mermaid": "^13.0.0",
     "pdfkit": "^0.21.0",
     "qrcode": "^1.5.4",
     "sharp": "^0.35.5",
