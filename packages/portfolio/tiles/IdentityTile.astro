@@ -112,17 +112,18 @@ const nameHtml = `${name.split(' ').map(escape).join('<br />')}<span>.</span>`
     transition: opacity 0.3s ease;
   }
   .identity-image {
-    display: none;
+    position: absolute;
+    top: 58px;
+    right: 18px;
+    width: clamp(92px, 28vw, 170px);
+    height: auto;
+    pointer-events: none;
   }
   @media (min-width: 900px) {
     .identity-image {
-      display: block;
-      position: absolute;
       top: 28px;
       right: 34px;
       width: 240px;
-      height: auto;
-      pointer-events: none;
     }
   }
   .identity-copy {
