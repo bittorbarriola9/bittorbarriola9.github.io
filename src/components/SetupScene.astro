@@ -28,8 +28,12 @@ const attrs = (i: SetupItem) => ({
   aria-label={`${variant.label} desk`}
 >
   <g class="neon" aria-hidden="true">
-    <text x="54" y="152" class="neon-outer">{variant.sign}</text>
-    <text x="54" y="152" class="neon-inner">{variant.sign}</text>
+    <text x="54" y="152" class="neon-outer">
+      {variant.sign}
+    </text>
+    <text x="54" y="152" class="neon-inner">
+      {variant.sign}
+    </text>
   </g>
 
   <g class="desk">
@@ -49,7 +53,11 @@ const attrs = (i: SetupItem) => ({
   )}
 
   {item('tabletKeyboard') && (
-    <g class="piece" transform="translate(92 0)" {...attrs(item('tabletKeyboard')!)}>
+    <g
+      class="piece"
+      transform="translate(92 0)"
+      {...attrs(item('tabletKeyboard')!)}
+    >
       <rect x="26" y="304" width="182" height="40" fill="transparent"></rect>
       <rect x="46" y="308" width="142" height="7" rx="3" class="ln"></rect>
       <path d="M40 316 H194 L204 342 H30 Z" class="ln"></path>
@@ -63,13 +71,19 @@ const attrs = (i: SetupItem) => ({
       <rect x="300" y="110" width="415" height="192" fill="transparent"></rect>
       <g transform="translate(55 0)">
         <rect x="250" y="115" width="195" height="135" rx="6" class="ln"></rect>
-        <path d="M268 138 H340 M282 154 H382 M282 170 H350 M268 186 H320 M282 202 H390" class="fx"></path>
+        <path
+          d="M268 138 H340 M282 154 H382 M282 170 H350 M268 186 H320 M282 202 H390"
+          class="fx"
+        ></path>
         <rect x="337" y="250" width="20" height="38" class="ln"></rect>
         <rect x="305" y="288" width="84" height="10" rx="3" class="ln"></rect>
       </g>
       <g transform="translate(265 0)">
         <rect x="250" y="115" width="195" height="135" rx="6" class="ln"></rect>
-        <path d="M278 226 V196 M300 226 V170 M322 226 V206 M344 226 V150 M366 226 V184 M388 226 V160" class="fx bars"></path>
+        <path
+          d="M278 226 V196 M300 226 V170 M322 226 V206 M344 226 V150 M366 226 V184 M388 226 V160"
+          class="fx bars"
+        ></path>
         <rect x="337" y="250" width="20" height="38" class="ln"></rect>
         <rect x="305" y="288" width="84" height="10" rx="3" class="ln"></rect>
       </g>

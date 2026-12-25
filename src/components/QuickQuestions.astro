@@ -30,7 +30,10 @@ const eyebrow =
       <p class="font-mono text-sm" data-score hidden></p>
     </div>
 
-    <div data-screen="start" class="flex flex-col items-center gap-4 py-6 text-center">
+    <div
+      data-screen="start"
+      class="flex flex-col items-center gap-4 py-6 text-center"
+    >
       <span class="text-primary bg-primary/10 grid size-14 place-items-center rounded-full">
         <Icon name="circle-question-mark" class="size-7" />
       </span>
@@ -43,17 +46,28 @@ const eyebrow =
       </button>
     </div>
 
-    <div data-screen="play" class="mx-auto flex w-full max-w-2xl flex-col gap-5" hidden>
+    <div
+      data-screen="play"
+      class="mx-auto flex w-full max-w-2xl flex-col gap-5"
+      hidden
+    >
       <div class="flex items-center gap-3">
         <span class={eyebrow} data-progress-label></span>
         <div class="bg-muted h-1.5 flex-1 overflow-hidden rounded-full">
-          <div class="progress bg-primary h-full rounded-full" data-progress></div>
+          <div
+            class="progress bg-primary h-full rounded-full"
+            data-progress
+          ></div>
         </div>
       </div>
       <h3 class="text-lg font-semibold" data-question aria-live="polite"></h3>
       <div class="grid gap-2 sm:grid-cols-2" data-options></div>
       <div class="flex min-h-10 flex-wrap items-center justify-between gap-3">
-        <p class="text-muted-foreground text-sm" data-why aria-live="polite"></p>
+        <p
+          class="text-muted-foreground text-sm"
+          data-why
+          aria-live="polite"
+        ></p>
         <button type="button" class={primaryButton} data-next hidden>
           <span data-next-label>Next</span>
           <Icon name="arrow-right" class="size-4" />
@@ -61,10 +75,15 @@ const eyebrow =
       </div>
     </div>
 
-    <div data-screen="end" class="flex flex-col items-center gap-3 py-6 text-center" hidden>
+    <div
+      data-screen="end"
+      class="flex flex-col items-center gap-3 py-6 text-center"
+      hidden
+    >
       <p class={eyebrow}>Your score</p>
       <p class="text-5xl font-semibold tracking-tight">
-        <span class="text-primary" data-final></span><span class="text-muted-foreground text-2xl"> / {QUIZ.rounds}</span>
+        <span class="text-primary" data-final></span>
+        <span class="text-muted-foreground text-2xl"> / {QUIZ.rounds}</span>
       </p>
       <h3 class="text-lg font-semibold" data-level-title></h3>
       <p class="text-muted-foreground max-w-md text-sm" data-level-text></p>
@@ -111,7 +130,8 @@ const eyebrow =
       let correct = 0
 
       const show = (name: string) => {
-        for (const screen of screens) screen.hidden = screen.dataset.screen !== name
+        for (const screen of screens)
+          screen.hidden = screen.dataset.screen !== name
       }
 
       const updateScore = () => {
@@ -136,21 +156,26 @@ const eyebrow =
           button.addEventListener('click', () => answer(button, option))
           options.append(button)
         }
-        options.querySelector<HTMLButtonElement>('button')?.focus({ preventScroll: true })
+        options
+          .querySelector<HTMLButtonElement>('button')
+          ?.focus({ preventScroll: true })
       }
 
       const answer = (picked: HTMLButtonElement, option: string) => {
         const item = round[index]
         const right = item.options[0]
         if (option === right) correct++
-        for (const button of options.querySelectorAll<HTMLButtonElement>('button')) {
+        for (const button of options.querySelectorAll<HTMLButtonElement>(
+          'button',
+        )) {
           button.disabled = true
           if (button.textContent === right) button.dataset.state = 'right'
           else if (button === picked) button.dataset.state = 'wrong'
         }
         why.textContent = `${option === right ? 'Correct!' : 'Nope.'} ${item.why}`
         progress.style.width = `${((index + 1) / round.length) * 100}%`
-        nextLabel.textContent = index + 1 === round.length ? 'See my score' : 'Next'
+        nextLabel.textContent =
+          index + 1 === round.length ? 'See my score' : 'Next'
         next.hidden = false
         next.focus({ preventScroll: true })
         updateScore()

@@ -84,7 +84,9 @@ const eyebrow =
               </span>
             </div>
             <h3 class="font-semibold">{s.name}</h3>
-            <p class="text-muted-foreground text-xs leading-relaxed">{s.line}</p>
+            <p class="text-muted-foreground text-xs leading-relaxed">
+              {s.line}
+            </p>
           </li>
         ))}
       </ol>
@@ -98,7 +100,9 @@ const eyebrow =
               style={`--c:${domains[s.domain].color}`}
               title={domains[s.domain].label}
             >
-              <span class="text-muted-foreground font-mono text-xs">{i + 6}</span>
+              <span class="text-muted-foreground font-mono text-xs">
+                {i + 6}
+              </span>
               {s.name}
             </li>
           ))}
@@ -108,7 +112,10 @@ const eyebrow =
       <ul class="text-muted-foreground flex flex-wrap gap-x-4 gap-y-1 text-xs">
         {Object.values(domains).map((d) => (
           <li class="inline-flex items-center gap-1.5">
-            <span class="size-2 rounded-full" style={`background:${d.color}`}></span>
+            <span
+              class="size-2 rounded-full"
+              style={`background:${d.color}`}
+            ></span>
             {d.label}
           </li>
         ))}
@@ -178,7 +185,13 @@ const eyebrow =
               <span class="sat-short">{item.short}</span>
             </button>
           ))}
-          <div class="orbit-tip" id="life-tip" data-orbit-tip role="status" hidden>
+          <div
+            class="orbit-tip"
+            id="life-tip"
+            data-orbit-tip
+            role="status"
+            hidden
+          >
             <p class="bubble-title" data-orbit-tip-title></p>
             <p data-orbit-tip-detail></p>
           </div>
@@ -235,9 +248,7 @@ const eyebrow =
 
       const sats = [...this.querySelectorAll<HTMLButtonElement>('.sat')]
       const tip = this.querySelector<HTMLElement>('[data-orbit-tip]')
-      const tipTitle = this.querySelector<HTMLElement>(
-        '[data-orbit-tip-title]',
-      )
+      const tipTitle = this.querySelector<HTMLElement>('[data-orbit-tip-title]')
       const tipDetail = this.querySelector<HTMLElement>(
         '[data-orbit-tip-detail]',
       )
