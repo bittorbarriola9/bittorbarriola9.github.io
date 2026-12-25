@@ -45,7 +45,7 @@
     "mermaid": "^11.17.2",
     "pdfkit": "^0.21.0",
     "qrcode": "^1.5.4",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
