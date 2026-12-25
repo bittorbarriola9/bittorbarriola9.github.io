@@ -311,37 +311,41 @@ export const VALUES = {
       { name: 'Relator', domain: 'relationship' },
     ],
   } satisfies { intro: string; top: Strength[]; next: Strength[] },
-  work: [
-    {
-      title: 'How I see myself',
-      items: [
-        'Shy and reserved by nature. I measure my words before I say them.',
-        'Structure, rigour and curiosity are where I feel strongest.',
-        'Self-taught: if I need a tool, I learn it.',
-        'Workaholic. Self-diagnosed, peer-reviewed.',
-        "Delegating is hard. If I do it myself, I know it's done my way.",
-        'Saying "no" is even harder.',
-      ],
-    },
-    {
-      title: 'How others see me',
-      items: [
-        'Reliable: if I take something on, it gets delivered.',
-        'Organised and always willing to help or explain.',
-        'Quick to pick up any new technology or product.',
-        'Easy to approach, honest, someone people trust.',
-      ],
-    },
-    {
-      title: "What I'm working on",
-      items: [
-        'Delegating more and trusting other ways of doing things.',
-        'Recovering workaholic: disconnecting, and not filling every free hour with work. Progress: ongoing.',
-        'Staying calm and warm when things get messy or rushed.',
-        'Not expecting from others the same pace I demand from myself.',
-      ],
-    },
-  ],
+  work: {
+    intro:
+      'How I see myself, how the people around me see me, and what I am still working on.',
+    columns: [
+      {
+        title: 'How I see myself',
+        items: [
+          'Shy and reserved by nature. I measure my words before I say them.',
+          'Structure, rigour and curiosity are where I feel strongest.',
+          'Self-taught: if I need a tool, I learn it.',
+          'Workaholic. Self-diagnosed, peer-reviewed.',
+          "Delegating is hard. If I do it myself, I know it's done my way.",
+          'Saying "no" is even harder.',
+        ],
+      },
+      {
+        title: 'How others see me',
+        items: [
+          'Reliable: if I take something on, it gets delivered.',
+          'Organised and always willing to help or explain.',
+          'Quick to pick up any new technology or product.',
+          'Easy to approach, honest, someone people trust.',
+        ],
+      },
+      {
+        title: "What I'm working on",
+        items: [
+          'Delegating more and trusting other ways of doing things.',
+          'Recovering workaholic: disconnecting, and not filling every free hour with work. Progress: ongoing.',
+          'Staying calm and warm when things get messy or rushed.',
+          'Not expecting from others the same pace I demand from myself.',
+        ],
+      },
+    ],
+  },
   life: {
     portrait: '/images/profile/memoji_G_heart1.png',
     portraitAlt: 'Bittor memoji making a heart with his hands',

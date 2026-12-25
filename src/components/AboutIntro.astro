@@ -122,39 +122,41 @@ const right = socials(['Instagram', 'TikTok', 'Facebook'])
       </ul>
     </figure>
 
-    <div
-      class="terminal border-border bg-card flex min-h-[26rem] flex-col overflow-hidden rounded-2xl border font-mono text-sm"
-      data-terminal
-    >
-      <div class="bg-secondary/60 flex items-center gap-2 border-b px-4 py-2.5">
-        <span class="size-3 rounded-full bg-[#ff5f57]"></span>
-        <span class="size-3 rounded-full bg-[#febc2e]"></span>
-        <span class="size-3 rounded-full bg-[#28c840]"></span>
-        <span class="text-muted-foreground ml-3 text-xs">
-          {terminal.user}:~
-        </span>
-      </div>
-
+    <div class="relative h-[26rem] lg:h-auto">
       <div
-        class="flex-1 space-y-4 overflow-y-auto px-5 py-4 leading-relaxed"
-        data-output
-        aria-live="polite"
-      ></div>
+        class="terminal border-border bg-card flex h-full flex-col overflow-hidden rounded-2xl border font-mono text-sm lg:absolute lg:inset-0"
+        data-terminal
+      >
+        <div class="bg-secondary/60 flex items-center gap-2 border-b px-4 py-2.5">
+          <span class="size-3 rounded-full bg-[#ff5f57]"></span>
+          <span class="size-3 rounded-full bg-[#febc2e]"></span>
+          <span class="size-3 rounded-full bg-[#28c840]"></span>
+          <span class="text-muted-foreground ml-3 text-xs">
+            {terminal.user}:~
+          </span>
+        </div>
 
-      <div class="border-t px-4 py-3">
-        <p class="text-muted-foreground mb-2 text-[0.65rem] tracking-widest uppercase">
-          Pick a command
-        </p>
-        <div class="flex flex-wrap gap-2">
-          {terminal.questions.map((q, i) => (
-            <button
-              type="button"
-              data-q={i}
-              class="hover:border-primary hover:text-primary focus-visible:ring-ring bg-secondary/40 rounded-md border px-2.5 py-1.5 text-xs transition-colors outline-none focus-visible:ring-2 disabled:opacity-50"
-            >
-              <span class="text-primary">$</span> {q.cmd}
-            </button>
-          ))}
+        <div
+          class="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4 leading-relaxed"
+          data-output
+          aria-live="polite"
+        ></div>
+
+        <div class="border-t px-4 py-3">
+          <p class="text-muted-foreground mb-2 text-[0.65rem] tracking-widest uppercase">
+            Pick a command
+          </p>
+          <div class="flex flex-wrap gap-2">
+            {terminal.questions.map((q, i) => (
+              <button
+                type="button"
+                data-q={i}
+                class="hover:border-primary hover:text-primary focus-visible:ring-ring bg-secondary/40 rounded-md border px-2.5 py-1.5 text-xs transition-colors outline-none focus-visible:ring-2 disabled:opacity-50"
+              >
+                <span class="text-primary">$</span> {q.cmd}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </div>

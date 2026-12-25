@@ -127,8 +127,8 @@ const group =
     mask-image: linear-gradient(
       to right,
       transparent,
-      black 3%,
-      black 97%,
+      black 1rem,
+      black calc(100% - 1rem),
       transparent
     );
   }
@@ -136,7 +136,6 @@ const group =
     display: flex;
     width: max-content;
     min-width: 100%;
-    padding: 0 1.5rem;
   }
   .day-step {
     position: relative;

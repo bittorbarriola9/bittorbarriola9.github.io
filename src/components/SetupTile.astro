@@ -126,6 +126,12 @@ const group =
         tip.hidden = false
 
         const s = stage.getBoundingClientRect()
+        if (window.matchMedia('(max-width: 639px)').matches) {
+          tip.style.left = '50%'
+          tip.style.top = '50%'
+          tip.style.transform = 'translate(-50%, -50%)'
+          return
+        }
         const p = piece.getBoundingClientRect()
         const half = tip.offsetWidth / 2
         const center = p.left - s.left + p.width / 2
