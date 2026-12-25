@@ -152,6 +152,13 @@ const group =
         }
       }
 
+      if (window.matchMedia('(max-width: 639px)').matches) {
+        for (const role of this.querySelectorAll<HTMLDetailsElement>(
+          'details.role',
+        ))
+          role.open = false
+      }
+
       const initial = new URLSearchParams(window.location.search).get('tab')
       if (initial && valid.has(initial)) activate(initial, false)
 
