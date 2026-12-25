@@ -827,7 +827,7 @@ export const QUIZ = {
       why: 'iPhone. Have you seen my setup?',
     },
     {
-      q: 'macOS or Windows?',
+      q: 'Which system?',
       options: ['macOS', 'Windows', 'Linux', 'ChromeOS'],
       why: 'macOS at home. Windows at work, because corporate.',
     },
@@ -880,6 +880,206 @@ export const QUIZ = {
       q: 'How do I like my steak?',
       options: ['Very rare', 'Medium', 'Well done', 'I do not eat meat'],
       why: 'Very rare. Barely introduced to the grill.',
+    },
+    {
+      q: 'Burger or pizza?',
+      options: ['Pizza', 'Burger'],
+      why: 'Pizza. No debate.',
+    },
+    {
+      q: 'Am I a workaholic?',
+      options: ['Yes', 'No'],
+      why: 'Self-diagnosed, peer-reviewed. Recovering, progress ongoing.',
+    },
+    {
+      q: 'Which company do I work for?',
+      options: ['BSH', 'Volkswagen', 'Google', 'Amazon'],
+      why: 'BSH, first as an intern and now as Product Owner.',
+    },
+    {
+      q: 'Since when have I been a Product Owner?',
+      options: ['2024', '2021', '2022', '2026'],
+      why: 'October 2024, after almost three years as an IT technician and software engineer.',
+    },
+    {
+      q: 'Which country was NOT on work trips?',
+      options: ['Brazil', 'Poland', 'Turkey', 'China'],
+      why: 'No business there.',
+    },
+    {
+      q: 'Which cloud do I work with?',
+      options: ['GCP', 'AWS', 'Azure', 'Oracle Cloud'],
+      why: 'Google Cloud, just a bit.',
+    },
+    {
+      q: 'What is the first thing I do at the office?',
+      options: ['Emails', 'A stand-up', 'Deep work', 'Go to the gym'],
+      why: 'Emails at 07:00, before the meetings start.',
+    },
+    {
+      q: 'What time do I usually have lunch on a work day?',
+      options: ['14:00', '12:30', '13:00', '15:30'],
+      why: '14:00, with a coffee right after.',
+    },
+    {
+      q: 'What time do I go to sleep on a work day?',
+      options: ['23:00', '21:30', '01:00', '03:00'],
+      why: '23:00. At weekends I stretch it to midnight.',
+    },
+    {
+      q: 'What time is my first coffee of the day?',
+      options: ['06:05', '07:30', '09:00', '11:00'],
+      why: 'Five minutes after the alarm.',
+    },
+    {
+      q: 'What am I doing at 19:00 on a work day?',
+      options: ['Futsal or padel', 'The gym', 'Watching Netflix', 'Gaming'],
+      why: 'Sport comes before dinner.',
+    },
+    {
+      q: 'How many monitors are on my desk at home?',
+      options: ['2', '1', '3', '4'],
+      why: 'Two 27" screens, because one tab was never enough.',
+    },
+    {
+      q: 'What is my username everywhere?',
+      options: ['bittorbarriola9', 'bbarriola', 'bittor_dev', 'bb99'],
+      why: 'Using the same one everywhere counts as a personal brand.',
+    },
+    {
+      q: 'Which of these strengths is in my Gallup top 5?',
+      options: ['Analytical', 'Empathy', 'Woo', 'Positivity'],
+      why: 'Achiever, Analytical, Deliberative, Learner and Arranger.',
+    },
+    {
+      q: 'What do I find harder?',
+      options: ['Saying "no"', 'Saying "yes"', 'Saying sorry', 'Saying hello'],
+      why: 'Saying "no". Still working on it.',
+    },
+    {
+      q: 'Which of these is one of my values?',
+      options: ['Loyalty', 'Fame', 'Luck', 'Fashion'],
+      why: 'Loyalty, hard work and commitment.',
+    },
+    {
+      q: 'Which university did I go to?',
+      options: [
+        'UPNA',
+        'Universidad de Navarra',
+        'UPV/EHU',
+        'Universidad de Zaragoza',
+      ],
+      why: 'Universidad Pública de Navarra, Mechanical Engineering.',
+    },
+    {
+      q: 'What am I doing on a Saturday at 11:00?',
+      options: ['Playing padel', 'Sleeping in', 'Running', 'Climbing'],
+      why: 'Padel, right after the morning coffee.',
+    },
+    {
+      q: 'What am I doing on a weekend at 09:00?',
+      options: ['A side project', 'Sleeping in', 'Brunch', 'The gym'],
+      why: 'Side projects, with a slow coffee.',
+    },
+    {
+      q: 'What time do I wake up at weekends?',
+      options: ['08:00', '06:00', '10:30', 'Midday'],
+      why: '08:00, with a slow coffee.',
+    },
+    {
+      q: 'What is a classic plan with my partner?',
+      options: [
+        'Cinema and series nights',
+        'Salsa classes',
+        'Karaoke',
+        'Cooking classes',
+      ],
+      why: 'Films and series, or just a quiet plan making each other laugh.',
+    },
+    {
+      q: 'Which of these films is on my shelf?',
+      options: ['Interstellar', 'Titanic', 'Avatar', 'Frozen'],
+      why: 'Interstellar, plus Origen, Memento and Shutter Island.',
+    },
+    {
+      q: 'Which of these series is on my shelf?',
+      options: [
+        'Slow Horses',
+        'Succession',
+        'House of Dragons',
+        'Game of Thrones',
+      ],
+      why: 'Slow Horses, along with Ted Lasso and Monk.',
+    },
+    {
+      q: 'Which saga have I watched in full?',
+      options: [
+        'Fast & Furious',
+        'Star Wars',
+        'Twilight',
+        'The Lord of the Rings',
+      ],
+      why: 'Fast & Furious, together with Harry Potter and The Hunger Games.',
+    },
+    {
+      q: 'Which programming language do I prefer?',
+      options: ['Python', 'Rust', 'Visual Basic', 'C#'],
+      why: 'Python. Simple, readable and it does the job.',
+    },
+    {
+      q: 'Am I an Apple fanboy?',
+      options: ['Yes', 'No'],
+      why: 'iPhone, Watch, iPad, MacBook, AirPods and AirTag. Case closed.',
+    },
+    {
+      q: 'Cats or dogs?',
+      options: ['Dogs', 'Cats'],
+      why: 'Dogs. Hachiko did not help.',
+    },
+    {
+      q: 'Spotify or Apple Music?',
+      options: ['Apple Music', 'Spotify'],
+      why: 'Apple Music. It is part of the ecosystem.',
+    },
+    {
+      q: 'Do I like cooking?',
+      options: ['Yes', 'No'],
+      why: 'Yes. Good food is part of the plan.',
+    },
+    {
+      q: 'Who climbs better?',
+      options: ['Ainhoa', 'Bittor'],
+      why: 'Ainhoa. I just hold the rope and say it was my plan.',
+    },
+    {
+      q: 'Which superpower would I pick?',
+      options: ['Teleportation', 'Stopping time', 'Flying', 'Invisibility'],
+      why: 'Teleportation. Travel without the queues.',
+    },
+    {
+      q: 'Which seat do I choose on a plane?',
+      options: ['Window', 'Aisle', 'Middle'],
+      why: 'Window, to keep colouring in the world map.',
+    },
+    {
+      q: 'Driver or co-pilot?',
+      options: ['Driver, always', 'Co-pilot', 'Whoever is less tired'],
+      why: 'Driver, always. I like to be in control.',
+    },
+    {
+      q: 'Mountain bike or road bike?',
+      options: ['Mountain bike (MTB)', 'Road bike'],
+      why: 'MTB. Off the tarmac and up the mountain.',
+    },
+    {
+      q: 'Cheesecake or cookies?',
+      options: ['Cheesecake', 'Cookies'],
+      why: 'Cheesecake. The sweet tooth has taste.',
+    },
+    {
+      q: 'Giving gifts or receiving them?',
+      options: ['Giving', 'Receiving'],
+      why: 'Giving. Seeing the face when they open it is the best part.',
     },
   ] satisfies QuizQuestion[],
 }
