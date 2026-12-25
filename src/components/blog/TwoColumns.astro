@@ -1,0 +1,23 @@
+---
+/**
+ * Two equal columns from `md` up (stacked below): the first child on the left,
+ * the second on the right. Meant for a <PhotoSlot> next to a list. Set
+ * `reverse` to swap sides without changing the source order (and so the
+ * stacked order on mobile).
+ */
+interface Props {
+  reverse?: boolean
+}
+
+const { reverse = false } = Astro.props
+---
+
+<div
+  class:list={[
+    'my-8 grid items-center gap-6 md:grid-cols-2 md:gap-10',
+    '[&_figure]:my-0 [&_ul]:my-0 [&_ol]:my-0',
+    reverse && 'md:[&>*:first-child]:order-2',
+  ]}
+>
+  <slot />
+</div>

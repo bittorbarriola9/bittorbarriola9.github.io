@@ -49,12 +49,11 @@ const item = {
       )}
     </div>
     <div class="flex flex-1 flex-col gap-1.5 p-3.5">
-      <p class="bento-label text-primary/80">{label}</p>
       <h2 class="group-hover:text-primary text-[0.95rem] leading-snug font-semibold tracking-tight transition-colors">
         {title}
       </h2>
-      {(time || servings) && (
-        <p class="text-muted-foreground mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 text-xs">
+      <div class="text-muted-foreground mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pt-1.5 text-xs">
+        <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
           {time && (
             <span class="inline-flex items-center gap-1">
               <Icon name="alarm-clock" class="size-3.5" />
@@ -68,7 +67,8 @@ const item = {
             </span>
           )}
         </p>
-      )}
+        <p class="bento-label text-primary/80 ml-auto">{label}</p>
+      </div>
     </div>
   </a>
 )}

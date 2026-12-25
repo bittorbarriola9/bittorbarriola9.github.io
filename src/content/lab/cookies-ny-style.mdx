@@ -11,16 +11,53 @@ category: dessert
 tags: []
 ---
 
+import LangSwitch from '../../components/blog/LangSwitch.astro'
+import Lang from '../../components/blog/Lang.astro'
 import PhotoSlot from '../../components/blog/PhotoSlot.astro'
+import TwoColumns from '../../components/blog/TwoColumns.astro'
 
+<LangSwitch>
+
+<Lang code="en">
 ## Ingredients
 
+<TwoColumns>
+
+<PhotoSlot n={1} alt="" note="Ingredients" />
+
 -
+
+</TwoColumns>
 
 ## Steps
 
 1.
 
-<PhotoSlot n={1} alt="" note="" />
+<PhotoSlot n={2} alt="" note="" />
 
 ## Notes
+
+</Lang>
+
+<Lang code="es">
+## Ingredientes
+
+<TwoColumns>
+
+<PhotoSlot n={1} alt="" note="Ingredients" />
+
+-
+
+</TwoColumns>
+
+## Pasos
+
+1.
+
+<PhotoSlot n={2} alt="" note="" />
+
+## Notas
+
+</Lang>
+
+</LangSwitch>

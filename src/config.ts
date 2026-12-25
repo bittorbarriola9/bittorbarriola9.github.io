@@ -74,10 +74,10 @@ export const PAGES = {
 
 /** Labels for the `category` field of recipes. */
 export const LAB_CATEGORIES = {
-  starter: { label: 'Entrante' },
-  main: { label: 'Principal' },
-  dessert: { label: 'Postre' },
-  other: { label: 'Otros' },
+  starter: { label: 'Starter' },
+  main: { label: 'Main' },
+  dessert: { label: 'Dessert' },
+  other: { label: 'Other' },
 } as const
 
 /** Labels for the `kind` field of Lab entries. */
