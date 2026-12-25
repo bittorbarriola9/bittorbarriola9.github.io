@@ -1,0 +1,270 @@
+---
+import { getCollection } from 'astro:content'
+import { Icon, chipClass } from '@terrazzo/ui'
+import { isListedPost } from '@terrazzo/blog'
+import PageLayout from '../../layouts/PageLayout.astro'
+import { getPostPhotos } from '../../lib/postPhotos.ts'
+import LabCard from '../../components/LabCard.astro'
+import { LAB_CATEGORIES, LAB_KINDS, PAGES } from '../../config.ts'
+
+const entries = (await getCollection('lab', isListedPost)).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+)
+
+const kindsInUse = new Set(entries.map((entry) => entry.data.kind))
+const lower = (text: string) => text.toLowerCase()
+
+// Each entry: the label on its card, the filter chips it answers to, and the
+// text the search box looks at.
+const items = entries.map((entry) => {
+  const { kind, category, tags, title, description } = entry.data
+  const label =
+    kind === 'recipe'
+      ? LAB_CATEGORIES[category ?? 'other'].label
+      : LAB_KINDS[kind].label
+  const filters = new Set(
+    [
+      ...(kindsInUse.size > 1 ? [LAB_KINDS[kind].plural] : []),
+      label,
+      ...tags,
+    ].map(lower),
+  )
+  return {
+    entry,
+    cover: entry.data.heroImage ?? getPostPhotos(entry, 'lab').hero,
+    label,
+    filters: [...filters],
+    search: lower([title, description, label, ...tags].join(' ')),
+  }
+})
+
+// Chips: types first (when there is more than one), then categories in the
+// order they are defined, then the remaining tags by popularity.
+const labels = new Map<string, string>()
+const counts = new Map<string, number>()
+for (const { entry, label, filters } of items) {
+  const names = [LAB_KINDS[entry.data.kind].plural, label, ...entry.data.tags]
+  for (const name of names) labels.set(lower(name), name)
+  for (const id of filters) counts.set(id, (counts.get(id) ?? 0) + 1)
+}
+const rank = (id: string) => {
+  const plurals = Object.values(LAB_KINDS).map((kind) => lower(kind.plural))
+  const categories = [
+    ...Object.values(LAB_CATEGORIES).map((c) => lower(c.label)),
+    ...Object.values(LAB_KINDS).map((kind) => lower(kind.label)),
+  ]
+  if (plurals.includes(id)) return 0
+  if (categories.includes(id)) return 1
+  return 2
+}
+const chips = [...counts]
+  .map(([id, count]) => ({ id, label: labels.get(id) ?? id, count }))
+  .sort(
+    (a, b) =>
+      rank(a.id) - rank(b.id) ||
+      (rank(a.id) === 2 ? b.count - a.count : 0) ||
+      a.label.localeCompare(b.label),
+  )
+
+const toggle =
+  'inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none not-aria-pressed:hover:bg-accent not-aria-pressed:hover:text-accent-foreground aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-sm'
+const layouts = [
+  { value: 'grid', label: 'Grid', icon: 'layout-grid' },
+  { value: 'list', label: 'List', icon: 'list' },
+  { value: 'compact', label: 'Compact', icon: 'rows' },
+] as const
+---
+
+<PageLayout title={PAGES.lab.title} description={PAGES.lab.description}>
+  <Fragment slot="header">
+    <h1 class="scroll-m-20 text-center text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-6xl">
+      {PAGES.lab.title}
+    </h1>
+    <p class="text-muted-foreground mt-3 text-center text-base">
+      Where I try things out: the kitchen, the workbench and the keyboard
+    </p>
+  </Fragment>
+
+  {entries.length === 0 ? (
+    <p class="text-muted-foreground text-center">Nothing in the lab yet.</p>
+  ) : (
+    <lab-explorer class="flex flex-col gap-6">
+      <div class="flex flex-wrap items-center gap-3">
+        <label class="relative block min-w-52 flex-1">
+          <span class="sr-only">Search the lab</span>
+          <Icon
+            name="search"
+            class="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
+          />
+          <input
+            type="search"
+            placeholder="Search"
+            data-search
+            class="border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:ring-ring h-11 w-full rounded-md border py-2 pr-3 pl-9 text-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+          />
+        </label>
+        <div
+          role="group"
+          aria-label="Layout"
+          class="border-border bg-muted/40 ml-auto inline-flex rounded-md border p-0.5"
+        >
+          {layouts.map(({ value, label, icon }) => (
+            <button
+              type="button"
+              class={toggle}
+              data-layout={value}
+              aria-pressed={value === 'grid'}
+              aria-label={label}
+              title={label}
+            >
+              <Icon name={icon} class="size-4 sm:size-3.5" />
+              <span class="sr-only sm:not-sr-only">{label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {chips.length > 1 && (
+        <div
+          class="flex gap-2 overflow-x-auto pb-1 [&>*]:shrink-0"
+          role="group"
+          aria-label="Quick filters"
+        >
+          {chips.map(({ id, label, count }) => (
+            <button
+              type="button"
+              class={chipClass}
+              data-chip={id}
+              aria-pressed="false"
+            >
+              {label}
+              <span class="tabular-nums opacity-60">{count}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div
+        data-view="grid"
+        class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"
+      >
+        {items.map((item) => (
+          <LabCard layout="grid" {...item} />
+        ))}
+      </div>
+      <div data-view="list" class="flex flex-col" hidden>
+        {items.map((item) => (
+          <LabCard layout="list" {...item} />
+        ))}
+      </div>
+      <div data-view="compact" class="flex flex-col" hidden>
+        {items.map((item) => (
+          <LabCard layout="compact" {...item} />
+        ))}
+      </div>
+
+      <p class="text-muted-foreground text-center text-sm" data-empty hidden>
+        Nothing matches these filters.
+        <button type="button" class="text-primary hover:underline" data-clear>
+          Clear filters
+        </button>
+      </p>
+    </lab-explorer>
+  )}
+</PageLayout>
+
+<script>
+  const LAYOUTS = ['grid', 'list', 'compact']
+
+  class LabExplorer extends HTMLElement {
+    connectedCallback() {
+      const search = this.querySelector<HTMLInputElement>('[data-search]')!
+      const chips = [...this.querySelectorAll<HTMLElement>('[data-chip]')]
+      const views = [...this.querySelectorAll<HTMLElement>('[data-view]')]
+      const buttons = [...this.querySelectorAll<HTMLElement>('[data-layout]')]
+      const items = [...this.querySelectorAll<HTMLElement>('[data-lab-item]')]
+      const empty = this.querySelector<HTMLElement>('[data-empty]')!
+
+      const params = new URLSearchParams(location.search)
+      const layoutParam = params.get('layout') ?? ''
+      const tagParam = params.get('tag') ?? ''
+      const state = {
+        layout: LAYOUTS.includes(layoutParam) ? layoutParam : 'grid',
+        search: params.get('search') ?? '',
+        chip: chips.some((chip) => chip.dataset.chip === tagParam)
+          ? tagParam
+          : '',
+      }
+      search.value = state.search
+
+      const render = () => {
+        const query = state.search.trim().toLowerCase()
+        let visible = 0
+        for (const item of items) {
+          const show =
+            (!query || item.dataset.search!.includes(query)) &&
+            (!state.chip ||
+              item.dataset.filters!.split('|').includes(state.chip))
+          item.hidden = !show
+          if (
+            show &&
+            item.closest<HTMLElement>('[data-view]')?.dataset.view ===
+              state.layout
+          )
+            visible++
+        }
+        for (const view of views)
+          view.hidden = view.dataset.view !== state.layout
+        for (const button of buttons)
+          button.setAttribute(
+            'aria-pressed',
+            String(button.dataset.layout === state.layout),
+          )
+        for (const chip of chips)
+          chip.setAttribute(
+            'aria-pressed',
+            String(chip.dataset.chip === state.chip),
+          )
+        empty.hidden = visible > 0
+
+        const query2 = new URLSearchParams(location.search)
+        const set = (key: string, value: string, fallback: string) =>
+          value && value !== fallback
+            ? query2.set(key, value)
+            : query2.delete(key)
+        set('layout', state.layout, 'grid')
+        set('search', state.search.trim(), '')
+        set('tag', state.chip, '')
+        const qs = query2.toString()
+        history.replaceState(
+          history.state,
+          '',
+          `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`,
+        )
+      }
+
+      this.addEventListener('click', (event) => {
+        const target = (event.target as Element).closest<HTMLElement>('button')
+        if (!target || !this.contains(target)) return
+        if (target.dataset.layout) state.layout = target.dataset.layout
+        else if (target.dataset.chip)
+          state.chip =
+            state.chip === target.dataset.chip ? '' : target.dataset.chip
+        else if (target.hasAttribute('data-clear')) {
+          state.chip = ''
+          state.search = ''
+          search.value = ''
+        } else return
+        render()
+      })
+      search.addEventListener('input', () => {
+        state.search = search.value
+        render()
+      })
+      render()
+    }
+  }
+
+  if (!customElements.get('lab-explorer'))
+    customElements.define('lab-explorer', LabExplorer)
+</script>

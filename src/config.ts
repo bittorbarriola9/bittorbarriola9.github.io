@@ -46,6 +46,7 @@ export const NAV = [
   { label: 'About', href: '/about/' },
   { label: 'Journey', href: '/journey/' },
   { label: 'Journal', href: '/blog/' },
+  { label: 'Lab', href: '/lab/' },
 ]
 
 export const PAGES = {
@@ -64,4 +65,25 @@ export const PAGES = {
     description:
       'Notes on tech, AI, product, side projects, and sports stories.',
   },
+  lab: {
+    title: 'Lab',
+    description:
+      'My experiments outside the day job: recipes from the kitchen, things I build with my hands, and small apps.',
+  },
 }
+
+/** Labels for the `category` field of recipes. */
+export const LAB_CATEGORIES = {
+  starter: { label: 'Entrante' },
+  main: { label: 'Principal' },
+  dessert: { label: 'Postre' },
+  other: { label: 'Otros' },
+} as const
+
+/** Labels for the `kind` field of Lab entries. */
+export const LAB_KINDS = {
+  recipe: { label: 'Recipe', plural: 'Recipes', icon: 'utensils' },
+  build: { label: 'Build', plural: 'Builds', icon: 'layers' },
+  app: { label: 'App', plural: 'Apps', icon: 'terminal' },
+  other: { label: 'Experiment', plural: 'Experiments', icon: 'spark' },
+} as const

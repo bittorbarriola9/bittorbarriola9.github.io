@@ -1,0 +1,142 @@
+---
+import { withBase } from '@terrazzo/ui'
+import { render, type CollectionEntry } from 'astro:content'
+import { ShareMenu } from '@terrazzo/blog'
+import { blogPostingJsonLd, ogImageUrl } from '@terrazzo/seo'
+import PageLayout from './PageLayout.astro'
+import PhotoCarousel from '../components/blog/PhotoCarousel.astro'
+import PhotoLightbox from '../components/blog/PhotoLightbox.astro'
+import { getPostPhotos } from '../lib/postPhotos.ts'
+import { LAB_CATEGORIES, LAB_KINDS, PAGES, SITE } from '../config.ts'
+
+interface Props {
+  entry: CollectionEntry<'lab'>
+}
+
+const { entry } = Astro.props
+const { Content } = await render(entry)
+const { data } = entry
+const photos = getPostPhotos(entry, 'lab')
+const heroImage = data.heroImage ?? photos.hero
+// Read by <PhotoSlot n={…} /> while the body renders.
+Astro.locals.postPhotos = photos.byNumber
+const site = Astro.site!
+const modified = data.updatedDate ?? data.pubDate
+const url = new URL(withBase(`/lab/${entry.id}/`), site).href
+const image = heroImage
+  ? new URL(withBase(heroImage), site).href
+  : ogImageUrl(site, `lab/${entry.id}`)
+const facts = [
+  { label: 'Time', value: data.time },
+  { label: 'Serves', value: data.servings },
+  { label: 'Level', value: data.difficulty },
+].filter((fact) => fact.value)
+const longDate = (date: Date) =>
+  date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
+---
+
+<PageLayout
+  title={data.title}
+  description={data.description}
+  image={image}
+  type="article"
+  publishedTime={data.pubDate}
+  modifiedTime={modified}
+  author={SITE.author}
+  jsonLd={[
+    blogPostingJsonLd({
+      site: new URL(withBase('/'), site),
+      title: data.title,
+      description: data.description,
+      url,
+      datePublished: data.pubDate,
+      dateModified: modified,
+      author: SITE.author,
+      image,
+    }),
+  ]}
+>
+  <Fragment slot="header">
+    <nav aria-label="Breadcrumb" class="text-muted-foreground mb-4 text-sm">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li>
+          <a href={withBase('/')} class="hover:text-primary transition-colors">
+            Home
+          </a>
+        </li>
+        <li aria-hidden="true">›</li>
+        <li>
+          <a
+            href={withBase('/lab/')}
+            class="hover:text-primary transition-colors"
+          >
+            {PAGES.lab.title}
+          </a>
+        </li>
+        <li aria-hidden="true">›</li>
+        <li class="text-foreground" aria-current="page">
+          {data.title}
+        </li>
+      </ol>
+    </nav>
+    <div class="flex items-start justify-between gap-4 border-b pb-2">
+      <h1 class="scroll-m-20 text-3xl font-semibold tracking-tight">
+        {data.title}
+      </h1>
+      <div class="shrink-0 pt-1">
+        <ShareMenu title={data.title} url={url} />
+      </div>
+    </div>
+    <div class="text-muted-foreground mt-4 flex flex-wrap items-center gap-3 text-sm">
+      <span>
+        {data.kind === 'recipe'
+          ? LAB_CATEGORIES[data.category ?? 'other'].label
+          : LAB_KINDS[data.kind].label}
+      </span>
+      <span aria-hidden="true">·</span>
+      <time datetime={data.pubDate.toISOString()}>
+        {longDate(data.pubDate)}
+      </time>
+      {data.updatedDate && (
+        <>
+          <span aria-hidden="true">·</span>
+          <span>Updated {longDate(data.updatedDate)}</span>
+        </>
+      )}
+    </div>
+    {facts.length > 0 && (
+      <dl class="mt-4 flex flex-wrap gap-x-8 gap-y-2">
+        {facts.map(({ label, value }) => (
+          <div>
+            <dt class="bento-label">{label}</dt>
+            <dd class="text-foreground mt-0.5 text-sm font-medium">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+    {data.tags.length > 0 && (
+      <div class="mt-3 flex flex-wrap gap-2">
+        {data.tags.map((tag) => (
+          <span class="bg-secondary text-secondary-foreground rounded-md px-2 py-0.5 text-xs">
+            {tag}
+          </span>
+        ))}
+      </div>
+    )}
+  </Fragment>
+
+  <PhotoLightbox>
+    <article class="prose max-w-none">
+      <Content />
+    </article>
+    <PhotoCarousel
+      photos={photos.carousel.map((src) => ({ src }))}
+      title="📸 More photos"
+    />
+  </PhotoLightbox>
+</PageLayout>

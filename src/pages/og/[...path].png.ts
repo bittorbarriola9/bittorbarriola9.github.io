@@ -31,6 +31,15 @@ export const getStaticPaths = (async () => {
       eyebrow: post.data.series?.title ?? PAGES.blog.title,
     })
   }
+  const labEntries = await getCollection('lab', isListedPost)
+  for (const entry of labEntries) {
+    images.push({
+      path: `lab/${entry.id}`,
+      title: entry.data.title,
+      description: entry.data.description,
+      eyebrow: PAGES.lab.title,
+    })
+  }
   for (const { tag, slug } of getAllTags(posts.map(toBlogPostSummary))) {
     images.push({
       path: `blog/tags/${slug}`,

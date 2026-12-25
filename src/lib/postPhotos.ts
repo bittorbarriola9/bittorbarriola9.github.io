@@ -1,5 +1,6 @@
 /**
- * Photos for a blog post, picked up by convention (build time only):
+ * Photos for a blog post or Lab entry, picked up by convention (build time
+ * only). Blog posts use public/images/blogs/, Lab entries public/images/lab/:
  *
  *   public/images/blogs/<post-file>/<post-file>-000.jpg  → cover (heroImage)
  *   …-001, -002, …  → inline, one per <PhotoSlot n={…} /> in the post
@@ -13,6 +14,8 @@ import sharp from 'sharp'
 import { toBlogPostSummary, type BlogPostSummary } from '@terrazzo/blog'
 
 type BlogEntry = CollectionEntry<'blog'>
+type PhotoEntry = BlogEntry | CollectionEntry<'lab'>
+type PhotoSource = 'blogs' | 'lab'
 
 export interface PostPhotos {
   hero?: string
@@ -24,7 +27,10 @@ export interface PostPhotos {
 
 const IMAGE = /\.(avif|gif|jpe?g|png|webp)$/i
 
-export function getPostPhotos(entry: BlogEntry): PostPhotos {
+export function getPostPhotos(
+  entry: PhotoEntry,
+  source: PhotoSource = 'blogs',
+): PostPhotos {
   const folder = entry.filePath
     ? basename(entry.filePath, extname(entry.filePath))
     : entry.id
@@ -32,7 +38,7 @@ export function getPostPhotos(entry: BlogEntry): PostPhotos {
 
   let files: string[] = []
   try {
-    files = readdirSync(join(process.cwd(), 'public/images/blogs', folder))
+    files = readdirSync(join(process.cwd(), 'public/images', source, folder))
   } catch {
     // No folder yet: the post simply has no photos.
   }
@@ -44,7 +50,7 @@ export function getPostPhotos(entry: BlogEntry): PostPhotos {
       found.push({
         n: Number(match[1]),
         part: Number(match[2] ?? 0),
-        src: `/images/blogs/${folder}/${file}`,
+        src: `/images/${source}/${folder}/${file}`,
       })
   }
   const byNumber: Record<number, string[]> = {}

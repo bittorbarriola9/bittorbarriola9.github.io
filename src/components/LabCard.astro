@@ -1,0 +1,140 @@
+---
+import { Icon, withBase } from '@terrazzo/ui'
+import type { CollectionEntry } from 'astro:content'
+import { LAB_KINDS } from '../config.ts'
+
+interface Props {
+  entry: CollectionEntry<'lab'>
+  /** Cover image: `heroImage`, or the -000 photo in public/images/lab/. */
+  cover?: string
+  layout: 'grid' | 'list' | 'compact'
+  /** Category for recipes, type for everything else. */
+  label: string
+  /** Lowercase filter ids this entry belongs to. */
+  filters: string[]
+  /** Lowercase text the search box matches against. */
+  search: string
+}
+
+const { entry, cover, layout, label, filters, search } = Astro.props
+const { title, heroAlt, kind, time, servings } = entry.data
+const href = withBase(`/lab/${entry.id}/`)
+const fallbackIcon = LAB_KINDS[kind].icon
+const item = {
+  'data-lab-item': '',
+  'data-filters': filters.join('|'),
+  'data-search': search,
+}
+---
+
+{layout === 'grid' && (
+  <a {...item} href={href} class="bento-tile group flex h-full flex-col">
+    <div class="bg-secondary/45 relative aspect-[4/3] overflow-hidden border-b">
+      {cover ? (
+        <img
+          src={withBase(cover)}
+          alt={heroAlt ?? ''}
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+      ) : (
+        <div class="from-primary/15 via-secondary/40 to-card flex h-full items-center justify-center bg-gradient-to-br">
+          <Icon
+            name={fallbackIcon}
+            class="text-primary/60 size-9"
+            strokeWidth={1.5}
+          />
+        </div>
+      )}
+    </div>
+    <div class="flex flex-1 flex-col gap-1.5 p-3.5">
+      <p class="bento-label text-primary/80">{label}</p>
+      <h2 class="group-hover:text-primary text-[0.95rem] leading-snug font-semibold tracking-tight transition-colors">
+        {title}
+      </h2>
+      {(time || servings) && (
+        <p class="text-muted-foreground mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 text-xs">
+          {time && (
+            <span class="inline-flex items-center gap-1">
+              <Icon name="alarm-clock" class="size-3.5" />
+              {time}
+            </span>
+          )}
+          {servings && (
+            <span class="inline-flex items-center gap-1">
+              <Icon name="users" class="size-3.5" />
+              {servings}
+            </span>
+          )}
+        </p>
+      )}
+    </div>
+  </a>
+)}
+
+{layout === 'list' && (
+  <a
+    {...item}
+    href={href}
+    class="border-border/60 group hover:bg-foreground/[0.03] -mx-2 flex items-center gap-4 rounded-md border-b px-2 py-3 transition-colors last:border-b-0"
+  >
+    <div class="bg-secondary/45 size-16 shrink-0 overflow-hidden rounded-md border sm:size-20">
+      {cover ? (
+        <img
+          src={withBase(cover)}
+          alt={heroAlt ?? ''}
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover"
+        />
+      ) : (
+        <div class="from-primary/15 via-secondary/40 to-card flex h-full items-center justify-center bg-gradient-to-br">
+          <Icon
+            name={fallbackIcon}
+            class="text-primary/60 size-6"
+            strokeWidth={1.5}
+          />
+        </div>
+      )}
+    </div>
+    <div class="min-w-0 flex-1">
+      <p class="bento-label text-primary/80">{label}</p>
+      <h2 class="group-hover:text-primary mt-1 text-base font-semibold tracking-tight transition-colors">
+        {title}
+      </h2>
+      {(time || servings) && (
+        <p class="text-muted-foreground mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+          {time && (
+            <span class="inline-flex items-center gap-1">
+              <Icon name="alarm-clock" class="size-3.5" />
+              {time}
+            </span>
+          )}
+          {servings && (
+            <span class="inline-flex items-center gap-1">
+              <Icon name="users" class="size-3.5" />
+              {servings}
+            </span>
+          )}
+        </p>
+      )}
+    </div>
+  </a>
+)}
+
+{layout === 'compact' && (
+  <a
+    {...item}
+    href={href}
+    class="border-border/40 group hover:border-foreground/15 grid grid-cols-[5.5rem_minmax(0,1fr)_auto] items-baseline gap-3 border-b py-2.5 transition-colors last:border-b-0 sm:grid-cols-[7rem_minmax(0,1fr)_auto]"
+  >
+    <span class="bento-label text-primary/80">{label}</span>
+    <h2 class="group-hover:text-primary truncate text-sm font-medium tracking-tight transition-colors">
+      {title}
+    </h2>
+    <span class="text-muted-foreground font-mono text-xs tabular-nums">
+      {[time, servings].filter(Boolean).join(' · ')}
+    </span>
+  </a>
+)}

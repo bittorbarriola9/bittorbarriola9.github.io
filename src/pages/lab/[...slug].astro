@@ -1,0 +1,17 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content'
+import { isListedPost } from '@terrazzo/blog'
+import LabEntryLayout from '../../layouts/LabEntryLayout.astro'
+
+export async function getStaticPaths() {
+  const entries = await getCollection('lab', isListedPost)
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }))
+}
+
+const { entry } = Astro.props as { entry: CollectionEntry<'lab'> }
+---
+
+<LabEntryLayout entry={entry} />
