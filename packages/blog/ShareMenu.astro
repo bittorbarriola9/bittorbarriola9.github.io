@@ -10,9 +10,15 @@ interface Props {
   title: string
   /** Absolute URL to share. */
   url: string
+  /**
+   * PDF to download, by language code. When the page has a language switch
+   * (`[data-lang-tab]`) the active language's file is used, else the first.
+   */
+  pdf?: Record<string, string>
 }
 
-const { title, url } = Astro.props
+const { title, url, pdf } = Astro.props
+const pdfLangs = pdf ? Object.keys(pdf) : []
 const encoded = encodeURIComponent(url)
 const menuId = 'share-menu'
 const item =
@@ -62,6 +68,17 @@ const item =
       </svg>
       Share on LinkedIn
     </a>
+    {pdf && pdfLangs.length > 0 && (
+      <a
+        role="menuitem"
+        class={item}
+        href={pdf[pdfLangs[0]]}
+        data-pdf={JSON.stringify(pdf)}
+        download
+      >
+        <Icon name="download" /> Download PDF
+      </a>
+    )}
     <button type="button" role="menuitem" class={item} data-native hidden>
       <Icon name="ellipsis" /> Other app
     </button>
@@ -85,6 +102,19 @@ const item =
       const native = menu.querySelector<HTMLElement>('[data-native]')
       if (native && 'share' in navigator) native.hidden = false
 
+      // Point "Download PDF" at the language currently shown on the page.
+      const pdfLink = menu.querySelector<HTMLAnchorElement>('[data-pdf]')
+      const pickPdf = () => {
+        if (!pdfLink) return
+        const files: Record<string, string> = JSON.parse(
+          pdfLink.dataset.pdf ?? '{}',
+        )
+        const active = document
+          .querySelector('[data-lang-tab][aria-selected="true"]')
+          ?.getAttribute('data-lang-tab')
+        pdfLink.href = files[active ?? ''] ?? Object.values(files)[0]
+      }
+
       // The menu sits in the top layer, so place it under the trigger by hand.
       menu.addEventListener('toggle', (event) => {
         if ((event as ToggleEvent).newState !== 'open') return
@@ -92,6 +122,7 @@ const item =
         menu.style.position = 'fixed'
         menu.style.top = `${box.bottom + 4}px`
         menu.style.left = `${Math.max(16, box.right - menu.offsetWidth + 6)}px`
+        pickPdf()
         items()[0]?.focus()
       })
 

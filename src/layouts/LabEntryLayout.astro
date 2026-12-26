@@ -7,6 +7,7 @@ import PageLayout from './PageLayout.astro'
 import PhotoCarousel from '../components/blog/PhotoCarousel.astro'
 import PhotoLightbox from '../components/blog/PhotoLightbox.astro'
 import { getPostPhotos } from '../lib/postPhotos.ts'
+import { recipePdfLangs } from '../lib/recipe/build.ts'
 import { LAB_CATEGORIES, LAB_KINDS, PAGES, SITE } from '../config.ts'
 
 interface Props {
@@ -26,6 +27,16 @@ const url = new URL(withBase(`/lab/${entry.id}/`), site).href
 const image = heroImage
   ? new URL(withBase(heroImage), site).href
   : ogImageUrl(site, `lab/${entry.id}`)
+const pdfLangs = recipePdfLangs(entry)
+const pdf =
+  pdfLangs.length > 0
+    ? Object.fromEntries(
+        pdfLangs.map((lang) => [
+          lang,
+          withBase(`/lab/pdf/${lang}/${entry.id}.pdf`),
+        ]),
+      )
+    : undefined
 const facts = [
   { label: 'Time', value: data.time },
   { label: 'Serves', value: data.servings },
@@ -89,7 +100,7 @@ const longDate = (date: Date) =>
         {data.title}
       </h1>
       <div class="shrink-0 pt-1">
-        <ShareMenu title={data.title} url={url} />
+        <ShareMenu title={data.title} url={url} pdf={pdf} />
       </div>
     </div>
     <div class="text-muted-foreground mt-4 flex flex-wrap items-center gap-3 text-sm">

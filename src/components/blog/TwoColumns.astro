@@ -1,7 +1,9 @@
 ---
 /**
- * Two equal columns from `md` up (stacked below): the first child on the left,
- * the second on the right. Meant for a <PhotoSlot> next to a list. Set
+ * Two columns from `md` up (stacked below): the first child (meant for a
+ * <PhotoSlot>) on the left, everything after it on the right, however many
+ * pieces that is: a list, or several `###` groups each with its own list.
+ * The photo stays in view while a long right column scrolls past. Set
  * `reverse` to swap sides without changing the source order (and so the
  * stacked order on mobile).
  */
@@ -14,9 +16,17 @@ const { reverse = false } = Astro.props
 
 <div
   class:list={[
-    'my-8 grid items-center gap-6 md:grid-cols-2 md:gap-10',
+    'my-8 grid gap-6 md:grid-cols-2 md:gap-x-10 md:gap-y-0',
+    // The photo spans every row; the last row (1fr) soaks up any extra height.
+    'md:grid-rows-[repeat(39,auto)_1fr]',
     '[&_figure]:my-0 [&_ul]:my-0 [&_ol]:my-0',
-    reverse && 'md:[&>*:first-child]:order-2',
+    'md:[&>*:first-child]:row-[1/-1] md:[&>*:first-child]:sticky md:[&>*:first-child]:top-24 md:[&>*:first-child]:self-start',
+    'md:[&>*:nth-child(2)]:mt-0',
+    // Just a photo and one list: one row, both centered against each other.
+    'md:[&:not(:has(>:nth-child(3)))]:grid-rows-1 md:[&:not(:has(>:nth-child(3)))]:items-center md:[&:not(:has(>:nth-child(3)))>*:first-child]:static md:[&:not(:has(>:nth-child(3)))>*:first-child]:self-center',
+    reverse
+      ? 'md:[&>*:first-child]:col-start-2 md:[&>*:not(:first-child)]:col-start-1'
+      : 'md:[&>*:first-child]:col-start-1 md:[&>*:not(:first-child)]:col-start-2',
   ]}
 >
   <slot />
