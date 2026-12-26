@@ -1,0 +1,63 @@
+---
+title: '000-Example'
+description: 'A recipe for testing.'
+pubDate: 2026-12-25
+draft: true
+kind: recipe
+category: main
+time: '40 min'
+servings: '4 people'
+difficulty: 'Easy'
+tags: [exampletag1, exampletag2]
+---
+
+import LangSwitch from '../../components/blog/LangSwitch.astro'
+import Lang from '../../components/blog/Lang.astro'
+import PhotoSlot from '../../components/blog/PhotoSlot.astro'
+import TwoColumns from '../../components/blog/TwoColumns.astro'
+
+<LangSwitch>
+
+<Lang code="en">
+## Ingredients
+
+<TwoColumns>
+
+<PhotoSlot n={1} alt="" note="Ingredients" />
+
+-
+
+</TwoColumns>
+
+## Steps
+
+1.
+
+<PhotoSlot n={2} alt="" note="" />
+
+## Notes
+
+</Lang>
+
+<Lang code="es">
+## Ingredientes
+
+<TwoColumns>
+
+<PhotoSlot n={1} alt="" note="Ingredients" />
+
+-
+
+</TwoColumns>
+
+## Pasos
+
+1.
+
+<PhotoSlot n={2} alt="" note="" />
+
+## Notas
+
+</Lang>
+
+</LangSwitch>
