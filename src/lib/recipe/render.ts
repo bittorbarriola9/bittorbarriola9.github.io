@@ -1,6 +1,11 @@
 import PDFDocument from 'pdfkit'
 import QRCode from 'qrcode'
-import { parseInline, pdfSafe, type RecipeBlock } from './parse.ts'
+import {
+  parseInline,
+  pdfSafe,
+  type RecipeBlock,
+  type RecipeColumn,
+} from './parse.ts'
 import type { PdfPhoto } from './photo.ts'
 
 const INK = '#1a1a1a'
@@ -27,6 +32,8 @@ const CHEF_H = 84
 export type RecipeDoc = {
   lang: string
   title: string
+  /** Title in the PDF metadata (viewer tab); defaults to `title`. */
+  documentTitle?: string
   /** Small line under the title, e.g. "Main". */
   kicker: string
   description?: string
@@ -61,7 +68,8 @@ export function renderRecipe(
   recipe: RecipeDoc,
   { accent = DEFAULT_ACCENT }: RecipeRenderOptions = {},
 ): Promise<Uint8Array<ArrayBuffer>> {
-  const doc = new PDFDocument({
+  // `let`: measure() swaps in a scratch document while sizing a column.
+  let doc = new PDFDocument({
     size: 'A4',
     margins: {
       top: MARGIN,
@@ -72,7 +80,7 @@ export function renderRecipe(
     bufferPages: true,
     lang: recipe.lang,
     info: {
-      Title: pdfSafe(recipe.title),
+      Title: pdfSafe(recipe.documentTitle ?? recipe.title),
       Author: recipe.author,
       Subject: recipe.description ? pdfSafe(recipe.description) : undefined,
       Keywords: recipe.tags.join(', ') || undefined,
@@ -90,9 +98,12 @@ export function renderRecipe(
   const bottom = () => doc.page.height - MARGIN - FOOTER
   const chipFill = tint(accent, 0.9)
 
+  /** While a row of columns is drawn it was already checked to fit, so no page breaks. */
+  let locked = false
+
   /** Starts a new page when fewer than `height` points are left. */
   const ensure = (height: number) => {
-    if (doc.y + height > bottom()) doc.addPage()
+    if (!locked && doc.y + height > bottom()) doc.addPage()
   }
 
   /** Photos laid out in one row of equal height inside a box; returns the bottom y. */
@@ -194,14 +205,14 @@ export function renderRecipe(
   }
 
   /** Group title inside a section (`###`): accent text, no rule. */
-  const subheading = (label: string) => {
+  const subheading = (label: string, x = MARGIN, w = width) => {
     ensure(44)
     doc.y += 6
     doc
       .font(BOLD)
       .fontSize(10.5)
       .fillColor(INK)
-      .text(pdfSafe(label), MARGIN, doc.y, { width })
+      .text(pdfSafe(label), x, doc.y, { width: w })
     doc.y += 4
   }
 
@@ -215,22 +226,22 @@ export function renderRecipe(
     }
   }
 
-  const steps = (items: string[], start: number) => {
+  const steps = (items: string[], start: number, x = MARGIN, w = width) => {
     items.forEach((item, index) => {
       ensure(40)
       const y = doc.y
-      doc.circle(MARGIN + 8, y + 7, 8).fill(accent)
+      doc.circle(x + 8, y + 7, 8).fill(accent)
       doc
         .font(BOLD)
         .fontSize(8.5)
         .fillColor('#ffffff')
-        .text(String(start + index), MARGIN, y + 4, {
+        .text(String(start + index), x, y + 4, {
           width: 16,
           align: 'center',
           lineBreak: false,
         })
       doc.y = y
-      rich(item, MARGIN + 26, width - 26)
+      rich(item, x + 26, w - 26)
       doc.y += 6
     })
   }
@@ -411,79 +422,182 @@ export function renderRecipe(
   doc.on('pageAdded', chefCorner)
   header()
 
-  const blocks = recipe.blocks
-  for (let index = 0; index < blocks.length; index++) {
-    const block = blocks[index]
-    const next = blocks[index + 1]
+  const hasContent = (blocks: RecipeBlock[]): boolean =>
+    blocks.some((block) =>
+      block.type === 'photo'
+        ? (recipe.photos[block.n]?.length ?? 0) > 0
+        : block.type === 'columns'
+          ? block.columns.some((column) => hasContent(column.blocks))
+          : true,
+    )
 
-    if (block.type === 'heading') {
-      // The steps always start on their own page; the first page keeps the
-      // header and the ingredients.
-      const upcoming = blocks.slice(index + 1)
-      const end = upcoming.findIndex(
-        (b) => b.type === 'heading' && b.level <= 2,
-      )
-      const section = end === -1 ? upcoming : upcoming.slice(0, end)
-      if (
-        block.level <= 2 &&
-        section.some((b) => b.type === 'steps') &&
-        doc.y > MARGIN + 1
-      )
-        doc.addPage()
-      if (block.level <= 2) heading(block.text)
-      else subheading(block.text)
-    } else if (block.type === 'paragraph') {
-      ensure(30)
-      rich(block.text, MARGIN, width)
-      doc.y += 6
-    } else if (block.type === 'bullets') {
-      bullets(block.items, MARGIN, width)
-      doc.y += 4
-    } else if (block.type === 'steps') {
-      steps(block.items, block.start)
-      doc.y += 2
-    } else if (block.type === 'photo') {
-      const photos = recipe.photos[block.n]
-      if (!photos || photos.length === 0) continue
-
-      if (photos.length === 1 && next?.type === 'bullets') {
-        // Same layout as the page: photo on the left, the list beside it.
-        const colW = (width - COLUMN_GAP) / 2
-        ensure(Math.min(photoHeight(photos, colW, PHOTO_MAX_H) + 20, 200))
-        doc.y += 6
-        const y = doc.y
-        const photoBottom = photoRow(photos, MARGIN, y, colW, PHOTO_MAX_H)
-        doc.y = y
-        bullets(next.items, MARGIN + colW + COLUMN_GAP, colW)
-        doc.y = Math.max(doc.y, photoBottom) + 8
-        index++
-        continue
-      }
-
-      // Shrink into the space left on the page when that is still a decent
-      // size; otherwise start a new page.
-      const room = bottom() - doc.y - 22
-      if (room < PHOTO_MIN_H) doc.addPage()
-      const maxHeight = Math.min(
-        PHOTO_MAX_H,
-        Math.max(PHOTO_MIN_H, bottom() - doc.y - 22),
-      )
-      ensure(photoHeight(photos, width, maxHeight) + 16)
-      doc.y += 6
-      const photoBottom = photoRow(photos, MARGIN, doc.y, width, maxHeight)
-      doc.y = photoBottom
-      if (block.caption)
-        doc
-          .font(ITALIC)
-          .fontSize(8.5)
-          .fillColor(MUTED)
-          .text(pdfSafe(block.caption), MARGIN, doc.y + 4, {
-            width,
-            align: 'center',
-          })
-      doc.y += 10
+  /** Height `draw` takes, measured on a scratch page so nothing is left behind. */
+  const measure = (draw: () => void): number => {
+    const real = doc
+    doc = new PDFDocument({
+      size: [real.page.width, 20000],
+      margins: { top: 0, bottom: 0, left: 0, right: 0 },
+    })
+    const wasLocked = locked
+    locked = true
+    try {
+      doc.y = 0
+      draw()
+      return doc.y
+    } finally {
+      doc = real
+      locked = wasLocked
     }
   }
+
+  /** A <Columns> row: equal tracks side by side, like the page. */
+  const drawColumns = (all: RecipeColumn[]) => {
+    const columns = all.filter((column) => hasContent(column.blocks))
+    if (columns.length === 0) return
+    const stack = () => {
+      for (const column of columns)
+        drawBlocks(column.blocks, MARGIN, width, false)
+    }
+    if (columns.length === 1) return stack()
+
+    const tracks = columns.reduce((sum, column) => sum + column.span, 0)
+    const track = (width - COLUMN_GAP * (tracks - 1)) / tracks
+    const layout = columns.map((column) => {
+      const w = track * column.span + COLUMN_GAP * (column.span - 1)
+      return {
+        column,
+        w,
+        h: measure(() => drawBlocks(column.blocks, 0, w, true)),
+      }
+    })
+    const rowH = Math.max(...layout.map((item) => item.h))
+    if (rowH > bottom() - MARGIN - 12) return stack()
+
+    ensure(rowH + 12)
+    doc.y += 6
+    const top = doc.y
+    let x = MARGIN
+    locked = true
+    for (const { column, w, h } of layout) {
+      doc.y =
+        top +
+        (column.sticky || column.align === 'start'
+          ? 0
+          : column.align === 'end'
+            ? rowH - h
+            : (rowH - h) / 2)
+      drawBlocks(column.blocks, x, w, true)
+      x += w + COLUMN_GAP
+    }
+    locked = false
+    doc.y = top + rowH + 8
+  }
+
+  /** `nested` is a block list inside a column: no page logic, fixed width. */
+  const drawBlocks = (
+    blocks: RecipeBlock[],
+    x: number,
+    w: number,
+    nested: boolean,
+  ) => {
+    for (let index = 0; index < blocks.length; index++) {
+      const block = blocks[index]
+      const next = blocks[index + 1]
+
+      if (block.type === 'heading') {
+        if (nested) {
+          subheading(block.text, x, w)
+          continue
+        }
+        // The steps always start on their own page; the first page keeps the
+        // header and the ingredients.
+        const upcoming = blocks.slice(index + 1)
+        const end = upcoming.findIndex(
+          (b) => b.type === 'heading' && b.level <= 2,
+        )
+        const section = end === -1 ? upcoming : upcoming.slice(0, end)
+        if (
+          block.level <= 2 &&
+          section.some((b) => b.type === 'steps') &&
+          doc.y > MARGIN + 1
+        )
+          doc.addPage()
+        if (block.level <= 2) heading(block.text)
+        else subheading(block.text)
+      } else if (block.type === 'paragraph') {
+        ensure(30)
+        rich(block.text, x, w)
+        doc.y += 6
+      } else if (block.type === 'bullets') {
+        bullets(block.items, x, w)
+        doc.y += 4
+      } else if (block.type === 'steps') {
+        steps(block.items, block.start, x, w)
+        doc.y += 2
+      } else if (block.type === 'columns') {
+        if (nested) {
+          for (const column of block.columns)
+            drawBlocks(column.blocks, x, w, true)
+        } else drawColumns(block.columns)
+      } else if (block.type === 'photo') {
+        const photos = recipe.photos[block.n]
+        if (!photos || photos.length === 0) continue
+
+        if (nested) {
+          doc.y = photoRow(photos, x, doc.y, w, PHOTO_MAX_H)
+          if (block.caption)
+            doc
+              .font(ITALIC)
+              .fontSize(8.5)
+              .fillColor(MUTED)
+              .text(pdfSafe(block.caption), x, doc.y + 4, {
+                width: w,
+                align: 'center',
+              })
+          continue
+        }
+
+        if (photos.length === 1 && next?.type === 'bullets') {
+          // A photo straight before a list (no <Columns>): same side-by-side.
+          const colW = (width - COLUMN_GAP) / 2
+          ensure(Math.min(photoHeight(photos, colW, PHOTO_MAX_H) + 20, 200))
+          doc.y += 6
+          const y = doc.y
+          const photoBottom = photoRow(photos, MARGIN, y, colW, PHOTO_MAX_H)
+          doc.y = y
+          bullets(next.items, MARGIN + colW + COLUMN_GAP, colW)
+          doc.y = Math.max(doc.y, photoBottom) + 8
+          index++
+          continue
+        }
+
+        // Shrink into the space left on the page when that is still a decent
+        // size; otherwise start a new page.
+        const room = bottom() - doc.y - 22
+        if (room < PHOTO_MIN_H) doc.addPage()
+        const maxHeight = Math.min(
+          PHOTO_MAX_H,
+          Math.max(PHOTO_MIN_H, bottom() - doc.y - 22),
+        )
+        ensure(photoHeight(photos, width, maxHeight) + 16)
+        doc.y += 6
+        const photoBottom = photoRow(photos, MARGIN, doc.y, width, maxHeight)
+        doc.y = photoBottom
+        if (block.caption)
+          doc
+            .font(ITALIC)
+            .fontSize(8.5)
+            .fillColor(MUTED)
+            .text(pdfSafe(block.caption), MARGIN, doc.y + 4, {
+              width,
+              align: 'center',
+            })
+        doc.y += 10
+      }
+    }
+  }
+
+  drawBlocks(recipe.blocks, MARGIN, width, false)
 
   decoratePages()
   doc.end()

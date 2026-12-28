@@ -14,20 +14,29 @@ tags: []
 import LangSwitch from '../../components/blog/LangSwitch.astro'
 import Lang from '../../components/blog/Lang.astro'
 import PhotoSlot from '../../components/blog/PhotoSlot.astro'
-import TwoColumns from '../../components/blog/TwoColumns.astro'
+import Columns from '../../components/blog/Columns.astro'
+import Column from '../../components/blog/Column.astro'
 
 <LangSwitch>
 
 <Lang code="en">
 ## Ingredients
 
-<TwoColumns>
+<Columns>
+
+<Column>
 
 <PhotoSlot n={1} alt="" note="Ingredients" />
 
+</Column>
+
+<Column>
+
 -
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Steps
 
@@ -42,13 +51,21 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 <Lang code="es">
 ## Ingredientes
 
-<TwoColumns>
+<Columns>
+
+<Column>
 
 <PhotoSlot n={1} alt="" note="Ingredients" />
 
+</Column>
+
+<Column>
+
 -
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Pasos
 

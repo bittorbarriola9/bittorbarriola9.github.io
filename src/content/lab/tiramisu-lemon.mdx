@@ -14,20 +14,27 @@ tags: [tiramisu, lemon, dessert, no-bake, mascarpone, italian]
 import LangSwitch from '../../components/blog/LangSwitch.astro'
 import Lang from '../../components/blog/Lang.astro'
 import PhotoSlot from '../../components/blog/PhotoSlot.astro'
-import TwoColumns from '../../components/blog/TwoColumns.astro'
+import Columns from '../../components/blog/Columns.astro'
+import Column from '../../components/blog/Column.astro'
 
 <LangSwitch>
 
 <Lang code="en">
 ## Ingredients
 
-<TwoColumns>
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={1}
   alt="Fresh lemons, eggs, egg yolks, sugar, mascarpone, ladyfingers, and limoncello arranged on the counter"
   note="Flat-lay of citrus, dairy, and soak ingredients"
 />
+
+</Column>
+
+<Column>
 
 ### Cream & lemon base
 
@@ -44,7 +51,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - 120 ml lemon juice (for soaking ladyfingers)
 - 60 ml water (mixed with the lemon juice and limoncello)
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Steps
 
@@ -100,13 +109,19 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 <Lang code="es">
 ## Ingredientes
 
-<TwoColumns>
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={1}
   alt="Limones frescos, huevos, yemas, azúcar, mascarpone, bizcochos de soletilla y limoncello"
   note="Plano cenital de cítricos, lácteos y remojo"
 />
+
+</Column>
+
+<Column>
 
 ### Crema y base de limón
 
@@ -123,7 +138,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - 120 ml de zumo de limón (para los bizcochos)
 - 60 ml de agua (mezclada con el limón y el limoncello)
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Pasos
 

@@ -14,20 +14,27 @@ tags: [pastilla, pastela, moroccan, chicken, phyllo, sweet-savory]
 import LangSwitch from '../../components/blog/LangSwitch.astro'
 import Lang from '../../components/blog/Lang.astro'
 import PhotoSlot from '../../components/blog/PhotoSlot.astro'
-import TwoColumns from '../../components/blog/TwoColumns.astro'
+import Columns from '../../components/blog/Columns.astro'
+import Column from '../../components/blog/Column.astro'
 
 <LangSwitch>
 
 <Lang code="en">
 ## Ingredients
 
-<TwoColumns>
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={1}
   alt="Boneless chicken thighs, onions, herbs, almonds, Moroccan spices, stock, melted butter, and phyllo sheets laid out"
   note="Flat-lay of filling components, spices, and phyllo"
 />
+
+</Column>
+
+<Column>
 
 ### Chicken & sofrito filling
 
@@ -61,7 +68,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - 3 large eggs, beaten (for the sofrito layer)
 - Powdered sugar and ground cinnamon (for dusting)
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Steps
 
@@ -143,13 +152,19 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 <Lang code="es">
 ## Ingredientes
 
-<TwoColumns>
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={1}
   alt="Contramuslos de pollo deshuesados, cebollas, hierbas, almendras, especias, caldo, mantequilla y masa filo"
   note="Plano cenital de las tres capas, especias y filo"
 />
+
+</Column>
+
+<Column>
 
 ### Relleno de pollo y sofrito
 
@@ -183,7 +198,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - 3 huevos talla L, batidos (para el sofrito)
 - Azúcar glas y canela (para espolvorear)
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Pasos
 

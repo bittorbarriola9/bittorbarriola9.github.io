@@ -14,20 +14,27 @@ tags: [porchetta, meat, pork, roast, italian, brussels-sprouts, air-fryer]
 import LangSwitch from '../../components/blog/LangSwitch.astro'
 import Lang from '../../components/blog/Lang.astro'
 import PhotoSlot from '../../components/blog/PhotoSlot.astro'
-import TwoColumns from '../../components/blog/TwoColumns.astro'
+import Columns from '../../components/blog/Columns.astro'
+import Column from '../../components/blog/Column.astro'
 
 <LangSwitch>
 
 <Lang code="en">
 ## Ingredients
 
-<TwoColumns>
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={1}
   alt="Skin-on pork belly, toasted spices, rosemary, garlic, potatoes, and Brussels sprout salad ingredients laid out"
   note="Flat-lay of porchetta and sides"
 />
+
+</Column>
+
+<Column>
 
 ### Porchetta & potatoes
 
@@ -41,11 +48,19 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - Salt (for seasoning meat)
 - Potatoes (for roasting under the rack)
 
-</TwoColumns>
+</Column>
 
-<TwoColumns>
+</Columns>
+
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot n={2} alt="Skin-on pork belly" note="Pork belly" />
+
+</Column>
+
+<Column>
 
 ### Brussels sprout salad
 
@@ -59,7 +74,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - 75 g jamón serrano or bacon
 - Salt and freshly ground black pepper
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Steps
 
@@ -112,13 +129,19 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 <Lang code="es">
 ## Ingredientes
 
-<TwoColumns>
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={1}
   alt="Panceta con piel, especias tostadas, romero, ajo, patatas y ensalada de coles de Bruselas"
   note="Plano cenital de la porchetta y guarniciones"
 />
+
+</Column>
+
+<Column>
 
 ### Porchetta y patatas
 
@@ -132,15 +155,23 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - Sal (para la carne)
 - Patatas (para asar bajo la rejilla)
 
-</TwoColumns>
+</Column>
 
-<TwoColumns>
+</Columns>
+
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={2}
   alt="Panceta con piel, especias tostadas, romero, ajo, patatas y ensalada de coles de Bruselas"
   note="Plano cenital de la porchetta y guarniciones"
 />
+
+</Column>
+
+<Column>
 
 ### Ensalada de coles de Bruselas
 
@@ -154,7 +185,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - 75 g de jamón serrano o bacon
 - Sal y pimienta negra recién molida
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Pasos
 

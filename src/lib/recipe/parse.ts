@@ -1,9 +1,17 @@
 /**
  * Turns the raw MDX body of a recipe into plain blocks the PDF can draw.
  * It understands what the recipe template uses: <Lang code="…"> sections,
- * `##` headings, bullet and numbered lists, paragraphs and <PhotoSlot>. Any
- * other component tag is skipped.
+ * `##` headings, bullet and numbered lists, paragraphs, <PhotoSlot> and
+ * <Columns>/<Column>. Any other component tag is skipped.
  */
+
+export type RecipeColumn = {
+  blocks: RecipeBlock[]
+  /** Width in equal-column units, like `span` on <Column>. */
+  span: number
+  align: 'start' | 'center' | 'end'
+  sticky: boolean
+}
 
 export type RecipeBlock =
   | { type: 'heading'; text: string; level: number }
@@ -12,6 +20,7 @@ export type RecipeBlock =
   /** `start` keeps numbering going when a photo splits the list. */
   | { type: 'steps'; items: string[]; start: number }
   | { type: 'photo'; n: number; caption?: string }
+  | { type: 'columns'; columns: RecipeColumn[] }
 
 export type RecipeSection = { lang: string; blocks: RecipeBlock[] }
 
@@ -25,6 +34,10 @@ export type Inline = {
 const LANG_BLOCK = /<Lang\s+code=["'](\w+)["']\s*>([\s\S]*?)<\/Lang>/g
 const PHOTO_SLOT = /<PhotoSlot\b[^>]*?\bn=\{(\d+)\}[^>]*?\/>/g
 const PHOTO_MARK = /^@@photo\|(\d+)\|(.*)@@$/
+const COLUMNS_BLOCK = /<Columns\b[^>]*>([\s\S]*?)<\/Columns>/g
+// `\b` keeps this from matching <Columns>.
+const COLUMN_BLOCK = /<Column\b([^>]*)>([\s\S]*?)<\/Column>/g
+const COLUMNS_MARK = /^@@columns\|(\d+)@@$/
 const JSX_LINE = /^(<\/?[A-Za-z][\w.]*(\s[^>]*)?\/?>|\{\/\*.*\*\/\})$/
 const BULLET = /^[-*+]\s+(.+)$/
 const NUMBERED = /^(\d+)[.)]\s+(.+)$/
@@ -46,8 +59,28 @@ export function recipeLangs(body: string): string[] {
   return parseRecipeBody(body).map((section) => section.lang)
 }
 
+function parseColumn(props: string, body: string): RecipeColumn {
+  const span = Number(props.match(/\bspan=\{?["']?(\d+)/)?.[1] ?? 1)
+  const align = props.match(/\balign=["'](start|center|end)["']/)?.[1]
+  return {
+    blocks: parseBlocks(body),
+    span: span >= 1 ? span : 1,
+    align: (align as RecipeColumn['align'] | undefined) ?? 'center',
+    sticky: /\bsticky\b/.test(props),
+  }
+}
+
 function parseBlocks(text: string): RecipeBlock[] {
-  const marked = text.replace(PHOTO_SLOT, (tag, n: string) => {
+  const columnSets: RecipeColumn[][] = []
+  const withColumns = text.replace(COLUMNS_BLOCK, (_, inner: string) => {
+    const columns = [...inner.matchAll(COLUMN_BLOCK)].map((m) =>
+      parseColumn(m[1], m[2]),
+    )
+    columnSets.push(columns)
+    return `\n@@columns|${columnSets.length - 1}@@\n`
+  })
+
+  const marked = withColumns.replace(PHOTO_SLOT, (tag, n: string) => {
     const caption = tag.match(/\bcaption=(?:"([^"]*)"|'([^']*)')/)
     return `\n@@photo|${n}|${caption?.[1] ?? caption?.[2] ?? ''}@@\n`
   })
@@ -90,6 +123,16 @@ function parseBlocks(text: string): RecipeBlock[] {
 
     if (!trimmed) {
       flushParagraph()
+      continue
+    }
+    const columnsMark = trimmed.match(COLUMNS_MARK)
+    if (columnsMark) {
+      flushParagraph()
+      flushList()
+      blocks.push({
+        type: 'columns',
+        columns: columnSets[Number(columnsMark[1])],
+      })
       continue
     }
     const photo = trimmed.match(PHOTO_MARK)

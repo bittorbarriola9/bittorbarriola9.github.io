@@ -14,20 +14,27 @@ tags: [squash, roasted, hasselback, cream-cheese, paprika, thyme]
 import LangSwitch from '../../components/blog/LangSwitch.astro'
 import Lang from '../../components/blog/Lang.astro'
 import PhotoSlot from '../../components/blog/PhotoSlot.astro'
-import TwoColumns from '../../components/blog/TwoColumns.astro'
+import Columns from '../../components/blog/Columns.astro'
+import Column from '../../components/blog/Column.astro'
 
 <LangSwitch>
 
 <Lang code="en">
 ## Ingredients
 
-<TwoColumns>
+<Columns>
+
+<Column>
 
 <PhotoSlot
   n={1}
   alt="Butternut squash, melted fat, thyme, paprika, crushed chili, and cream cheese laid out"
   note="Flat-lay of squash, spices, and cream cheese"
 />
+
+</Column>
+
+<Column>
 
 - 1 squash (butternut works best)
 - 2 tbsp melted fat (butter or lard, as in the video)
@@ -36,7 +43,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - 1/2 tsp crushed chili / ají molido
 - 200 g cream cheese
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Steps
 
@@ -83,13 +92,19 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 <Lang code="es">
 ## Ingredientes
 
-<TwoColumns>
+<Columns>
+
+<Column>
 
 <PhotoSlot
   n={1}
   alt="Calabaza butternut, manteca derretida, tomillo, pimentón, ají molido y queso crema"
   note="Plano cenital de calabaza, especias y queso crema"
 />
+
+</Column>
+
+<Column>
 
 - 1 calabaza (ideal tipo cacahuete / butternut)
 - 2 cucharadas de manteca derretida
@@ -98,7 +113,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - 1/2 cucharadita de ají molido
 - 200 g de queso crema
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Pasos
 

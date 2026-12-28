@@ -14,20 +14,27 @@ tags: [lentils, legumes, stew, spanish, meal-prep, freezer-friendly]
 import LangSwitch from '../../components/blog/LangSwitch.astro'
 import Lang from '../../components/blog/Lang.astro'
 import PhotoSlot from '../../components/blog/PhotoSlot.astro'
-import TwoColumns from '../../components/blog/TwoColumns.astro'
+import Columns from '../../components/blog/Columns.astro'
+import Column from '../../components/blog/Column.astro'
 
 <LangSwitch>
 
 <Lang code="en">
 ## Ingredients
 
-<TwoColumns>
+<Columns>
+
+<Column>
 
 <PhotoSlot
   n={1}
   alt="Lentils, pancetta, chorizo, potatoes, onion, carrot, red pepper, spices, and stock laid out"
   note="Flat-lay of stew ingredients and aromatics"
 />
+
+</Column>
+
+<Column>
 
 - 500 g lentils (unsoaked if quick-cooking, or soaked per package)
 - 1.5 L stock (chicken stock recommended, or water)
@@ -47,7 +54,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - Splash of dry white wine
 - 3 chorizos
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Steps
 
@@ -105,13 +114,19 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 <Lang code="es">
 ## Ingredientes
 
-<TwoColumns>
+<Columns>
+
+<Column>
 
 <PhotoSlot
   n={1}
   alt="Lentejas, panceta, chorizo, patatas, cebolla, zanahoria, pimiento rojo, especias y caldo"
   note="Plano cenital de legumbres, carnes y sofrito"
 />
+
+</Column>
+
+<Column>
 
 - 500 g de lentejas (sin remojo si son rápidas, o remojadas según envase)
 - 1,5 L de caldo (de pollo recomendado, o agua)
@@ -131,7 +146,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - 1 chorro de vino blanco
 - 3 chorizos
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Pasos
 

@@ -14,20 +14,27 @@ tags: [risotto, pumpkin, brown-butter, sage, parmesan, italian]
 import LangSwitch from '../../components/blog/LangSwitch.astro'
 import Lang from '../../components/blog/Lang.astro'
 import PhotoSlot from '../../components/blog/PhotoSlot.astro'
-import TwoColumns from '../../components/blog/TwoColumns.astro'
+import Columns from '../../components/blog/Columns.astro'
+import Column from '../../components/blog/Column.astro'
 
 <LangSwitch>
 
 <Lang code="en">
 ## Ingredients
 
-<TwoColumns>
+<Columns>
+
+<Column>
 
 <PhotoSlot
   n={1}
   alt="Pumpkin chunks, shallots, Arborio or Carnaroli rice, white wine, butter, fresh sage leaves, and Parmesan laid out"
   note="Flat-lay of squash, rice, aromatics, and finishing ingredients"
 />
+
+</Column>
+
+<Column>
 
 - 500 g pumpkin (or other vegetables / store-bought purée)
 - 250 g Arborio or Carnaroli rice
@@ -40,7 +47,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - Parmesan cheese shavings (to finish)
 - Salt (to taste)
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Steps
 
@@ -96,13 +105,19 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 <Lang code="es">
 ## Ingredientes
 
-<TwoColumns>
+<Columns>
+
+<Column>
 
 <PhotoSlot
   n={1}
   alt="Calabaza troceada, chalotas, arroz arborio o carnaroli, vino blanco, mantequilla, salvia fresca y parmesano"
   note="Plano cenital de calabaza, arroz, aromáticos y acabado"
 />
+
+</Column>
+
+<Column>
 
 - 500 g de calabaza (u otra verdura / crema ya preparada)
 - 250 g de arroz arborio o carnaroli
@@ -115,7 +130,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - Lascas de parmesano (para terminar)
 - Sal al gusto
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Pasos
 

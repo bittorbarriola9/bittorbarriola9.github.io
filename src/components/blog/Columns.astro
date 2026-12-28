@@ -1,0 +1,16 @@
+---
+/**
+ * Side-by-side columns from `md` up (stacked below). Put one <Column> per
+ * column inside; the grid makes as many equal tracks as there are columns
+ * (more if a <Column> uses `span`), so 2, 3 or 4 columns need no extra config.
+ */
+---
+
+<div
+  class:list={[
+    'my-8 grid gap-6 md:auto-cols-fr md:grid-flow-col md:gap-x-10',
+    '[&_figure]:my-0 [&_ul]:my-0 [&_ol]:my-0',
+  ]}
+>
+  <slot />
+</div>

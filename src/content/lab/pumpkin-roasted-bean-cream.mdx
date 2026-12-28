@@ -14,20 +14,27 @@ tags: [pumpkin, white-beans, brown-butter, sage, walnuts, vegetarian]
 import LangSwitch from '../../components/blog/LangSwitch.astro'
 import Lang from '../../components/blog/Lang.astro'
 import PhotoSlot from '../../components/blog/PhotoSlot.astro'
-import TwoColumns from '../../components/blog/TwoColumns.astro'
+import Columns from '../../components/blog/Columns.astro'
+import Column from '../../components/blog/Column.astro'
 
 <LangSwitch>
 
 <Lang code="en">
 ## Ingredients
 
-<TwoColumns>
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={1}
   alt="Spiced pumpkin wedges, drained white beans, walnuts, sage leaves, butter, and olive oil arranged on a wooden board"
   note="Flat-lay of squash, bean cream, and brown-butter topping"
 />
+
+</Column>
+
+<Column>
 
 ### For the pumpkin
 
@@ -56,7 +63,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 
 - Aleppo pepper (optional; sub Espelette pepper or paprika)
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Steps
 
@@ -104,13 +113,19 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 <Lang code="es">
 ## Ingredientes
 
-<TwoColumns>
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={1}
   alt="Gajos de calabaza especiados, alubias cocidas escurridas, nueces, salvia, mantequilla y AOVE sobre tabla de madera"
   note="Plano cenital de calabaza, base de legumbre y aderezo"
 />
+
+</Column>
+
+<Column>
 
 ### Para la calabaza
 
@@ -139,7 +154,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 
 - Pimienta de alepo (opcional; sustitución por espelette o pimentón)
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Pasos
 

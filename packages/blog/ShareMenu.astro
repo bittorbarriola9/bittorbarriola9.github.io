@@ -15,9 +15,11 @@ interface Props {
    * (`[data-lang-tab]`) the active language's file is used, else the first.
    */
   pdf?: Record<string, string>
+  /** File name the PDF is saved as; defaults to the name in its URL. */
+  pdfName?: string
 }
 
-const { title, url, pdf } = Astro.props
+const { title, url, pdf, pdfName } = Astro.props
 const pdfLangs = pdf ? Object.keys(pdf) : []
 const encoded = encodeURIComponent(url)
 const menuId = 'share-menu'
@@ -74,7 +76,7 @@ const item =
         class={item}
         href={pdf[pdfLangs[0]]}
         data-pdf={JSON.stringify(pdf)}
-        download
+        download={pdfName ?? ''}
       >
         <Icon name="download" /> Download PDF
       </a>

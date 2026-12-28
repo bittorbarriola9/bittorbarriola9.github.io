@@ -45,11 +45,36 @@ const TEXT: Record<
   },
 }
 
+/** Document title of a recipe PDF: "<title> - Bittor Barriola". */
+export function recipePdfTitle(entry: CollectionEntry<'lab'>): string {
+  return `${entry.data.title} - Bittor Barriola`
+}
+
+/** `recipePdfTitle` as a file name, without characters systems reject. */
+export function recipePdfFileName(entry: CollectionEntry<'lab'>): string {
+  const safe = recipePdfTitle(entry)
+    .replace(/[\\/:*?"<>|]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  return `${safe}.pdf`
+}
+
 /** Languages a recipe has a `<Lang>` section for (others are not generated). */
 export function recipePdfLangs(entry: CollectionEntry<'lab'>): RecipeLang[] {
   if (entry.data.kind !== 'recipe') return []
   const found = parseRecipeBody(entry.body ?? '').map((s) => s.lang)
   return RECIPE_LANGS.filter((lang) => found.includes(lang))
+}
+
+/** Every <PhotoSlot> number, including those inside <Columns>. */
+function photoNumbers(blocks: RecipeBlock[]): number[] {
+  return blocks.flatMap((block) =>
+    block.type === 'photo'
+      ? [block.n]
+      : block.type === 'columns'
+        ? block.columns.flatMap((column) => photoNumbers(column.blocks))
+        : [],
+  )
 }
 
 export async function buildRecipeDoc(
@@ -64,9 +89,7 @@ export async function buildRecipeDoc(
     sections.find((section) => section.lang === lang)?.blocks ?? []
 
   const photoData = getPostPhotos(entry, 'lab')
-  const used = new Set(
-    blocks.flatMap((block) => (block.type === 'photo' ? [block.n] : [])),
-  )
+  const used = new Set(photoNumbers(blocks))
   const photos: Record<number, PdfPhoto[]> = {}
   for (const n of used) {
     const loaded = await Promise.all(
@@ -83,6 +106,7 @@ export async function buildRecipeDoc(
   return {
     lang,
     title: data.title,
+    documentTitle: recipePdfTitle(entry),
     kicker:
       text.categories[data.category ?? 'other'] ?? LAB_CATEGORIES.other.label,
     description: data.description,

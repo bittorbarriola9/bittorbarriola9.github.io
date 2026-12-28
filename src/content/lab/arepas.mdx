@@ -14,20 +14,27 @@ tags: [arepas, venezuelan, latin-american]
 import LangSwitch from '../../components/blog/LangSwitch.astro'
 import Lang from '../../components/blog/Lang.astro'
 import PhotoSlot from '../../components/blog/PhotoSlot.astro'
-import TwoColumns from '../../components/blog/TwoColumns.astro'
+import Columns from '../../components/blog/Columns.astro'
+import Column from '../../components/blog/Column.astro'
 
 <LangSwitch>
 
 <Lang code="en">
 ## Ingredients
 
-<TwoColumns>
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={1}
   alt="Pre-cooked cornmeal, water, oil, chicken, pork, avocado, and Gouda laid out on the counter"
   note="Flat-lay of dough and both filling ingredients"
 />
+
+</Column>
+
+<Column>
 
 ### Arepas (base dough)
 
@@ -37,15 +44,23 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - 25 ml sunflower oil
 - Extra fat of choice for cooking
 
-</TwoColumns>
+</Column>
 
-<TwoColumns>
+</Columns>
+
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={2}
   alt="Chicken breast, bay leaves, peppercorns, salt, mayonnaise, red onion, avocado, cilantro, and lime"
   note="Flat-lay of dough and both filling ingredients"
 />
+
+</Column>
+
+<Column>
 
 ### Reina Pepiada filling
 
@@ -60,15 +75,23 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - 1 lime
 - Salt and freshly ground black pepper
 
-</TwoColumns>
+</Column>
 
-<TwoColumns>
+</Columns>
+
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={3}
   alt="Pork shoulder, onion, garlic, chicken stock, orange juice, bay leaves, and Gouda cheese"
   note="Flat-lay of dough and both filling ingredients"
 />
+
+</Column>
+
+<Column>
 
 ### Rumbera filling
 
@@ -81,7 +104,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - 2 bay leaves
 - Gouda cheese
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Steps
 
@@ -147,13 +172,19 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 <Lang code="es">
 ## Ingredientes
 
-<TwoColumns>
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={1}
   alt="Harina de maíz precocida, agua, aceite, pollo, cerdo, aguacate y gouda sobre la encimera"
   note="Plano cenital de la masa y ambos rellenos"
 />
+
+</Column>
+
+<Column>
 
 ### Arepas (masa base)
 
@@ -163,15 +194,23 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - 25 ml de aceite de girasol
 - Grasa al gusto para cocinarlas
 
-</TwoColumns>
+</Column>
 
-<TwoColumns>
+</Columns>
+
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={2}
   alt="Harina de maíz precocida, agua, aceite, pollo, cerdo, aguacate y gouda sobre la encimera"
   note="Plano cenital de la masa y ambos rellenos"
 />
+
+</Column>
+
+<Column>
 
 ### Relleno Reina Pepiada
 
@@ -186,15 +225,23 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - 1 lima
 - Sal y pimienta negra recién molida
 
-</TwoColumns>
+</Column>
 
-<TwoColumns>
+</Columns>
+
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={3}
   alt="Pollo, cebolla morada, aguacate, cilantro, lima y mayonesa para la Reina Pepiada"
   note="Flat-lay de la Reina Pepiada"
 />
+
+</Column>
+
+<Column>
 
 ### Relleno Rumbera
 
@@ -207,7 +254,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - 2 hojas de laurel
 - Queso gouda
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Pasos
 

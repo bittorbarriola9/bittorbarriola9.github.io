@@ -7,7 +7,7 @@ import PageLayout from './PageLayout.astro'
 import PhotoCarousel from '../components/blog/PhotoCarousel.astro'
 import PhotoLightbox from '../components/blog/PhotoLightbox.astro'
 import { getPostPhotos } from '../lib/postPhotos.ts'
-import { recipePdfLangs } from '../lib/recipe/build.ts'
+import { recipePdfFileName, recipePdfLangs } from '../lib/recipe/build.ts'
 import { LAB_CATEGORIES, LAB_KINDS, PAGES, SITE } from '../config.ts'
 
 interface Props {
@@ -100,7 +100,12 @@ const longDate = (date: Date) =>
         {data.title}
       </h1>
       <div class="shrink-0 pt-1">
-        <ShareMenu title={data.title} url={url} pdf={pdf} />
+        <ShareMenu
+          title={data.title}
+          url={url}
+          pdf={pdf}
+          pdfName={recipePdfFileName(entry)}
+        />
       </div>
     </div>
     <div class="text-muted-foreground mt-4 flex flex-wrap items-center gap-3 text-sm">

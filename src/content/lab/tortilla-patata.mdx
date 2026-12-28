@@ -14,20 +14,27 @@ tags: [tortilla, spanish, potato, caramelized-onion, eggs, classic, dinner]
 import LangSwitch from '../../components/blog/LangSwitch.astro'
 import Lang from '../../components/blog/Lang.astro'
 import PhotoSlot from '../../components/blog/PhotoSlot.astro'
-import TwoColumns from '../../components/blog/TwoColumns.astro'
+import Columns from '../../components/blog/Columns.astro'
+import Column from '../../components/blog/Column.astro'
 
 <LangSwitch>
 
 <Lang code="en">
 ## Ingredients
 
-<TwoColumns>
+<Columns>
+
+<Column>
 
 <PhotoSlot
   n={1}
   alt="Potatoes, 1 large onion, whole eggs, extra egg yolks, olive oil, and salt laid out on the counter"
   note="Flat-lay of potatoes, large onion, eggs, and olive oil"
 />
+
+</Column>
+
+<Column>
 
 - 1 kg potatoes, peeled and thinly sliced
 - 1 large onion, sliced or finely diced (caramelized separately)
@@ -36,7 +43,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - Olive oil (enough to cover the potatoes for confit/frying, plus a splash for caramelizing and setting the tortilla)
 - Salt (to taste)
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Steps
 
@@ -92,13 +101,19 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 <Lang code="es">
 ## Ingredientes
 
-<TwoColumns>
+<Columns>
+
+<Column>
 
 <PhotoSlot
   n={1}
   alt="Patatas, 1 cebolla grande, huevos enteros, yemas extra, aceite de oliva y sal sobre la encimera"
   note="Plano cenital de patatas, cebolla grande, huevos y AOVE"
 />
+
+</Column>
+
+<Column>
 
 - 1 kg de patatas (peladas y cortadas en rodajas finas)
 - 1 cebolla grande (cortada para caramelizar aparte)
@@ -107,7 +122,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - Aceite de oliva (suficiente para cubrir las patatas al confitar/freír, más un poco para caramelizar y cuajar)
 - Sal al gusto
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Pasos
 

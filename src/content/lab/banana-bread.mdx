@@ -14,20 +14,27 @@ tags: [banana-bread, chocolate-chips, baking, sweet, breakfast, snack]
 import LangSwitch from '../../components/blog/LangSwitch.astro'
 import Lang from '../../components/blog/Lang.astro'
 import PhotoSlot from '../../components/blog/PhotoSlot.astro'
-import TwoColumns from '../../components/blog/TwoColumns.astro'
+import Columns from '../../components/blog/Columns.astro'
+import Column from '../../components/blog/Column.astro'
 
 <LangSwitch>
 
 <Lang code="en">
 ## Ingredients
 
-<TwoColumns>
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={1}
   alt="Ripe spotted bananas, an extra banana for topping, melted butter, brown and white sugar, egg, extra yolk, Greek yogurt, vanilla extract, flour, and chocolate chips laid out"
   note="Flat-lay of wet, dry, and topping ingredients"
 />
+
+</Column>
+
+<Column>
 
 ### Wet ingredients
 
@@ -46,11 +53,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - Pinch of salt
 - 1 cup (170 g) semi-sweet chocolate chips (plus extra for topping)
 
-### Optional topping
+</Column>
 
-- 1 ripe banana, halved lengthwise (plus a brush of melted butter or honey if desired)
-
-</TwoColumns>
+</Columns>
 
 ## Steps
 
@@ -116,13 +121,19 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 <Lang code="es">
 ## Ingredientes
 
-<TwoColumns>
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={1}
   alt="Plátanos maduros, un plátano extra para coronar, mantequilla derretida, azúcar moreno y blanco, huevo, yema extra, yogur griego, esencia de vainilla, harina y pepitas de chocolate"
   note="Plano cenital de bases, extras y coronación"
 />
+
+</Column>
+
+<Column>
 
 ### Ingredientes húmedos
 
@@ -141,11 +152,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - Una pizca de sal
 - 170 g (1 taza) de pepitas de chocolate semidulce (más un extra para decorar)
 
-### Topping opcional
+</Column>
 
-- 1 plátano maduro, cortado a lo largo por la mitad (opcional: pincel fino de mantequilla o miel)
-
-</TwoColumns>
+</Columns>
 
 ## Pasos
 

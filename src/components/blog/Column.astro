@@ -1,0 +1,36 @@
+---
+/**
+ * One column of a <Columns>. `span` makes it wider (in equal-column units),
+ * `align` places it vertically against its neighbours (centered by default),
+ * and `sticky` keeps it in view while a taller neighbour scrolls past.
+ */
+interface Props {
+  span?: 1 | 2 | 3 | 4
+  align?: 'start' | 'center' | 'end'
+  sticky?: boolean
+}
+
+const { span = 1, align = 'center', sticky = false } = Astro.props
+
+const spans = {
+  1: '',
+  2: 'md:col-span-2',
+  3: 'md:col-span-3',
+  4: 'md:col-span-4',
+}
+const aligns = {
+  start: 'md:self-start',
+  center: 'md:self-center',
+  end: 'md:self-end',
+}
+---
+
+<div
+  class:list={[
+    'min-w-0 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0',
+    spans[span],
+    sticky ? 'md:sticky md:top-24 md:self-start' : aligns[align],
+  ]}
+>
+  <slot />
+</div>

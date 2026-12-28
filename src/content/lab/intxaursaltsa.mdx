@@ -14,20 +14,27 @@ tags: [dessert, basque, navarre, walnuts]
 import LangSwitch from '../../components/blog/LangSwitch.astro'
 import Lang from '../../components/blog/Lang.astro'
 import PhotoSlot from '../../components/blog/PhotoSlot.astro'
-import TwoColumns from '../../components/blog/TwoColumns.astro'
+import Columns from '../../components/blog/Columns.astro'
+import Column from '../../components/blog/Column.astro'
 
 <LangSwitch>
 
 <Lang code="en">
 ## Ingredients
 
-<TwoColumns>
+<Columns>
+
+<Column>
 
 <PhotoSlot
   n={1}
   alt="Ingredients for intxaursalsa: walnuts, milk, cream, cinnamon, sugar, salt, walnut liqueur and mint"
   note="Ingredients"
 />
+
+</Column>
+
+<Column>
 
 - 220 g shelled walnuts (plus 4 whole walnuts / 8 walnut halves for garnish)
 - 500 ml milk
@@ -39,7 +46,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - 50 ml walnut liqueur (or almond liqueur)
 - Fresh mint leaves
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Steps
 
@@ -85,13 +94,19 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 <Lang code="es">
 ## Ingredientes
 
-<TwoColumns>
+<Columns>
+
+<Column>
 
 <PhotoSlot
   n={1}
   alt="Ingredientes de la intxaursalsa: nueces, leche, nata, canela, azúcar, sal, licor de nuez y menta"
   note="Ingredients"
 />
+
+</Column>
+
+<Column>
 
 - 220 g de nueces peladas (más 4 nueces / 8 medias nueces para decorar)
 - 1/2 litro de leche
@@ -103,7 +118,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - 50 ml de licor de nuez (o de almendra)
 - Hojas de menta
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Pasos
 

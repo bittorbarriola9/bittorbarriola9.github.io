@@ -14,20 +14,27 @@ tags: [cheesecake, mascarpone, dessert, creamy, basque-style]
 import LangSwitch from '../../components/blog/LangSwitch.astro'
 import Lang from '../../components/blog/Lang.astro'
 import PhotoSlot from '../../components/blog/PhotoSlot.astro'
-import TwoColumns from '../../components/blog/TwoColumns.astro'
+import Columns from '../../components/blog/Columns.astro'
+import Column from '../../components/blog/Column.astro'
 
 <LangSwitch>
 
 <Lang code="en">
 ## Ingredients
 
-<TwoColumns>
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={1}
   alt="Cream cheese, mascarpone, heavy cream, eggs, egg yolk, sugar, biscuits, and melted butter arranged on the counter"
   note="Flat-lay of crust and filling ingredients"
 />
+
+</Column>
+
+<Column>
 
 ### Biscuit base
 
@@ -44,7 +51,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - 0-15 g flour or cornstarch (0 g for maximum flow, 10-15 g for a cleaner slice)
 - A pinch of salt
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Steps
 
@@ -96,13 +105,19 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 <Lang code="es">
 ## Ingredientes
 
-<TwoColumns>
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={1}
   alt="Queso crema, mascarpone, nata, huevos, yema, azúcar, galletas y mantequilla derretida sobre la encimera"
   note="Plano cenital de la base y el relleno"
 />
+
+</Column>
+
+<Column>
 
 ### Base de galleta
 
@@ -119,7 +134,9 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - 0-15 g de harina o maicena (0 g para máxima fluidez; 10-15 g para un corte algo más contenido)
 - Una pizca de sal
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Pasos
 

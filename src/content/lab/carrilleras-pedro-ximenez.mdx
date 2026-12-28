@@ -14,20 +14,27 @@ tags: [carrilleras, meat, pork, braised, spanish, meal-prep, freezer-friendly]
 import LangSwitch from '../../components/blog/LangSwitch.astro'
 import Lang from '../../components/blog/Lang.astro'
 import PhotoSlot from '../../components/blog/PhotoSlot.astro'
-import TwoColumns from '../../components/blog/TwoColumns.astro'
+import Columns from '../../components/blog/Columns.astro'
+import Column from '../../components/blog/Column.astro'
 
 <LangSwitch>
 
 <Lang code="en">
 ## Ingredients
 
-<TwoColumns>
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={1}
   alt="Pork cheeks, mirepoix vegetables, tomato paste, wines, stock, and butter laid out"
   note="Flat-lay of cheeks, aromatics, and sauce bases"
 />
+
+</Column>
+
+<Column>
 
 ### Cheeks & braise
 
@@ -46,9 +53,13 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - Generous cooking oil
 - Salt (to season)
 
-</TwoColumns>
+</Column>
 
-<TwoColumns>
+</Columns>
+
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={2}
@@ -56,13 +67,19 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
   note="Mashed potato ingredients"
 />
 
+</Column>
+
+<Column>
+
 ### Mashed potatoes
 
 - Potatoes, boiled
 - Butter
 - Milk
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Steps
 
@@ -116,13 +133,19 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 <Lang code="es">
 ## Ingredientes
 
-<TwoColumns>
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={1}
   alt="Carrilleras de cerdo, verduras troceadas, concentrado de tomate, vinos, caldo y mantequilla"
   note="Plano cenital de carnes, verduras y líquidos"
 />
+
+</Column>
+
+<Column>
 
 ### Carrilleras y guiso
 
@@ -141,9 +164,13 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
 - Aceite abundante
 - Sal
 
-</TwoColumns>
+</Column>
 
-<TwoColumns>
+</Columns>
+
+<Columns>
+
+<Column sticky>
 
 <PhotoSlot
   n={2}
@@ -151,13 +178,19 @@ import TwoColumns from '../../components/blog/TwoColumns.astro'
   note="Patatas cocidas listas para el puré"
 />
 
+</Column>
+
+<Column>
+
 ### Puré de patata
 
 - Patatas cocidas
 - Mantequilla
 - Leche
 
-</TwoColumns>
+</Column>
+
+</Columns>
 
 ## Pasos
 
